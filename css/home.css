@@ -447,6 +447,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tier li { font-size: 14px; padding-left: 18px; position: relative; }
 .tier li::before { content: "✓"; position: absolute; left: 0; color: var(--band-muted); font-family: var(--mono); }
 .tier .btn { margin-top: 10px; justify-self: start; }
+.tier-price { font-size: 13px; color: var(--band-muted); margin-top: -2px; }
+.tier-price b { color: var(--band-ink); font-weight: 700; }
 .buy-proof { margin-top: 24px; font: 12.5px/1.6 var(--mono); color: var(--band-muted); }
 @media (max-width: 900px) { .inbox, .tiers { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .gate span { font-size: 10px; } .box { width: 54px; height: 40px; font-size: 9.5px; } .box small { font-size: 9px; } }
