@@ -250,6 +250,11 @@ for enc in (&quot;gbk&quot;, &quot;cp1252&quot;, &quot;utf-8&quot;):
         <h2 id="relTitle">Related posts</h2>
         <ul class="post-list">
       <li>
+        <p class="case-meta">Weekly Numbers · <time datetime="2026-11-29">2026-11-29</time></p>
+        <h3><a href="../../../en/blog/claude-code-one-week-engineering-numbers/">Claude Code in Production: One Week of Real Engineering Numbers</a></h3>
+        <p>From Nov 22 to Nov 28, 2026, the AllyOS integration branch took 160 merged pull requests and 378 non-merge commits, 94% of them co-authored by Claude. Test commits (90) outnumbered feature commits (79), 294 test files were added, and pre-push guards grew from 109 to 121. Production was updated 25 times, but only 7 of those were scheduled releases; the other 18 were hotfixes, which is the number I most need to fix.</p>
+      </li>
+      <li>
         <p class="case-meta">Incident Review · <time datetime="2026-11-27">2026-11-27</time></p>
         <h3><a href="../../../en/blog/claude-code-subagent-worktree-git-hooks/">Why Claude Code Subagent Worktrees Silently Break Your Git Hooks</a></h3>
         <p>When Claude Code creates a worktree, including a subagent&#x27;s isolated worktree, it rewrites the relative <code>core.hooksPath</code> in the shared <code>.git/config</code> to an absolute path, so every unpinned worktree runs the main checkout&#x27;s hooks. Run one idempotent repair script from SessionStart, PostToolUse (EnterWorktree) and SubagentStart; we measured recovery in 68 ms.</p>
