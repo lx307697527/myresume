@@ -40,7 +40,7 @@ if (process.argv[2] === "stills") {
 const target = path.join(outDir, "essence.mp4");
 await renderMedia({
   serveUrl, composition: comp, codec: "h264", crf: 20, pixelFormat: "yuv420p",
-  browserExecutable, chromiumOptions, concurrency: 1, muted: true,
+  browserExecutable, chromiumOptions, concurrency: 1, muted: false,
   outputLocation: target,
   onProgress: ({ progress }) => process.stdout.write(`\rrender ${(progress * 100).toFixed(0)}%`),
 });

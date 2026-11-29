@@ -1,6 +1,7 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Audio,
   Easing,
   Img,
   Sequence,
@@ -575,15 +576,35 @@ const Outro: React.FC = () => {
   );
 };
 
+/* ── 旁白（百度神经 TTS · 中文男声）─────────────────────────
+   frames: 音频帧数（30fps）；lead: 场景内延迟几帧开口，给画面入场留空。
+   想换配音：覆盖 public/audio/narration/sN.mp3 并更新这里的 frames 即可。 */
+const VO = [
+  { file: "audio/narration/s1.mp3", frames: 116, lead: 6 },
+  { file: "audio/narration/s2.mp3", frames: 199, lead: 6 },
+  { file: "audio/narration/s3.mp3", frames: 248, lead: 6 },
+  { file: "audio/narration/s4.mp3", frames: 219, lead: 8 },
+  { file: "audio/narration/s5.mp3", frames: 177, lead: 6 },
+  { file: "audio/narration/s6.mp3", frames: 201, lead: 6 },
+  { file: "audio/narration/s7.mp3", frames: 163, lead: 8 },
+];
+
+/* 单条旁白：入场 7 帧淡入、退场 9 帧淡出，切场景时不硬切。 */
+const Voice: React.FC<{ file: string; frames: number }> = ({ file, frames }) => {
+  const f = useCurrentFrame();
+  const v = interpolate(f, [0, 7, Math.max(8, frames - 9), frames], [0, 1, 1, 0], clamp);
+  return <Audio src={staticFile(file)} volume={v} />;
+};
+
 /* ── 合成 ──────────────────────────────────────────────────── */
 const SCENES = [
   { C: Intro, dur: 135 },
-  { C: Numbers, dur: 180 },
-  { C: Pains, dur: 180 },
+  { C: Numbers, dur: 219 },
+  { C: Pains, dur: 268 },
   { C: Pipeline, dur: 270 },
   { C: Terminal, dur: 210 },
-  { C: Offers, dur: 195 },
-  { C: Outro, dur: 180 },
+  { C: Offers, dur: 221 },
+  { C: Outro, dur: 187 },
 ];
 
 export const ESSENCE_TOTAL = SCENES.reduce((a, s) => a + s.dur, 0);
@@ -595,14 +616,27 @@ export const Essence: React.FC = () => {
       {SCENES.map(({ C, dur }, i) => {
         const from = at;
         at += dur;
+        const vo = VO[i];
         return (
           <Sequence key={i} from={from} durationInFrames={dur} name={`scene-${i + 1}`}>
             <SceneFade dur={dur}>
               <C />
             </SceneFade>
+            {vo && (
+              <Sequence from={vo.lead} durationInFrames={vo.frames} name={`vo-${i + 1}`}>
+                <Voice file={vo.file} frames={vo.frames} />
+              </Sequence>
+            )}
           </Sequence>
         );
       })}
+      {/* BGM：温暖氛围 pad 垫底，首尾淡入淡出。替换 public/audio/bgm/pad.mp3 即可换曲。 */}
+      <Audio
+        src={staticFile("audio/bgm/pad.mp3")}
+        volume={(f) =>
+          interpolate(f, [0, 45, Math.max(46, ESSENCE_TOTAL - 50), ESSENCE_TOTAL], [0, 0.16, 0.16, 0], clamp)
+        }
+      />
       <Grain />
     </AbsoluteFill>
   );
