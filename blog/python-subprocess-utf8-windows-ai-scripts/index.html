@@ -254,6 +254,11 @@ for enc in (&quot;gbk&quot;, &quot;cp1252&quot;, &quot;utf-8&quot;):
         <h2 id="relTitle">相关文章</h2>
         <ul class="post-list">
       <li>
+        <p class="case-meta">本周数字 · <time datetime="2026-11-29">2026-11-29</time></p>
+        <h3><a href="../../blog/claude-code-one-week-engineering-numbers/">AI 写代码一周能交付多少?378 次提交的真实账本</a></h3>
+        <p>2026-11-22 至 11-28 这一周,AllyOS 的集成分支合入 160 个合并请求、378 次非合并提交,其中 94% 带 Claude 协作署名;提交类型里&quot;测试&quot;(90 次)比&quot;新功能&quot;(79 次)还多,新增测试文件 294 个、推送前守卫从 109 个涨到 121 个。上生产 25 次,其中只有 7 次是每日定时上线,另外 18 次是紧急修复,这是本周最值得反思的数字。</p>
+      </li>
+      <li>
         <p class="case-meta">事故复盘 · <time datetime="2026-11-27">2026-11-27</time></p>
         <h3><a href="../../blog/claude-code-subagent-worktree-git-hooks/">Claude Code 子 Agent 一开 worktree,Git 钩子为什么就跑错了?</a></h3>
         <p>Claude Code 每次新建 worktree(包括子 Agent 的工作树隔离),都会把共享 <code>.git/config</code> 里相对写法的 <code>core.hooksPath</code> 改成主目录的绝对路径,之后没单独钉住配置的工作目录都会去跑主目录那份 Git 钩子。解法是把同一个&quot;改回相对路径&quot;的修复脚本同时挂到 SessionStart、PostToolUse(EnterWorktree)和 SubagentStart 三个入口,实测 68 毫秒内复原。</p>
