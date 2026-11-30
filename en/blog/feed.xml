@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/en/blog/</link>
     <description>Field notes from an AI engineering systems architect: each post takes one real problem from AllyOS and explains the fix with measured numbers. Claude Code, multi-agent pipelines, incident reviews.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/en/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Add plpgsql_check to CI Without Drowning in Legacy Errors</title>
+      <link>https://myaiwebdev.com/en/blog/static-analysis-baseline-legacy-codebase/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/en/blog/static-analysis-baseline-legacy-codebase/</guid>
+      <pubDate>Mon, 30 Nov 2026 08:00:00 +0800</pubDate>
+      <category>AI Dev Pipeline</category>
+      <description>PostgreSQL plans PL/pgSQL queries only on first run, so a dropped column silently breaks functions that still name it. Run plpgsql_check in CI inside a rolled-back transaction, report only until you know the backlog, then freeze it in a shrink-only baseline that fails on any new error. Of 1,632 functions, 7 had errors; 2 were real bugs.</description>
+    </item>
     <item>
       <title>Claude Code in Production: One Week of Real Engineering Numbers</title>
       <link>https://myaiwebdev.com/en/blog/claude-code-one-week-engineering-numbers/</link>
