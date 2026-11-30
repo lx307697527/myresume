@@ -2,6 +2,7 @@
 
 **60 秒 · 竖屏 1080×1920 · 30fps · 原创配乐（-14 LUFS，抖音标准响度）**
 线上页面:https://myaiwebdev.com/night-shift/ · 抖音发布文案见 [`douyin-post.md`](douyin-post.md)
+系列方案、品牌化要求(改用官网吉祥物 Cap 的样式)和通用工作流见 [`../films/`](../films/README.md)
 
 ## 一句话概念
 
