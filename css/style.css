@@ -550,6 +550,10 @@ main p a, .faq a { color: var(--accent); text-underline-offset: 3px; }
 .author-card p b { color: var(--ink); }
 .author-card .author-note { font-size: 13px; color: var(--faint); }
 .post-cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+/* 短片页(night-shift/):竖屏播放器。画面自带暗场,框线跟随深浅色主题 */
+.film { margin: 32px auto 0; max-width: 400px; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #07070a; border: 1px solid var(--line-2); border-radius: 6px; }
+.film figcaption { margin-top: 12px; font-size: 13px; line-height: 1.7; color: var(--faint); text-align: center; }
 .related { margin-top: 56px; }
 .related h2 { font-size: 20px; }
 

@@ -1,0 +1,6 @@
+# 渲染中间产物,不进仓库
+node_modules/
+frames/
+*.wav
+og.png
+night-shift-master.mp4

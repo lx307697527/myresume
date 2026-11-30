@@ -63,6 +63,19 @@ npm run render     # 输出 assets/allyos-film.mp4、assets/allyos-poster.jpg、
 - 分享卡片 `og-image.png` 由同一工程的 `OgCard` 静帧生成,视觉语言与短片一致
 - 渲染时优先用本机 Chromium(`REMOTION_BROWSER` 环境变量可指定),没有则由 Remotion 自动下载
 
+## 🌙 《夜班》抖音短片(Canvas + 代码合成配乐)
+
+60 秒竖屏短片,页面 [`night-shift/`](night-shift/)(https://myaiwebdev.com/night-shift/),首页「08 · 笔记」第一张卡片链过去。
+周日凌晨 3:23 车间熄灯,一条生产线还在给胶囊盖章,胶囊裂开:它生产的不是胶囊,是软件。
+
+- **一个目录装全部**:页面、网页版成片、抖音封面、海报 / 缩略图 / 分享卡、原创配乐、脚本与分镜(`night-shift/README.md`)、
+  抖音发布文案(`night-shift/douyin-post.md`)、源码(`night-shift/src/`)
+- **没有剪辑软件和素材库**:画面是 `src/film.js` 逐帧画在 Canvas 上,配乐是 `src/music.py` 用 numpy / scipy 合成;
+  `bash night-shift/src/build.sh` 一条命令重出(要 Node、Python、ffmpeg)
+- **数字口径**:片中数字 2026-11-30 实测,口径写在 `night-shift/README.md`;故障记录(1,052,按不重复编号)和规则(18,只算带编号的)
+  与首页口径不同,两处都写明了原因
+- 抖音用的高码率母版(约 110MB)超过 GitHub 单文件上限,不进仓库,由 `build.sh` 重出
+
 ## 📝 博客(每日一篇,中英双版)
 
 每天从 AllyOS 的一个真实问题出发写一篇,讲清问题、解法和实测数字。规则全部写在
@@ -94,6 +107,7 @@ python3 scripts/test_blog.py                              # 证明红线规则�
 ├── scripts/        # blog.py(生成 + 检查,零依赖)与 test_blog.py(自测)
 ├── assets/         # Remotion 渲染产物:allyos-film.mp4 + allyos-poster.jpg
 ├── video/          # 短片源码(Remotion 工程,不参与网站运行)
+├── night-shift/    # 《夜班》短片页 + 成片 / 封面 / 配乐 / 脚本 / 发布文案;src/ 是逐帧渲染与配乐合成源码
 ├── css/style.css   # 样式(主题色在 :root 与 html[data-theme="light"] 变量中)
 ├── js/main.js      # 交互脚本(约 5KB,零依赖,无 scroll 监听)
 ├── robots.txt      # 爬虫规则(已明确放行 GPTBot / ClaudeBot / PerplexityBot 等 AI 爬虫)

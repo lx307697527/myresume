@@ -1,0 +1,16 @@
+{
+  "name": "night-shift-film",
+  "private": true,
+  "description": "《夜班》NIGHT SHIFT: a 60 s vertical film drawn frame by frame on a canvas, score synthesized in Python",
+  "scripts": {
+    "build": "bash build.sh"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/noto-sans-sc": "5.3.1",
+    "@fontsource/noto-serif-sc": "5.3.1"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
