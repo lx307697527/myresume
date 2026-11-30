@@ -65,6 +65,13 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/#article",
+          "headline": "删了一列,旧函数却不报错?plpgsql_check 接入 CI 实录",
+          "url": "https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/",
+          "datePublished": "2026-11-30T08:00:00+08:00"
+        },
+        {
+          "@type": "BlogPosting",
           "@id": "https://myaiwebdev.com/blog/claude-code-one-week-engineering-numbers/#article",
           "headline": "AI 写代码一周能交付多少?378 次提交的真实账本",
           "url": "https://myaiwebdev.com/blog/claude-code-one-week-engineering-numbers/",
@@ -158,6 +165,11 @@
           <p class="post-meta"><a href="feed.xml">RSS 订阅</a> · <a href="../en/blog/" hreflang="en" lang="en">English</a></p>
         </header>
         <ul class="post-list">
+      <li>
+        <p class="case-meta">AI 研发流水线 · <time datetime="2026-11-30">2026-11-30</time></p>
+        <h2><a href="../blog/static-analysis-baseline-legacy-codebase/">删了一列,旧函数却不报错?plpgsql_check 接入 CI 实录</a></h2>
+        <p>PL/pgSQL 函数里的查询要等第一次运行才检查,删列、改表名后引用旧名字的函数会静默坏掉。解法:CI 里用 plpgsql_check 在回滚的事务里静态检查全部函数,先只报告、数清存量,再把已有错误写进&quot;只减不增&quot;的基线,新错误拦下,修好的也必须同步调低。实测 1,632 个函数,7 个有错,其中 2 个是真 bug。</p>
+      </li>
       <li>
         <p class="case-meta">本周数字 · <time datetime="2026-11-29">2026-11-29</time></p>
         <h2><a href="../blog/claude-code-one-week-engineering-numbers/">AI 写代码一周能交付多少?378 次提交的真实账本</a></h2>

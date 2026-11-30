@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/blog/</link>
     <description>成都 AI 研发系统架构师晨星·路西法的实战笔记:每篇从 AllyOS 的真实问题出发,讲清问题、解法和实测数字,覆盖 Claude Code、多 Agent 研发流水线、事故复盘与业务系统数字化。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 29 Nov 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>删了一列,旧函数却不报错?plpgsql_check 接入 CI 实录</title>
+      <link>https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/</guid>
+      <pubDate>Mon, 30 Nov 2026 08:00:00 +0800</pubDate>
+      <category>AI 研发流水线</category>
+      <description>PL/pgSQL 函数里的查询要等第一次运行才检查,删列、改表名后引用旧名字的函数会静默坏掉。解法:CI 里用 plpgsql_check 在回滚的事务里静态检查全部函数,先只报告、数清存量,再把已有错误写进&quot;只减不增&quot;的基线,新错误拦下,修好的也必须同步调低。实测 1,632 个函数,7 个有错,其中 2 个是真 bug。</description>
+    </item>
     <item>
       <title>AI 写代码一周能交付多少?378 次提交的真实账本</title>
       <link>https://myaiwebdev.com/blog/claude-code-one-week-engineering-numbers/</link>
