@@ -387,7 +387,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .post .go i { display: inline-block; font-style: normal; transition: transform .25s var(--ease); }
 .post:hover .go i { transform: translateX(5px); }
 .post.latest { border-color: var(--ink); }
-@media (max-width: 760px) { .posts { grid-template-columns: minmax(0, 1fr); } }
+/* 短片卡:占满两列,左侧竖版缩略图 */
+.post-film { grid-column: 1 / -1; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: center; }
+.post-film img { width: 96px; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 4px; background: #07070a; }
+.post-film > div { display: grid; gap: 8px; }
+@media (max-width: 760px) {
+  .posts { grid-template-columns: minmax(0, 1fr); }
+  .post-film { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
+  .post-film img { width: 72px; }
+}
 
 /* ---------- 08 合作 + 联系 ---------- */
 .collab { border-top: 1px solid var(--line); }
