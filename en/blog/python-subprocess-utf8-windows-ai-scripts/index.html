@@ -250,6 +250,11 @@ for enc in (&quot;gbk&quot;, &quot;cp1252&quot;, &quot;utf-8&quot;):
         <h2 id="relTitle">Related posts</h2>
         <ul class="post-list">
       <li>
+        <p class="case-meta">Incident Review · <time datetime="2026-12-01">2026-12-01</time></p>
+        <h3><a href="../../../en/blog/incremental-sync-timestamp-watermark-ties/">Why does incremental sync by updated_at silently miss records?</a></h3>
+        <p>If a sync asks for &quot;updated_at &gt; last max timestamp&quot; and each run has a page cap, a cap that cuts through records sharing one timestamp loses the rest of that group for good. Fix it by storing &quot;within this instant, read up to id X&quot; next to the watermark, and never let a failed run blank the cursor. Measured 2026-12-01: 6 of 7 reproduction tests failed before the fix, all 7 pass after.</p>
+      </li>
+      <li>
         <p class="case-meta">AI Dev Pipeline · <time datetime="2026-11-30">2026-11-30</time></p>
         <h3><a href="../../../en/blog/static-analysis-baseline-legacy-codebase/">Add plpgsql_check to CI Without Drowning in Legacy Errors</a></h3>
         <p>PostgreSQL plans PL/pgSQL queries only on first run, so a dropped column silently breaks functions that still name it. Run plpgsql_check in CI inside a rolled-back transaction, report only until you know the backlog, then freeze it in a shrink-only baseline that fails on any new error. Of 1,632 functions, 7 had errors; 2 were real bugs.</p>
@@ -258,11 +263,6 @@ for enc in (&quot;gbk&quot;, &quot;cp1252&quot;, &quot;utf-8&quot;):
         <p class="case-meta">Weekly Numbers · <time datetime="2026-11-29">2026-11-29</time></p>
         <h3><a href="../../../en/blog/claude-code-one-week-engineering-numbers/">Claude Code in Production: One Week of Real Engineering Numbers</a></h3>
         <p>From Nov 22 to Nov 28, 2026, the AllyOS integration branch took 160 merged pull requests and 378 non-merge commits, 94% of them co-authored by Claude. Test commits (90) outnumbered feature commits (79), 294 test files were added, and pre-push guards grew from 109 to 121. Production was updated 25 times, but only 7 of those were scheduled releases; the other 18 were hotfixes, which is the number I most need to fix.</p>
-      </li>
-      <li>
-        <p class="case-meta">Incident Review · <time datetime="2026-11-27">2026-11-27</time></p>
-        <h3><a href="../../../en/blog/claude-code-subagent-worktree-git-hooks/">Why Claude Code Subagent Worktrees Silently Break Your Git Hooks</a></h3>
-        <p>When Claude Code creates a worktree, including a subagent&#x27;s isolated worktree, it rewrites the relative <code>core.hooksPath</code> in the shared <code>.git/config</code> to an absolute path, so every unpinned worktree runs the main checkout&#x27;s hooks. Run one idempotent repair script from SessionStart, PostToolUse (EnterWorktree) and SubagentStart; we measured recovery in 68 ms.</p>
       </li>
     </ul>
       </section>

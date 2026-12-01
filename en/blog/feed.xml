@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/en/blog/</link>
     <description>Field notes from an AI engineering systems architect: each post takes one real problem from AllyOS and explains the fix with measured numbers. Claude Code, multi-agent pipelines, incident reviews.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/en/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Why does incremental sync by updated_at silently miss records?</title>
+      <link>https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/</guid>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0800</pubDate>
+      <category>Incident Review</category>
+      <description>If a sync asks for &quot;updated_at &gt; last max timestamp&quot; and each run has a page cap, a cap that cuts through records sharing one timestamp loses the rest of that group for good. Fix it by storing &quot;within this instant, read up to id X&quot; next to the watermark, and never let a failed run blank the cursor. Measured 2026-12-01: 6 of 7 reproduction tests failed before the fix, all 7 pass after.</description>
+    </item>
     <item>
       <title>Add plpgsql_check to CI Without Drowning in Legacy Errors</title>
       <link>https://myaiwebdev.com/en/blog/static-analysis-baseline-legacy-codebase/</link>
