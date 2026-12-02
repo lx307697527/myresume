@@ -76,6 +76,14 @@ npm run render     # 输出 assets/allyos-film.mp4、assets/allyos-poster.jpg、
   与首页口径不同,两处都写明了原因
 - 抖音用的高码率母版(约 110MB)超过 GitHub 单文件上限,不进仓库,由 `build.sh` 重出
 
+## 🧊 Cap 立体版
+
+页面 [`films/cap/`](films/cap/)(https://myaiwebdev.com/films/cap/):照官网吉祥物 Cap 的原图逐像素量出比例,用 three.js 重建的可动三维模型。
+手脚、眼睛、嘴都能单独动,七个动作(待机、招手、走路、跳、思考、抱歉、跳舞),眼睛跟着鼠标,点一下会缩一下;带一个和原图叠着比的滑块。
+
+- 做法、量出来的尺寸和品牌规则的关系在 `films/cap/README.md`;片子里用不用它待拍板(`films/README.md` 第 6 题)
+- 同一个模型的英文版放在公司仓库 `docs/design/cap-3d/`
+
 ## 🎬 《质检门》AI 工厂第 3 集
 
 60 秒竖屏短片,页面 [`films/gate/`](films/gate/)(https://myaiwebdev.com/films/gate/),首页「08 · 笔记」第一张卡片链过去。
