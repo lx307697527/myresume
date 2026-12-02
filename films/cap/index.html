@@ -242,10 +242,15 @@ function play(m, keepTour = false) {
 document.querySelectorAll('.moods button').forEach(b => b.addEventListener('click', () => play(b.dataset.m)));
 play('idle');
 
+// the website picture is read from a file beside the page: if it is missing, say so and switch the comparison off
+const origFailed = () => { const w = $('wipe'); w.disabled = true; w.value = 0; w.closest('.cmp').querySelector('p').textContent = '原图没加载上（页面读的是同目录下的 cap.webp），对照滑块先停用。'; };
+$('orig').addEventListener('error', origFailed);
+if ($('orig').complete && !$('orig').naturalWidth) origFailed();
+
 const stage = $('stage');
 let three = null;
 try { if (window.THREE) three = build(); } catch (e) { console.error(e); }
-if (!three && $('load')) $('load').textContent = '三维引擎没加载上，刷新一下试试。';
+if (!three && $('load')) $('load').textContent = '三维引擎（从 cdnjs 加载的 three.js）没加载上。这个页面需要联网，刷新一下再试。';
 
 // ---------------------------------------------------------------- the model
 // Units: 1 = 100 px of the official 365×700 image; x = 0 at its centre (182.5 px), y = 0 at the ground (699 px).
