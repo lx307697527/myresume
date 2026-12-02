@@ -27,6 +27,7 @@
 - 合作方式(全职 / 买代码工厂 / 项目):https://myaiwebdev.com/#cooperation
 - 服务与流程(接什么、怎么交付、怎么计费):https://myaiwebdev.com/services.html
 - 常见问题(身份、能力、合作、流程、技术栈):https://myaiwebdev.com/#faq
+- 短片《接单员》(AI 工厂第 2 集,60 秒竖屏:210 张返工单里改主意的只有 2 张,第一个 AI 工位只做一件事:问;片中数字 2026-12-01 实测):https://myaiwebdev.com/films/intake/
 - 短片《夜班》(60 秒竖屏:凌晨三点车间熄灯,AI 生产线没停;片中数字 2026-11-30 实测,画面和配乐全部用代码生成):https://myaiwebdev.com/night-shift/
 - 工程拆解索引:https://myaiwebdev.com/notes/
 - 109 道机器守卫(986 份复盘 → 18 条规则 → 109 道自动检查):https://myaiwebdev.com/notes/ai-coding-guardrails-109/

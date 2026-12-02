@@ -76,7 +76,17 @@ npm run render     # 输出 assets/allyos-film.mp4、assets/allyos-poster.jpg、
   与首页口径不同,两处都写明了原因
 - 抖音用的高码率母版(约 110MB)超过 GitHub 单文件上限,不进仓库,由 `build.sh` 重出
 
-### 系列方案与工作流(已记录,暂不实施)
+## 🎬 《接单员》AI 工厂第 2 集
+
+60 秒竖屏短片,页面 [`films/intake/`](films/intake/)(https://myaiwebdev.com/films/intake/),首页「08 · 笔记」第一张卡片链过去。
+老板说一句「做个报价功能」,员工回「好的老板」,三天后返工;翻了 210 张返工单,改主意的只有 2 张:不是你变卦,是没人问你。
+第一个 AI 工位只做一件事:问。
+
+- 这一集起改用公司官网品牌色(墨蓝 + 金),主角是官网吉祥物 Cap(原图,已授权)
+- 脚本、分镜、数字口径在 `films/intake/README.md`;抖音文案在 `films/intake/douyin-post.md`;`bash films/intake/src/build.sh` 一条命令重出
+- 抖音母版(约 170MB)不进仓库,由 `build.sh` 重出
+
+### 系列方案与工作流
 
 - [`films/README.md`](films/README.md):把《夜班》做成能持续出片的「AI 工厂」系列。里面有业主要求原话、选题池、待做清单、待拍板问题,
   以及**胶囊改用公司官网和 Capsule 助手的样式**(吉祥物 Cap + 官网品牌色)的规范
@@ -116,7 +126,7 @@ python3 scripts/test_blog.py                              # 证明红线规则�
 ├── assets/         # Remotion 渲染产物:allyos-film.mp4 + allyos-poster.jpg
 ├── video/          # 短片源码(Remotion 工程,不参与网站运行)
 ├── night-shift/    # 《夜班》短片页 + 成片 / 封面 / 配乐 / 脚本 / 发布文案;src/ 是逐帧渲染与配乐合成源码
-├── films/          # 短片系列方案(README.md,暂不实施)与工作流(WORKFLOW.md);.claude/skills/ai-short-film 是 AI 入口
+├── films/          # 短片系列方案(README.md)与工作流(WORKFLOW.md);每集一个目录,第 2 集起在 films/<片名>/;.claude/skills/ai-short-film 是 AI 入口
 ├── css/style.css   # 样式(主题色在 :root 与 html[data-theme="light"] 变量中)
 ├── js/main.js      # 交互脚本(约 5KB,零依赖,无 scroll 监听)
 ├── robots.txt      # 爬虫规则(已明确放行 GPTBot / ClaudeBot / PerplexityBot 等 AI 爬虫)
