@@ -76,6 +76,16 @@ npm run render     # 输出 assets/allyos-film.mp4、assets/allyos-poster.jpg、
   与首页口径不同,两处都写明了原因
 - 抖音用的高码率母版(约 110MB)超过 GitHub 单文件上限,不进仓库,由 `build.sh` 重出
 
+## 🎬 《质检门》AI 工厂第 3 集
+
+60 秒竖屏短片,页面 [`films/gate/`](films/gate/)(https://myaiwebdev.com/films/gate/),首页「08 · 笔记」第一张卡片链过去。
+员工说「改好了,没问题」,第二天报价列表的合计大面积显示 0:一页 200 张报价,145 张读成 0,页面不报错、不转圈。
+看起来没问题,才是最大的问题;出厂前的质检门只要证据,拦下就说清理由:哪条规矩、缺什么、怎么修。
+
+- 由每日定时任务无人值守做完并合并;替业主做的决定写在 `films/gate/README.md`「本集决定」一节,待复核
+- 脚本、分镜、数字口径在 `films/gate/README.md`;抖音文案在 `films/gate/douyin-post.md`;`bash films/gate/src/build.sh` 一条命令重出
+- 抖音母版(约 175MB)不进仓库,由 `build.sh` 重出
+
 ## 🎬 《接单员》AI 工厂第 2 集
 
 60 秒竖屏短片,页面 [`films/intake/`](films/intake/)(https://myaiwebdev.com/films/intake/),首页「08 · 笔记」第一张卡片链过去。
@@ -204,3 +214,4 @@ python3 -m http.server 8080
 ## 📄 License
 
 Apache-2.0(见 [LICENSE](LICENSE))
+Wed Dec  2 17:04:37 CST 2026
