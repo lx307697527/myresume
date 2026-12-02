@@ -65,6 +65,13 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/#article",
+          "headline": "Self-hosted LLM with cloud fallback: what timeout should you set?",
+          "url": "https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/",
+          "datePublished": "2026-12-02T08:00:00+08:00"
+        },
+        {
+          "@type": "BlogPosting",
           "@id": "https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/#article",
           "headline": "Why does incremental sync by updated_at silently miss records?",
           "url": "https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/",
@@ -169,6 +176,11 @@
           <p class="post-meta"><a href="feed.xml">RSS feed</a> · <a href="../../blog/" hreflang="zh-CN" lang="zh-CN">中文</a></p>
         </header>
         <ul class="post-list">
+      <li>
+        <p class="case-meta">Architecture Decisions · <time datetime="2026-12-02">2026-12-02</time></p>
+        <h2><a href="../../en/blog/local-llm-cloud-fallback-timeout/">Self-hosted LLM with cloud fallback: what timeout should you set?</a></h2>
+        <p>Give the self-hosted hop its own timeout, or a hung local server means the cloud fallback never runs. Use 25 seconds when a person watches a page and 60 for background jobs, so &quot;local timeout + one cloud call&quot; fits the platform&#x27;s 150-second limit. Fall back on a local 401/403 or HTML page, but still stop on a cloud 401.</p>
+      </li>
       <li>
         <p class="case-meta">Incident Review · <time datetime="2026-12-01">2026-12-01</time></p>
         <h2><a href="../../en/blog/incremental-sync-timestamp-watermark-ties/">Why does incremental sync by updated_at silently miss records?</a></h2>

@@ -65,6 +65,13 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/#article",
+          "headline": "自建大模型挂了自动切云端,超时到底该设多少?",
+          "url": "https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/",
+          "datePublished": "2026-12-02T08:00:00+08:00"
+        },
+        {
+          "@type": "BlogPosting",
           "@id": "https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/#article",
           "headline": "增量同步按修改时间续拉,为什么会永久漏掉几条记录?",
           "url": "https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/",
@@ -172,6 +179,11 @@
           <p class="post-meta"><a href="feed.xml">RSS 订阅</a> · <a href="../en/blog/" hreflang="en" lang="en">English</a></p>
         </header>
         <ul class="post-list">
+      <li>
+        <p class="case-meta">架构取舍 · <time datetime="2026-12-02">2026-12-02</time></p>
+        <h2><a href="../blog/local-llm-cloud-fallback-timeout/">自建大模型挂了自动切云端,超时到底该设多少?</a></h2>
+        <p>给自建模型配云端备胎时,本地那一跳必须有自己的超时,否则它&quot;挂住不回&quot;时备胎永远轮不到;超时按&quot;谁在等&quot;分两档:有人盯着页面等的设 25 秒,后台任务设 60 秒,并保证&quot;本地超时 + 一次云端调用&quot;小于平台 150 秒的请求上限。另外,本地服务回 401/403 或一张 HTML 页面时也要切云端,但云端自己的 401 不切,免得把过期密钥藏起来。</p>
+      </li>
       <li>
         <p class="case-meta">事故复盘 · <time datetime="2026-12-01">2026-12-01</time></p>
         <h2><a href="../blog/incremental-sync-timestamp-watermark-ties/">增量同步按修改时间续拉,为什么会永久漏掉几条记录?</a></h2>

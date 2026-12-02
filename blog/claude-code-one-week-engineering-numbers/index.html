@@ -240,6 +240,11 @@
         <h2 id="relTitle">相关文章</h2>
         <ul class="post-list">
       <li>
+        <p class="case-meta">架构取舍 · <time datetime="2026-12-02">2026-12-02</time></p>
+        <h3><a href="../../blog/local-llm-cloud-fallback-timeout/">自建大模型挂了自动切云端,超时到底该设多少?</a></h3>
+        <p>给自建模型配云端备胎时,本地那一跳必须有自己的超时,否则它&quot;挂住不回&quot;时备胎永远轮不到;超时按&quot;谁在等&quot;分两档:有人盯着页面等的设 25 秒,后台任务设 60 秒,并保证&quot;本地超时 + 一次云端调用&quot;小于平台 150 秒的请求上限。另外,本地服务回 401/403 或一张 HTML 页面时也要切云端,但云端自己的 401 不切,免得把过期密钥藏起来。</p>
+      </li>
+      <li>
         <p class="case-meta">事故复盘 · <time datetime="2026-12-01">2026-12-01</time></p>
         <h3><a href="../../blog/incremental-sync-timestamp-watermark-ties/">增量同步按修改时间续拉,为什么会永久漏掉几条记录?</a></h3>
         <p>增量同步用&quot;修改时间 &gt; 上次最大时间&quot;做水位、每次又限量拉取时,上限一旦切在一组修改时间完全相同的记录中间,这组剩下的就永远不满足&quot;严格大于&quot;,被永久漏掉。解法是在水位旁再记&quot;这一刻已按 id 读到哪&quot;,按 id 把这组读完,并保证出错的运行绝不把书签写空。2026-12-01 实测:修复前 7 条复现测试红 6 条,修复后全绿。</p>
@@ -248,11 +253,6 @@
         <p class="case-meta">AI 研发流水线 · <time datetime="2026-11-30">2026-11-30</time></p>
         <h3><a href="../../blog/static-analysis-baseline-legacy-codebase/">删了一列,旧函数却不报错?plpgsql_check 接入 CI 实录</a></h3>
         <p>PL/pgSQL 函数里的查询要等第一次运行才检查,删列、改表名后引用旧名字的函数会静默坏掉。解法:CI 里用 plpgsql_check 在回滚的事务里静态检查全部函数,先只报告、数清存量,再把已有错误写进&quot;只减不增&quot;的基线,新错误拦下,修好的也必须同步调低。实测 1,632 个函数,7 个有错,其中 2 个是真 bug。</p>
-      </li>
-      <li>
-        <p class="case-meta">工具短文 · <time datetime="2026-11-28">2026-11-28</time></p>
-        <h3><a href="../../blog/python-subprocess-utf8-windows-ai-scripts/">AI 写的 Python 脚本一到中文 Windows 就乱码,怎么根治?</a></h3>
-        <p>根因是 Python 在没写 encoding 时按系统代码页(中文 Windows 是 gbk)解码子进程输出、编码自己的 print。光在项目说明里叮嘱 AI 不够;我在 AllyOS 里加了两道 AST 静态检查:文本模式的 subprocess 调用必须写 encoding=&quot;utf-8&quot;,每个脚本的 main() 第一行必须把标准输出钉成 UTF-8。612 个文件扫一遍约 1.5 秒,过去 30 天拦下 7 次 AI 漏写。</p>
       </li>
     </ul>
       </section>

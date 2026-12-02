@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/en/blog/</link>
     <description>Field notes from an AI engineering systems architect: each post takes one real problem from AllyOS and explains the fix with measured numbers. Claude Code, multi-agent pipelines, incident reviews.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/en/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Self-hosted LLM with cloud fallback: what timeout should you set?</title>
+      <link>https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0800</pubDate>
+      <category>Architecture Decisions</category>
+      <description>Give the self-hosted hop its own timeout, or a hung local server means the cloud fallback never runs. Use 25 seconds when a person watches a page and 60 for background jobs, so &quot;local timeout + one cloud call&quot; fits the platform&#x27;s 150-second limit. Fall back on a local 401/403 or HTML page, but still stop on a cloud 401.</description>
+    </item>
     <item>
       <title>Why does incremental sync by updated_at silently miss records?</title>
       <link>https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/</link>
