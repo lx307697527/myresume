@@ -554,6 +554,18 @@ main p a, .faq a { color: var(--accent); text-underline-offset: 3px; }
 .film { margin: 32px auto 0; max-width: 400px; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #07070a; border: 1px solid var(--line-2); border-radius: 6px; }
 .film figcaption { margin-top: 12px; font-size: 13px; line-height: 1.7; color: var(--faint); text-align: center; }
+/* 短片列表页 films/:每集一个竖屏播放器,新的一集放最前面 */
+.ep-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+.ep { display: grid; gap: 8px; align-content: start; }
+.ep video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #07070a; border: 1px solid var(--line-2); border-radius: 6px; }
+.ep-tag { margin: 4px 0 0; font: 600 12px/1.4 var(--mono); color: var(--muted); letter-spacing: .04em; }
+.ep-tag b { color: var(--paper); background: var(--ink); padding: 1px 6px; border-radius: 3px; }
+.ep h2 { margin: 0; font-size: 19px; line-height: 1.35; }
+.ep h2 a { color: var(--ink); text-decoration: none; }
+.ep h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ep p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--muted); }
+.ep .link-arrow { justify-self: start; font-size: 14px; }
+@media (max-width: 760px) { .ep-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } .ep p { font-size: 13.5px; } }
 .related { margin-top: 56px; }
 .related h2 { font-size: 20px; }
 
