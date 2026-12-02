@@ -27,6 +27,7 @@
 - 合作方式(全职 / 买代码工厂 / 项目):https://myaiwebdev.com/#cooperation
 - 服务与流程(接什么、怎么交付、怎么计费):https://myaiwebdev.com/services.html
 - 常见问题(身份、能力、合作、流程、技术栈):https://myaiwebdev.com/#faq
+- AI 工厂短片合集(每集 60 秒讲一个工位,在这一页直接播放;首页第二个区块也能直接播放):https://myaiwebdev.com/films/ · https://myaiwebdev.com/#films
 - Cap 立体版(照公司官网吉祥物原图重建的可动三维模型:七个动作,眼睛跟着鼠标,可与原图叠着对照):https://myaiwebdev.com/films/cap/
 - 短片《质检门》(AI 工厂第 3 集,60 秒竖屏:200 张报价里 145 张合计显示 0,页面却一切正常;出厂前的质检门拦下改动要说清哪条规矩、缺什么、怎么修;片中数字 2026-12-02 实测):https://myaiwebdev.com/films/gate/
 - 短片《接单员》(AI 工厂第 2 集,60 秒竖屏:210 张返工单里改主意的只有 2 张,第一个 AI 工位只做一件事:问;片中数字 2026-12-01 实测):https://myaiwebdev.com/films/intake/
