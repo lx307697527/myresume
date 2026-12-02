@@ -118,12 +118,10 @@
 <li><strong>配乐卡点。</strong>Python 从正弦波和噪声合成全部声音，120 BPM。每一道检查通过是一声轻响，第六道被拦下是一声蜂鸣，拦截理由一张卡一个钟琴音，所有音效落在半拍网格上，和画面同一帧。</li>
 <li><strong>人和 AI 怎么分工。</strong>这一集由定时任务无人值守完成：选题、钩子和分镜取的是 AI 的推荐方案，写在仓库里等人复核；脚本、代码和配乐由 AI（Claude Code）写，出片前查关键帧、转场、每一段的响度和信息安全红线。</li>
 </ul>
-<h2 id="s4">下载与源码</h2>
+<h2 id="s4">下载</h2>
 <ul>
 <li><a href="gate.mp4" download>短片（MP4，1080×1920，约 14MB）</a></li>
 <li><a href="cover-1080x1920.png" download>抖音封面（PNG，1080×1920）</a></li>
 <li><a href="score.m4a" download>原创配乐（AAC，60 秒）</a></li>
-<li><a href="https://github.com/lx307697527/myresume/blob/main/films/gate/README.md">脚本、分镜与数字口径</a> · <a href="https://github.com/lx307697527/myresume/blob/main/films/gate/douyin-post.md">抖音发布文案</a></li>
-<li><a href="https://github.com/lx307697527/myresume/tree/main/films/gate/src">全部源码</a>：一条命令重出整部片子</li>
 </ul>
 <h2 id="faq">常见问题</h2><h3>“200 张报价，145 张显示 0”是真事吗？</h3><p>是。它来自公司仓库里一张真实的事故单：员工系统的报价列表先取最近 200 张报价，再一次性把它们的明细行全部读回来，在浏览器里自己加总。读取接口一次最多回 1,000 行，在测试站重放这条查询，明细共 2,853 行，只回了 1,000 行；200 张里 145 张一行明细都没拿到，合计就印成了 0。片中的报价列表是按事故单重现的画面，不含任何真实报价和金额。</p><h3>“120 道检查”是怎么数的？</h3><p>2026-12-02 在公司仓库开发分支上数：检查脚本一共 131 个，其中 120 个被推送前的钩子、合并前的自动流水线或合并后的定时任务实际调用，另外 11 个写好了却没有地方调用，片子不算它们。120 道并不是每次改动都全部跑一遍，有的只在改到相关文件时才跑。首页笔记里的“109 道”是更早一次、按另一种口径数的。</p><h3>中小企业没有工程团队，怎么用“拦下要说清理由”？</h3><p>不用先写代码。把公司里所有“审核”“检查”的环节列出来，规定每一次“不通过”都必须写三样：依据哪条规矩、缺了什么、怎么改才能过。说不出这三样的拦，就先放行，再去补规矩。<a href="../../services.html">服务页</a>写了怎么一起把这一步搭起来。</p></div><section class="author-card" aria-labelledby="authorTitle"><h2 id="authorTitle">关于作者</h2><p><b>晨星·路西法</b>，AI 研发系统架构师，为一家营养品代工厂建了一座代码工厂，再用它造出 AllyOS 的全部业务系统。</p><p class="author-note">本片由作者与 AI 协作完成。片中数字均注明口径。吉祥物 Cap 为公司品牌资产，经授权使用。</p></section><div class="post-cta"><a class="btn" href="../../services.html">给你的公司也配一道 AI 质检门</a><a class="link-arrow" href="../intake/">看第 2 集《接单员》 <span aria-hidden="true">→</span></a></div></div></article></main><footer class="footer"><div class="wrap footer-row"><p>© <span id="year">2026</span> 晨星·路西法 · 成都</p><p class="footer-sub"><a href="../../index.html">首页</a> · <a href="../../notes/">工程笔记</a> · <a href="../../blog/">博客归档</a> · <a href="../../services.html">服务与流程</a> · <a href="../../blog/feed.xml">RSS</a> · 与 AI 协作构建 · 原生滚动，零框架</p></div></footer><script src="../../js/main.js" defer></script></body></html>
