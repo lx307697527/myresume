@@ -450,7 +450,7 @@ def newest_first(posts):
 # ============================================================ 页面片段
 def nav_html(lang: str, rel: str) -> str:
     if lang == "zh":
-        items = [("index.html#approach", "方案"), ("index.html#proof", "证据"), ("index.html#experience", "经历"),
+        items = [("films/", "短片"), ("index.html#approach", "方案"), ("index.html#proof", "证据"), ("index.html#experience", "经历"),
                  ("index.html#work", "合作"), ("services.html", "服务"), ("blog/", "博客"), ("index.html#faq", "问答")]
         current, small, cta, cta_text = "blog/", "AI 研发系统架构师", MAILTO_ZH, "预约 15 分钟"
         theme, burger, burger_close, nav_label, home_title = "切换深浅色", "打开菜单", "关闭菜单", "主导航", "回到首页"

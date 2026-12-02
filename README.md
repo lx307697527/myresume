@@ -3,33 +3,41 @@
 **在线地址:https://myaiwebdev.com**(品牌域名,唯一权威地址)· [GitHub Pages 镜像](https://lx307697527.github.io/myresume/)
 
 纯静态简历网站,无框架、无构建依赖,开箱即用。
-首页是滚动叙事:讲一座自动化代码开发工厂(claude-dev-harness)怎么造出 AllyOS,以及怎么买;真实数据驱动。
+首页 v6(2026-12-02)短而清楚:八个区块,桌面约 9 屏、手机约 11 屏;**短片放在第二屏**,导航第一项就是「短片」。
 
-## ✨ 设计原则(v5 · 自动化代码开发工厂 · 滚动叙事首页)
+## ✨ 设计原则(v6 · 短首页 · 短片前置)
 
-首页围绕一个比方讲:**AllyNutra 是一家营养品代工厂,原料进去、按工序、过质检,胶囊出来;我给它的软件也建了一座工厂
+首页仍然围绕一个比方讲:**AllyNutra 是一家营养品代工厂,原料进去、按工序、过质检,胶囊出来;我给它的软件也建了一座工厂
 (claude-dev-harness),需求进去、按规格、按工序、过质检,上线的代码出来。** 这座工厂现在单独出售。
 
-首页十个章节:开场 → 问题(混乱到秩序)→ 代码工厂(七层)→ 工序 → 出厂质检 → 证据 → 买一座工厂 → 经历 → 笔记 → 合作 / 联系 / 问答。
+首页八个区块:开场 → **01 短片** → 02 代码工厂(问题 + 七层 + 七道工序)→ 03 项目 → 04 买工厂 → 05 经历 → 06 笔记(+ 博客最新)→ 07 合作与联系 → 问答。
 三条路径分流:
 
-- **求职路径(HR / 技术负责人)**:「代码工厂」「证据」两章,AllyOS / TeacherCopilot 案例卡数字前置。
-- **买工厂路径(有研发团队的公司)**:首页「买一座工厂」章 + 服务页 `services.html#factory`,三种买法:工厂授权 / 装机交付 / 驻厂改进。
-- **获客路径(中小企业老板)**:服务页 `services.html`,用非技术语言写清接什么、怎么交付、怎么计费。
+- **求职路径(HR / 技术负责人)**:「代码工厂」「项目」两节,AllyOS / TeacherCopilot 案例卡数字前置。
+- **买工厂路径(有研发团队的公司)**:首页「买工厂」节 + 服务页 `services.html#factory`,三种买法:工厂授权 / 装机交付 / 驻厂改进。
+- **获客路径(中小企业老板)**:先看短片,再去服务页 `services.html`,用非技术语言写清接什么、怎么交付、怎么计费。
 
-### 首页 v5 的动效约定(`css/home.css`、`js/home.js` 顶部也写着)
+### 为什么从 v5 改到 v6
 
-首页从 v5 起**有意推翻** v4 的"不做视差 / pin、没有 scroll 监听"。做法照搬 AllyOS 官网首页的滚动叙事,用下面几条守住性能:
+v5 是照搬 AllyOS 官网的滚动叙事:五个被"钉住"的章节加起来要滚 2,380vh,桌面整页约 35 屏、手机约 25 屏,
+短片卡片排在第 28 屏的「08 · 笔记」里,几乎没人找得到。v6 去掉钉住和回放,把同样的内容压成卡片和网格。
 
-- **只有一个滚动监听**,用 `requestAnimationFrame` 合并;每帧只读一次滚动位置,只写变化了的 CSS 变量和属性
-- **被钉住的章节只读一个 `--p`(0→1)**,位移、透明度、3D 叠层、圆形展开都由它算;只动 transform / opacity / clip-path
-- **量尺寸只在加载和改窗口时**;手机地址栏伸缩不算改窗口
-- **静态版就是完整版**:所有文字和数字的默认值都是最终值。没有 JS、宽度 ≤ 760px、窗口高度 < 640px、
-  系统开了"减少动态效果",看到的都是完整静态版(不钉住、不回放、canvas 和 3D 叠层换成文字版)
-- **canvas 只在它那一章在屏幕上时逐帧画**;传送带离开屏幕就暂停
+### 首页 v6 的约定(`css/home.css`、`js/home.js` 顶部也写着)
+
+- **不钉住、不回放**;只有一个滚动监听(rAF 合并),只更新顶部阅读进度条;当前区块高亮用 IntersectionObserver
+- **短片区(`#films`)点封面在原地播放**,同一时间只播一部;没有 JS 时封面就是指向短片页的链接
+- **手机(≤ 760px)上**,短片、七层厂房、项目小卡、三种买法改成横向滑动的一排,不把页面拉长
+- 动效只剩标题入场、终端回放、数字累加;系统开了"减少动态效果"全部关掉
 - **零框架**,系统字体,无网络字体;颜色纪律不变:强调靠实心近黑,不靠色相;点击区域 ≥ 44px;390px 宽无横向滚动
+- 旧链接里的锚点都还在:`#problem` `#pipeline` `#guards` 落在「代码工厂」节,`#work` `#cooperation` 落在「合作与联系」节
 
-服务页、笔记、博客仍然用 `css/style.css` + `js/main.js`,那边的 v4 约定不变(原生滚动、只有入场淡入)。
+服务页、笔记、博客、短片页仍然用 `css/style.css` + `js/main.js`,那边的约定不变(原生滚动、只有入场淡入)。
+
+### 加新一集短片时,首页要改的两处
+
+1. `index.html` 的 `#films`:在 `.film-row` 最前面加一张 `.film` 卡片(封面用 `poster.jpg`,`data-video` 指向 mp4),
+   把「最新」标签从上一集挪过来;卡片超过 3 张时把最旧的一张删掉(它仍在 `films/` 列表里)。
+2. `films/index.html`:在 `.ep-list` 最前面加一项,同样挪「最新」标签,改「共 N 集」和「最近更新」,JSON-LD 的 `ItemList` 加一条。
 
 ### 数字口径(2026-11-28 在 AllyOS `develop` 分支实测)
 
@@ -44,7 +52,7 @@
 
 改数字时 `index.html`(正文 + JSON-LD)、`services.html`、`llms.txt` 三处一起改。
 
-交付前自检:桌面浅色 / 深色、手机 390px 截图无溢出;控制台无报错。v5 上线后需要重新跑一次 Lighthouse 移动端
+交付前自检:桌面浅色 / 深色、手机 390px 截图无溢出;控制台无报错。v6 上线后需要重新跑一次 Lighthouse 移动端
 (v4 在 2026-11-13 实测为 性能 99 / 无障碍 100 / 最佳实践 100 / SEO 100,LCP 1.8s)。
 
 ## 🎬 AllyOS 短片(Remotion)
@@ -59,13 +67,13 @@ npm run render     # 输出 assets/allyos-film.mp4、assets/allyos-poster.jpg、
 ```
 
 - 片中所有数字集中在 `video/src/data.ts`(2026-11-13 AllyOS 仓库实测),改完重新 render 即可
-- v5 首页不再内嵌短片(数字还是 2026-11-13 快照);`assets/` 里的成片和海报保留,更新 `data.ts` 重新 render 后可以再放回首页
+- 首页不内嵌这部 AllyOS 短片(数字还是 2026-11-13 快照);`assets/` 里的成片和海报保留,更新 `data.ts` 重新 render 后可以再放回首页
 - 分享卡片 `og-image.png` 由同一工程的 `OgCard` 静帧生成,视觉语言与短片一致
 - 渲染时优先用本机 Chromium(`REMOTION_BROWSER` 环境变量可指定),没有则由 Remotion 自动下载
 
 ## 🌙 《夜班》抖音短片(Canvas + 代码合成配乐)
 
-60 秒竖屏短片,页面 [`night-shift/`](night-shift/)(https://myaiwebdev.com/night-shift/),首页「08 · 笔记」第一张卡片链过去。
+60 秒竖屏短片,页面 [`night-shift/`](night-shift/)(https://myaiwebdev.com/night-shift/),首页「01 · 短片」和短片列表页 [`films/`](films/) 都能直接播放。
 周日凌晨 3:23 车间熄灯,一条生产线还在给胶囊盖章,胶囊裂开:它生产的不是胶囊,是软件。
 
 - **一个目录装全部**:页面、网页版成片、抖音封面、海报 / 缩略图 / 分享卡、原创配乐、脚本与分镜(`night-shift/README.md`)、
@@ -78,7 +86,7 @@ npm run render     # 输出 assets/allyos-film.mp4、assets/allyos-poster.jpg、
 
 ## 🎬 《质检门》AI 工厂第 3 集
 
-60 秒竖屏短片,页面 [`films/gate/`](films/gate/)(https://myaiwebdev.com/films/gate/),首页「08 · 笔记」第一张卡片链过去。
+60 秒竖屏短片,页面 [`films/gate/`](films/gate/)(https://myaiwebdev.com/films/gate/),首页「01 · 短片」和短片列表页 [`films/`](films/) 都能直接播放。
 员工说「改好了,没问题」,第二天报价列表的合计大面积显示 0:一页 200 张报价,145 张读成 0,页面不报错、不转圈。
 看起来没问题,才是最大的问题;出厂前的质检门只要证据,拦下就说清理由:哪条规矩、缺什么、怎么修。
 
@@ -88,7 +96,7 @@ npm run render     # 输出 assets/allyos-film.mp4、assets/allyos-poster.jpg、
 
 ## 🎬 《接单员》AI 工厂第 2 集
 
-60 秒竖屏短片,页面 [`films/intake/`](films/intake/)(https://myaiwebdev.com/films/intake/),首页「08 · 笔记」第一张卡片链过去。
+60 秒竖屏短片,页面 [`films/intake/`](films/intake/)(https://myaiwebdev.com/films/intake/),首页「01 · 短片」和短片列表页 [`films/`](films/) 都能直接播放。
 老板说一句「做个报价功能」,员工回「好的老板」,三天后返工;翻了 210 张返工单,改主意的只有 2 张:不是你变卦,是没人问你。
 第一个 AI 工位只做一件事:问。
 
@@ -136,7 +144,7 @@ python3 scripts/test_blog.py                              # 证明红线规则�
 ├── assets/         # Remotion 渲染产物:allyos-film.mp4 + allyos-poster.jpg
 ├── video/          # 短片源码(Remotion 工程,不参与网站运行)
 ├── night-shift/    # 《夜班》短片页 + 成片 / 封面 / 配乐 / 脚本 / 发布文案;src/ 是逐帧渲染与配乐合成源码
-├── films/          # 短片系列方案(README.md)与工作流(WORKFLOW.md);每集一个目录,第 2 集起在 films/<片名>/;.claude/skills/ai-short-film 是 AI 入口
+├── films/          # 短片列表页 index.html(每集一个播放器);短片系列方案(README.md)与工作流(WORKFLOW.md);每集一个目录,第 2 集起在 films/<片名>/;.claude/skills/ai-short-film 是 AI 入口
 ├── css/style.css   # 样式(主题色在 :root 与 html[data-theme="light"] 变量中)
 ├── js/main.js      # 交互脚本(约 5KB,零依赖,无 scroll 监听)
 ├── robots.txt      # 爬虫规则(已明确放行 GPTBot / ClaudeBot / PerplexityBot 等 AI 爬虫)
