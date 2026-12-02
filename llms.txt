@@ -42,7 +42,6 @@
 - 职业:AI 研发系统架构师(AllyNutra · AllyOS)/ 全栈工程师 / AI 应用工程师
 - 城市:中国成都(远程友好)
 - 经验:12 年前端与全栈(2014 年起),3 年 Python 后端,3 年大模型 Agent 开发,4 年团队管理(30+ 人)
-- 学历:西华大学 本科 · 制药工程(2010–2014)
 - 邮箱:307697527@qq.com
 - GitHub:https://github.com/lx307697527
 - 多 Agent Repo Map 公开模板(通用化示例,非客户内部文件):https://github.com/lx307697527/myresume/blob/main/examples/repo-map.template.md
