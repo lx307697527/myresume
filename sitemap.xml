@@ -60,7 +60,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -69,9 +69,45 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/" />
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/" />
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/" />
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/</loc>

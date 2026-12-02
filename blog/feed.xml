@@ -5,8 +5,24 @@
     <link>https://myaiwebdev.com/blog/</link>
     <description>成都 AI 研发系统架构师晨星·路西法的实战笔记:每篇从 AllyOS 的真实问题出发,讲清问题、解法和实测数字,覆盖 Claude Code、多 Agent 研发流水线、事故复盘与业务系统数字化。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 30 Nov 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>自建大模型挂了自动切云端,超时到底该设多少?</title>
+      <link>https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0800</pubDate>
+      <category>架构取舍</category>
+      <description>给自建模型配云端备胎时,本地那一跳必须有自己的超时,否则它&quot;挂住不回&quot;时备胎永远轮不到;超时按&quot;谁在等&quot;分两档:有人盯着页面等的设 25 秒,后台任务设 60 秒,并保证&quot;本地超时 + 一次云端调用&quot;小于平台 150 秒的请求上限。另外,本地服务回 401/403 或一张 HTML 页面时也要切云端,但云端自己的 401 不切,免得把过期密钥藏起来。</description>
+    </item>
+    <item>
+      <title>增量同步按修改时间续拉,为什么会永久漏掉几条记录?</title>
+      <link>https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/</guid>
+      <pubDate>Tue, 01 Dec 2026 08:00:00 +0800</pubDate>
+      <category>事故复盘</category>
+      <description>增量同步用&quot;修改时间 &gt; 上次最大时间&quot;做水位、每次又限量拉取时,上限一旦切在一组修改时间完全相同的记录中间,这组剩下的就永远不满足&quot;严格大于&quot;,被永久漏掉。解法是在水位旁再记&quot;这一刻已按 id 读到哪&quot;,按 id 把这组读完,并保证出错的运行绝不把书签写空。2026-12-01 实测:修复前 7 条复现测试红 6 条,修复后全绿。</description>
+    </item>
     <item>
       <title>删了一列,旧函数却不报错?plpgsql_check 接入 CI 实录</title>
       <link>https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/</link>
