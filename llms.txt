@@ -24,7 +24,7 @@
 - TeacherCopilot 案例(1 人从需求到收费,已盈利):https://myaiwebdev.com/#teachercopilot
 - 工程证据汇总:https://myaiwebdev.com/#proof
 - 案例集(三个交付案例,每个注明证据等级与数字口径):https://myaiwebdev.com/cases/
-- 案例 01 · BrandPal 本体问数 Agent(本体层 + 六步问数管道,已上线):https://myaiwebdev.com/cases/ontology-data-agent/
+- 案例 01 · BrandPal 本体问数 Agent(BrandPal OS 的数据问数与洞察系统按本方案建成并上线):https://myaiwebdev.com/cases/ontology-data-agent/
 - 案例 02 · AllyOS 全流程系统(AI 写代码,人拍板与验收;询盘到发货):https://myaiwebdev.com/cases/allyos/
 - 案例 03 · AI 原生交付工作流(七道工序 + 发布列车 + 事故 → 规则 → 守卫,可安装为 claude-dev-harness):https://myaiwebdev.com/cases/ai-native-delivery/
 - 职业经历(霸王茶姬、龙湖集团、Dell EMC、新浪支付):https://myaiwebdev.com/#experience

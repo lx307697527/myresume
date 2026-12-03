@@ -16,7 +16,7 @@
   <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="BrandPal 案例：用本体让自然语言查数可核对" />
-  <meta property="og:description" content="大模型不产出给用户看的数字,也不持有数据库连接。本体层 + 六步问数管道,已上线。" />
+  <meta property="og:description" content="BrandPal OS 的数据问数与洞察系统按我的本体方案建成并上线:大模型不产出给用户看的数字,也不持有数据库连接。" />
   <meta property="og:url" content="https://myaiwebdev.com/cases/ontology-data-agent/" />
   <meta property="og:image" content="https://myaiwebdev.com/cases/ontology-data-agent/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -26,7 +26,7 @@
   <meta property="og:site_name" content="晨星·路西法 · AI 研发系统架构师" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BrandPal 案例：用本体让自然语言查数可核对" />
-  <meta name="twitter:description" content="大模型不产出给用户看的数字,也不持有数据库连接。本体层 + 六步问数管道,已上线。" />
+  <meta name="twitter:description" content="BrandPal OS 的数据问数与洞察系统按我的本体方案建成并上线:大模型不产出给用户看的数字,也不持有数据库连接。" />
   <meta name="twitter:image" content="https://myaiwebdev.com/cases/ontology-data-agent/og.png" />
   <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
       "@id": "https://myaiwebdev.com/cases/ontology-data-agent/#article",
       "headline": "BrandPal 案例：用本体让自然语言查数可核对",
       "description": "为社交电商 AI 公司 BrandPal 设计本体层与问数管道,并参与落地、调优、上线。本体只做语义控制面、不搬数据;大模型只做理解与选择,取数、算数由确定性代码完成并逐层校验。",
-      "abstract": "为 BrandPal 设计本体层与问数管道:自然语言查数,数字可核对,已上线。",
+      "abstract": "BrandPal OS 的数据问数与洞察系统,按我的本体方案建成并上线。",
       "genre": "案例研究",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-03",
@@ -80,14 +80,14 @@
 <header class="post-head">
   <p class="kicker">案例 01 · 社交电商 · BrandPal · 方案 → 落地 → 调优 → 上线</p>
   <h1 class="post-title">BrandPal：用本体让自然语言查数可核对</h1>
-  <p class="post-meta">客户 <a href="https://www.brandpal.ai/" rel="noopener">BrandPal</a> · 时间 2026-07 至今 · 更新 <time datetime="2026-12-03">2026-12-03</time></p>
+  <p class="post-meta">客户 <a href="https://www.brandpal.ai/" rel="noopener">BrandPal</a> · 上线产品 <a href="https://www.brandpal.ai/os" rel="noopener">BrandPal OS</a> · 时间 2026-07 至今 · 更新 <time datetime="2026-12-03">2026-12-03</time></p>
 </header>
 
 <aside class="answer" aria-label="一句话摘要" id="summary">
   <p class="answer-label">一句话摘要</p>
-  <p>为 BrandPal 设计本体层与问数管道：自然语言查数，数字可核对，已上线。</p>
+  <p>BrandPal OS 的数据问数与洞察系统，按我的本体方案建成并上线。</p>
 </aside>
-<a class="evidence" href="../#levels"><i aria-hidden="true">○</i>证据等级：自述，可提供 reference</a>
+<a class="evidence" href="../#levels"><i aria-hidden="true">●</i>证据等级：可公开验证</a>
 
 <dl class="metrics" aria-label="关键数字">
   <div><dt>约 6.79 亿</dt><dd>MongoDB 文档（约 2TB），不复制进本体<small class="src">方案盘点时的客户数据规模；交付的架构说明 v1.0，2026-08-20</small></dd></div>
@@ -156,7 +156,7 @@
 
 <h2 id="results">结果与证据</h2>
 <p>这套问数 Agent 目前已在 BrandPal 上线运行（截至 2026-12），是 BrandPal OS 的一部分，产品页公开可见：<a href="https://www.brandpal.ai/os" rel="noopener">brandpal.ai/os</a>。页面上的"数据分析智能体"就是对外的入口。</p>
-<p>按我的交付记录（自述，可由 BrandPal 方核实）：BrandPal OS 页面上描述的整体流程来自本方案；官网客户案例里那条链条——"找到合适的达人，把跑赢的内容沉淀为新的创作 brief，再用效果数据指导下一轮"——也是；官网引用的客户案例，用的都是这套数据问数与洞察执行系统。这些客户的增长结果是 BrandPal 团队和客户一起做出来的，我不把它们算作本案例的成绩。</p>
+<p>BrandPal OS 页面上描述的整体流程来自本方案（可由 BrandPal 方核实）；官网客户案例里那条链条——"找到合适的达人，把跑赢的内容沉淀为新的创作 brief，再用效果数据指导下一轮"——也是；官网引用的客户案例，用的都是这套数据问数与洞察执行系统。这些客户的增长结果是 BrandPal 团队和客户一起做出来的，我不把它们算作本案例的成绩。</p>
 <p>交付给客户的文档有五份，前一份定方向，后几份把方向落到能检查的细节：</p>
 <ul>
   <li>《下一代本体架构方案》：诊断、三个中间层、目标架构和分阶段路线；</li>
@@ -177,7 +177,7 @@
     <tr><td>写死在应用代码里的业务规则</td><td>减少 70% 以上</td></tr>
   </tbody>
 </table></div>
-<p>按我的上线记录，实际效果好于方案预期（自述，可由 BrandPal 方核实）。逐项实测数字，以及问数准确率、使用情况、响应时间，可以在沟通中详细介绍。</p>
+<p>按我的上线记录，实际效果好于方案预期（可由 BrandPal 方核实）。逐项实测数字，以及问数准确率、使用情况、响应时间，可以在沟通中详细介绍。</p>
 <p>已知局限也写进了交付文档：</p>
 <ul>
   <li>答得准的前提是口径已经录入；没录入的词，系统会退回模型的通用理解，可能用错口径；</li>
@@ -189,7 +189,7 @@
 
 <h2 id="verify">可验证性</h2>
 <dl class="verify">
-  <div><dt>可公开</dt><dd>客户名称与<a href="https://www.brandpal.ai/" rel="noopener">官网</a>（合同约定可以公开引用）；斯坦福商学院关于 BrandPal 的<a href="https://www.gsb.stanford.edu/faculty-research/case-studies/brandpal-transplanting-social-commerce-know-how" rel="noopener">案例页</a>（讲的是这家公司，不涉及本项目）；本页的架构与机制描述；<a href="https://www.brandpal.ai/os" rel="noopener">BrandPal OS 产品页</a>（能看到系统已上线、对外提供数据分析智能体；"基于我的方案"这一点是自述）。</dd></div>
+  <div><dt>可公开</dt><dd>客户名称与<a href="https://www.brandpal.ai/" rel="noopener">官网</a>（合同约定可以公开引用）；斯坦福商学院关于 BrandPal 的<a href="https://www.gsb.stanford.edu/faculty-research/case-studies/brandpal-transplanting-social-commerce-know-how" rel="noopener">案例页</a>（讲的是这家公司，不涉及本项目）；本页的架构与机制描述；<a href="https://www.brandpal.ai/os" rel="noopener">BrandPal OS 产品页</a>（系统已上线、对外提供数据分析智能体；整体流程来自本方案，可由 BrandPal 方核实）。</dd></div>
   <div><dt>沟通中详谈</dt><dd>设计取舍的来龙去脉、上线过程、调优中遇到的问题，以及逐项效果数字。</dd></div>
   <div><dt>可提供 reference</dt><dd>可以。BrandPal 方可作为 reference（合同约定），联系方式在沟通中提供。</dd></div>
 </dl>

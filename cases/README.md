@@ -6,7 +6,7 @@
 | 页面 | 地址 | 证据等级 |
 |---|---|---|
 | 列表页 | `/cases/` | —(底部 `#levels` 解释三档) |
-| 案例 01 · BrandPal 本体问数 Agent | `/cases/ontology-data-agent/` | ○ 自述,可提供 reference |
+| 案例 01 · BrandPal 本体问数 Agent | `/cases/ontology-data-agent/` | ● 可公开验证(BrandPal OS 产品页) |
 | 案例 02 · AllyOS | `/cases/allyos/` | ● 可公开验证(可预约演示) |
 | 案例 03 · AI 原生交付工作流 | `/cases/ai-native-delivery/` | ● 可公开验证(可预约演示) |
 
@@ -75,7 +75,7 @@ AllyOS 的数字和首页、服务页、`llms.txt` 是同一个 2026-11-28 快�
   可预约屏幕共享演示;AllyNutra 方可作 reference。
 - claude-dev-harness:也装在 TeacherCopilot,这套做法是从 TeacherCopilot 带进 AllyOS 的。
 - 按公开来源处理(业主可推翻):不写"硅谷",按 BrandPal 官网写总部在加州 Glendale;引用斯坦福商学院教学案例公开页。
-- 证据等级按列表页 `#levels` 的定义:02 / 03 可预约演示 → ●;01 客户已具名、数据可公开、角色由 BrandPal 方核实 → ○。
+- 证据等级按列表页 `#levels` 的定义:02 / 03 可预约演示 → ●;01 原为 ○,业主 2026-12-03 要求改为 ●:BrandPal OS 产品页公开可查,整体流程来自本方案(BrandPal 方可核实)。
 
 ## 分享图(OG)
 
