@@ -291,14 +291,14 @@ if cur and os.path.isabs(cur) and os.path.relpath(cur, main_root) == &quot;.gith
         <p>If a sync asks for &quot;updated_at &gt; last max timestamp&quot; and each run has a page cap, a cap that cuts through records sharing one timestamp loses the rest of that group for good. Fix it by storing &quot;within this instant, read up to id X&quot; next to the watermark, and never let a failed run blank the cursor. Measured 2026-12-01: 6 of 7 reproduction tests failed before the fix, all 7 pass after.</p>
       </li>
       <li>
-        <p class="case-meta">Architecture Decisions · <time datetime="2026-12-02">2026-12-02</time></p>
-        <h3><a href="../../../en/blog/local-llm-cloud-fallback-timeout/">Self-hosted LLM with cloud fallback: what timeout should you set?</a></h3>
-        <p>Give the self-hosted hop its own timeout, or a hung local server means the cloud fallback never runs. Use 25 seconds when a person watches a page and 60 for background jobs, so &quot;local timeout + one cloud call&quot; fits the platform&#x27;s 150-second limit. Fall back on a local 401/403 or HTML page, but still stop on a cloud 401.</p>
+        <p class="case-meta">For Business Owners · <time datetime="2026-12-03">2026-12-03</time></p>
+        <h3><a href="../../../en/blog/stop-two-sales-reps-calling-same-lead/">How do you stop two sales reps from calling the same lead?</a></h3>
+        <p>Don&#x27;t make the first caller the owner. Add a separate &quot;working this lead&quot; mark: the first rep to call, text or email gets it; it is derived from contact history you already keep, so no backfill; it never expires; a second rep gets a warning with &quot;Call anyway&quot;, not a block; only a manager can move or clear it, and each change is logged.</p>
       </li>
       <li>
-        <p class="case-meta">AI Dev Pipeline · <time datetime="2026-11-30">2026-11-30</time></p>
-        <h3><a href="../../../en/blog/static-analysis-baseline-legacy-codebase/">Add plpgsql_check to CI Without Drowning in Legacy Errors</a></h3>
-        <p>PostgreSQL plans PL/pgSQL queries only on first run, so a dropped column silently breaks functions that still name it. Run plpgsql_check in CI inside a rolled-back transaction, report only until you know the backlog, then freeze it in a shrink-only baseline that fails on any new error. Of 1,632 functions, 7 had errors; 2 were real bugs.</p>
+        <p class="case-meta">For Business Owners · <time datetime="2026-12-03">2026-12-03</time></p>
+        <h3><a href="../../../en/blog/match-leads-to-company-by-email-domain/">How to match a new lead to an existing account by email domain</a></h3>
+        <p>Use the email domain as the company key, but give public mailboxes (Gmail, Outlook, Yahoo), throwaway domains and your own domain no key. Keep public mailboxes in a maintained list, not a heuristic. Don&#x27;t fold subdomains. A match only flags the lead for its existing owner; staff confirm attaching the contact. If one domain fits several owned companies, tell a manager.</p>
       </li>
     </ul>
       </section>
