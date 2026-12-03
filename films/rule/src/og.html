@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>立规矩 · share card</title>
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-sc/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-sc/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/roboto-slab/700.css">
+<style>html,body{margin:0;background:#000}#c{display:none}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<canvas id="og" width="1200" height="630"></canvas>
+<script src="film.js"></script>
+<script>
+// 1200×630 share card: Cap in the light on the right, the title and the hook on the left.
+window.renderOg = async () => {
+  await window.filmReady;
+  const og = document.getElementById('og').getContext('2d');
+  await document.fonts.load('900 150px "Noto Serif SC"', '立规矩');
+  await document.fonts.load('700 40px "Noto Serif SC"', '这个错，上回不是改了？错两次，是没立规矩');
+  await document.fonts.load('500 22px "Noto Sans SC"', '60 秒短片 · AI 工厂第 4 集 · myaiwebdev.com');
+  const g0 = og.createRadialGradient(950, 360, 20, 950, 360, 420);
+  og.fillStyle = '#0A1424'; og.fillRect(0, 0, 1200, 630);
+  g0.addColorStop(0, 'rgba(240,168,41,0.28)'); g0.addColorStop(1, 'rgba(240,168,41,0)');
+  og.fillStyle = g0; og.fillRect(0, 0, 1200, 630);
+  const cap = new Image(); cap.src = 'cap.webp'; await cap.decode();
+  og.fillStyle = 'rgba(0,0,0,0.45)'; og.beginPath(); og.ellipse(950, 590, 110, 14, 0, 0, Math.PI * 2); og.fill();
+  og.drawImage(cap, 950 - 136, 70, 272, 522);
+  og.textBaseline = 'alphabetic';
+  og.font = '500 22px "JetBrains Mono"'; og.letterSpacing = '6px'; og.fillStyle = '#F0A829';
+  og.fillText('AI FACTORY · EP.04', 80, 140);
+  og.font = '900 150px "Noto Serif SC"'; og.letterSpacing = '20px'; og.fillStyle = '#F4F5F8';
+  og.shadowColor = 'rgba(240,168,41,0.4)'; og.shadowBlur = 40;
+  og.fillText('立规矩', 72, 300);
+  og.shadowBlur = 0; og.letterSpacing = '0px';
+  og.font = '700 40px "Noto Serif SC"'; og.fillStyle = '#F4F5F8';
+  og.fillText('这个错，上回不是改了？', 80, 390);
+  og.fillStyle = '#F0A829';
+  og.fillText('错两次，是没立规矩', 80, 448);
+  og.font = '500 22px "Noto Sans SC"'; og.fillStyle = 'rgba(244,245,248,0.6)';
+  og.fillText('60 秒短片 · AI 工厂第 4 集 · myaiwebdev.com', 80, 560);
+  return document.getElementById('og').toDataURL('image/png').split(',')[1];
+};
+</script>
+</body>
+</html>
