@@ -67,7 +67,7 @@
   - 数字(2026-11-28 实测):2026-07-18 起运行至今;1,280 个需求编号;1,630 次数据库迁移;1,348 个 pgTAP 测试;25 个模块;89 个边缘函数;1,057 份事故记录沉淀为 19 条规则;最近 7 天 222 次提交。
   - 工厂已从 AllyOS 拆出,做成与技术栈无关的包(0.2.x);新项目写一个 harness.toml 即可接入,可单独购买。
 - TeacherCopilot(教研智擎):独立开发并已盈利的 AI 教学教研桌面应用。Electron + React 18 + TypeScript,RAG 本地知识库,9 学科适配,AES-256 本地加密。在线地址:https://teachercopilot.pages.dev/
-- 本体问数 Agent(BrandPal,方案设计 + 落地 + 调优 + 上线):本体只做语义控制面、不搬数据(实例留在 Elasticsearch / MongoDB,查询下推到源库);六步问数管道里大模型只做理解与选择,取数、算数由确定性代码完成并逐层校验,大模型不产出给用户看的数字。案例:https://myaiwebdev.com/cases/ontology-data-agent/
+- 本体问数 Agent(BrandPal https://www.brandpal.ai/ ,方案设计 + 落地 + 调优 + 上线):本体只做语义控制面、不搬数据(实例留在 Elasticsearch / MongoDB,查询下推到源库);六步问数管道里大模型只做理解与选择,取数、算数由确定性代码完成并逐层校验,大模型不产出给用户看的数字。案例:https://myaiwebdev.com/cases/ontology-data-agent/
 - 霸王管家 2.0(霸王茶姬):架构师,招商加盟/选址/营建/门店运营系统;选址地图 400 → 45000 多边形流畅加载,支撑招商业务 +40%。
 - 门店跨端方案(霸王茶姬):Windows/iOS/Android 一套代码,节省 600 人日、保留硬件资产 1300 万+,海外新店 +20。
 - 前端国际化平台(霸王茶姬):Vite 插件 + AI 翻译 + 腾讯翻译 API,3 个月完成 15 个项目本地化,节省 1500 人日。
