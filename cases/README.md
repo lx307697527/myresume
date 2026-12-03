@@ -74,7 +74,8 @@ AllyOS 的数字和首页、服务页、`llms.txt` 是同一个 2026-11-28 快�
 | 6 | 02 / 03 | 能否提供 AllyNutra 方 reference |
 | 7 | 03 | claude-dev-harness 有没有在 AllyOS 之外的仓库装过 |
 
-业主已确认(2026-12-03):BrandPal 官网 `https://www.brandpal.ai/` 可外链;系统已上线;案例 02 不写角色,全站仍用"AI 研发系统架构师"。
+业主已确认(2026-12-03):BrandPal 官网 `https://www.brandpal.ai/` 可外链;系统已上线,即 BrandPal OS 的数据分析智能体(`https://www.brandpal.ai/os`),
+官网案例描述的流程来自本方案、官网引用的客户案例基于这套系统(页面上标为自述;客户的增长结果不算本案例成绩);案例 02 不写角色,全站仍用"AI 研发系统架构师"。
 按公开来源处理(业主可推翻):不写"硅谷",按 BrandPal 官网 milestones 页写总部在加州 Glendale;斯坦福商学院确有教学案例
 《BrandPal: Transplanting Social Commerce Know-How》,正文引用并链到它的公开页。
 
