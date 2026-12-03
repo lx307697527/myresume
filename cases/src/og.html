@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>案例分享卡 1200×630</title>
+<!-- 只给 render-og.mjs 截图用,网站不链接它。配色与站点暗场区块一致(--d-bg / --d-ink),强调靠实心近白,不靠色相。 -->
+<style>
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; background: #1e2124; color: #f2f3f5; overflow: hidden;
+         font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif; }
+  .card { box-sizing: border-box; width: 1200px; height: 630px; padding: 72px 80px 56px; display: grid; grid-template-rows: auto 1fr auto; }
+  .eyebrow { font: 600 22px/1.4 ui-monospace, "JetBrains Mono", "WenQuanYi Zen Hei Mono", monospace; letter-spacing: .08em; color: #a6abb1; }
+  h1 { margin: 28px 0 0; font-size: 58px; line-height: 1.22; font-weight: 800; letter-spacing: -.01em; max-width: 1040px; text-wrap: balance; }
+  .sum { margin: 22px 0 0; font-size: 28px; line-height: 1.5; color: #d4d7db; max-width: 980px; }
+  .foot { display: flex; align-items: flex-end; justify-content: space-between; border-top: 1px solid #4a4e53; padding-top: 22px; }
+  .key b { display: block; font-size: 54px; line-height: 1; font-weight: 800; }
+  .key span { display: block; margin-top: 10px; font-size: 22px; color: #a6abb1; }
+  .site { font: 500 22px/1.4 ui-monospace, "JetBrains Mono", "WenQuanYi Zen Hei Mono", monospace; color: #a6abb1; text-align: right; }
+  .site b { display: block; color: #f2f3f5; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1><p class="sum" id="sum"></p></div>
+  <div></div>
+  <div class="foot"><p class="key"><b id="num"></b><span id="unit"></span></p><p class="site"><b>晨星·路西法</b>myaiwebdev.com/cases</p></div>
+</div>
+<script>
+  window.setCard = (c) => {
+    for (const k of ['eyebrow', 'title', 'sum', 'num', 'unit']) document.getElementById(k).textContent = c[k];
+    return document.fonts.ready;
+  };
+</script>
+</body>
+</html>
