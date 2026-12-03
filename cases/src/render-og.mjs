@@ -13,7 +13,7 @@ const cards = [
   { out: 'og.png', eyebrow: 'CASE STUDIES · 案例集', title: '三个真实交付，数字都带口径',
     sum: '本体问数 Agent · AllyOS 全流程系统 · AI 原生交付工作流', num: '3', unit: '个案例，每个标明证据等级' },
   { out: 'ontology-data-agent/og.png', eyebrow: '案例 01 · 社交电商 · BrandPal', title: '用本体让自然语言查数可核对',
-    sum: '大模型只做理解与选择；取数、算数由确定性代码完成并逐层校验。', num: '约 100 条', unit: '算法，绝大多数是确定性代码' },
+    sum: 'BrandPal OS 的数据问数与洞察系统，按我的本体方案建成并上线。', num: '约 100 条', unit: '算法，绝大多数是确定性代码' },
   { out: 'allyos/og.png', eyebrow: '案例 02 · 营养补充剂代工 · AllyNutra', title: 'AllyOS：AI 写代码，撑起询盘到发货的全部流程',
     sum: '人拍板与验收，AI 执行开发；质量守卫与发布列车让它不出事。', num: '1,280', unit: '个需求走完同一条流水线（2026-11-28）' },
   { out: 'ai-native-delivery/og.png', eyebrow: '案例 03 · 方法论', title: 'AI 原生交付工作流：可安装的开发纪律',
