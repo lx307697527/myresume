@@ -6,9 +6,9 @@
 | 页面 | 地址 | 证据等级 |
 |---|---|---|
 | 列表页 | `/cases/` | —(底部 `#levels` 解释三档) |
-| 案例 01 · BrandPal 本体问数 Agent | `/cases/ontology-data-agent/` | ◐ 客户保密,可口头介绍 |
-| 案例 02 · AllyOS | `/cases/allyos/` | ○ 自述,可提供 reference |
-| 案例 03 · AI 原生交付工作流 | `/cases/ai-native-delivery/` | ○ 自述,可提供 reference |
+| 案例 01 · BrandPal 本体问数 Agent | `/cases/ontology-data-agent/` | ○ 自述,可提供 reference |
+| 案例 02 · AllyOS | `/cases/allyos/` | ● 可公开验证(可预约演示) |
+| 案例 03 · AI 原生交付工作流 | `/cases/ai-native-delivery/` | ● 可公开验证(可预约演示) |
 
 链接里不放客户名(案例 01 用 `ontology-data-agent`),以后改成匿名也不用换地址。
 
@@ -62,22 +62,20 @@ AllyOS 的数字和首页、服务页、`llms.txt` 是同一个 2026-11-28 快�
 
 ## 待确认清单(上线前必须清零)
 
-`python3 scripts/check_cases.py` 会列出页面里每一处 `[[待确认]]` 的位置。截至 2026-12-03:
+`python3 scripts/check_cases.py`(严格模式)会列出页面里每一处 `[[待确认]]` 的位置。**截至 2026-12-03 已清零。**
+以后新增不确定的信息,照旧用 `<mark class="tbd">[[待确认: …]]</mark>` 标出并在这里登记。
 
-| # | 页面 | 内容 |
-|---|---|---|
-| 1 | 01 | 项目起止时间(交付文档日期为 2026-07 至 2026-08) |
-| 2 | 01 | 客户数据规模(MongoDB 约 6.79 亿 / ES 约 1.75 亿文档)可否公开 |
-| 3 | 01 | 能否提供 BrandPal 方 reference |
-| 4 | 02 | "3 个月产出约 300 万行"的起止时间(网站口径 2026-07-18 起,约 4.5 个月) |
-| 5 | 02 / 03 | 能否约屏幕共享演示 |
-| 6 | 02 / 03 | 能否提供 AllyNutra 方 reference |
-| 7 | 03 | claude-dev-harness 有没有在 AllyOS 之外的仓库装过 |
+业主确认记录(2026-12-03):
 
-业主已确认(2026-12-03):BrandPal 官网 `https://www.brandpal.ai/` 可外链;系统已上线,即 BrandPal OS 的数据分析智能体(`https://www.brandpal.ai/os`),
-官网案例描述的流程来自本方案、官网引用的客户案例基于这套系统(页面上标为自述;客户的增长结果不算本案例成绩);案例 02 不写角色,全站仍用"AI 研发系统架构师"。
-按公开来源处理(业主可推翻):不写"硅谷",按 BrandPal 官网 milestones 页写总部在加州 Glendale;斯坦福商学院确有教学案例
-《BrandPal: Transplanting Social Commerce Know-How》,正文引用并链到它的公开页。
+- BrandPal:官网 `https://www.brandpal.ai/` 可外链;系统已上线,即 BrandPal OS 的数据分析智能体(`https://www.brandpal.ai/os`);
+  BrandPal OS 的整体流程与官网客户案例的链条来自本方案,官网客户案例基于这套系统(页面标为自述,客户增长结果不算本案例成绩);
+  项目时间 2026-07 至今;客户数据规模可公开;BrandPal 方可作 reference(合同约定);上线效果好于原始方案的六项目标(自述)。
+- AllyOS:不写角色,全站仍用"AI 研发系统架构师";"3 个月约 300 万行"按建仓日 2026-07-17 起算,口径为前 3 个月全部文件累计新增
+  3,236,687 行(`git log --no-merges --numstat` 截至 2026-10-17 的提交 8d1c7bb);同日代码文件现存 1,830,297 行;
+  可预约屏幕共享演示;AllyNutra 方可作 reference。
+- claude-dev-harness:也装在 TeacherCopilot,这套做法是从 TeacherCopilot 带进 AllyOS 的。
+- 按公开来源处理(业主可推翻):不写"硅谷",按 BrandPal 官网写总部在加州 Glendale;引用斯坦福商学院教学案例公开页。
+- 证据等级按列表页 `#levels` 的定义:02 / 03 可预约演示 → ●;01 客户已具名、数据可公开、角色由 BrandPal 方核实 → ○。
 
 ## 分享图(OG)
 

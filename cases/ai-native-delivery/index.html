@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI 原生交付工作流：把"AI 写代码不出事"做成可安装的方法 | 晨星·路西法</title>
-  <meta name="description" content="从 AllyOS 交付里拆出来的方法论案例:七道工序的自动化开发工作流、每日发布列车、事故到规则再到守卫的闭环,做成与技术栈无关的 claude-dev-harness。截至 2026-11-28:118 道守卫、1,057 份事故记录沉淀为 19 条规则。" />
+  <meta name="description" content="起于 TeacherCopilot、在 AllyOS 上规模化的方法论案例:七道工序的自动化开发工作流、每日发布列车、事故到规则再到守卫的闭环,做成与技术栈无关的 claude-dev-harness。截至 2026-11-28:118 道守卫、1,057 份事故记录沉淀为 19 条规则。" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="晨星·路西法 (Morningstar Lucifer)" />
   <link rel="canonical" href="https://myaiwebdev.com/cases/ai-native-delivery/" />
@@ -16,7 +16,7 @@
   <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="AI 原生交付工作流：把“AI 写代码不出事”做成可安装的方法" />
-  <meta property="og:description" content="七道工序、每日发布列车、事故 → 规则 → 守卫的闭环。从 AllyOS 里拆出来,装得进别的团队。" />
+  <meta property="og:description" content="七道工序、每日发布列车、事故 → 规则 → 守卫的闭环。起于 TeacherCopilot,在 AllyOS 上规模化,装得进别的团队。" />
   <meta property="og:url" content="https://myaiwebdev.com/cases/ai-native-delivery/" />
   <meta property="og:image" content="https://myaiwebdev.com/cases/ai-native-delivery/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -36,8 +36,8 @@
       "@type": "Article",
       "@id": "https://myaiwebdev.com/cases/ai-native-delivery/#article",
       "headline": "AI 原生交付工作流：把“AI 写代码不出事”做成可安装的方法",
-      "description": "从 AllyOS 交付里拆出来的方法论:七道工序的自动化开发工作流、每日发布列车、事故到规则再到守卫的闭环,做成与技术栈无关的 claude-dev-harness。",
-      "abstract": "把交付 AllyOS 的开发纪律拆成可安装的工厂:规格先行、守卫把关、列车上线。",
+      "description": "起于 TeacherCopilot、在 AllyOS 上规模化的方法论:七道工序的自动化开发工作流、每日发布列车、事故到规则再到守卫的闭环,做成与技术栈无关的 claude-dev-harness。",
+      "abstract": "把 AI 写代码的开发纪律做成可安装的工厂:规格先行、守卫把关、列车上线。",
       "genre": "案例研究",
       "inLanguage": "zh-CN",
       "datePublished": "2026-12-03",
@@ -75,16 +75,16 @@
 <nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><a href="../">案例集</a><span aria-hidden="true">/</span><span>AI 原生交付工作流</span></nav>
 
 <header class="post-head">
-  <p class="kicker">案例 03 · 方法论 · 来自 AllyOS 的交付实践</p>
+  <p class="kicker">案例 03 · 方法论 · 起于 TeacherCopilot，在 AllyOS 上规模化</p>
   <h1 class="post-title">AI 原生交付工作流：把"AI 写代码不出事"做成可安装的方法</h1>
   <p class="post-meta">样板项目 <a href="../allyos/">AllyOS（案例 02）</a> · 数字口径 <time datetime="2026-11-28">2026-11-28</time> 实测 · 更新 <time datetime="2026-12-03">2026-12-03</time></p>
 </header>
 
 <aside class="answer" aria-label="一句话摘要" id="summary">
   <p class="answer-label">一句话摘要</p>
-  <p>把交付 AllyOS 的开发纪律拆成可安装的工厂：规格先行、守卫把关、列车上线。</p>
+  <p>把 AI 写代码的开发纪律做成可安装的工厂：规格先行、守卫把关、列车上线。</p>
 </aside>
-<a class="evidence" href="../#levels"><i aria-hidden="true">○</i>证据等级：自述，可提供 reference</a>
+<a class="evidence" href="../#levels"><i aria-hidden="true">●</i>证据等级：可公开验证</a>
 
 <dl class="metrics" aria-label="关键数字">
   <div><dt>7 道</dt><dd>工序，每个需求都走<small class="src">需求 → 追问 → 规格 → 实现 → 守卫 → 集成 → 上线</small></dd></div>
@@ -96,7 +96,7 @@
 <div class="prose">
 <h2 id="background">背景与问题</h2>
 <p>AI 写代码很快，难的是让它一直靠谱：仓库一大它就<strong>猜</strong>，没人把关错误就<strong>漏</strong>，改动随时合、随时发就<strong>乱</strong>。常见的两种应对，一是把"请小心"写进提示词，二是让人逐行看。前者管不住，后者跟不上 AI 的产出速度。</p>
-<p>AllyOS 是我用 AI 写出来、每天在跑真实业务的系统（见<a href="../allyos/">案例 02</a>）。这一页讲的不是那个系统，而是让它不出事的那套方法，以及它怎么变成别的团队也能装的东西。</p>
+<p>AllyOS 是我用 AI 写出来、每天在跑真实业务的系统（见<a href="../allyos/">案例 02</a>）。这一页讲的不是那个系统，而是让它不出事的那套方法，以及它怎么变成别的团队也能装的东西。这套方法最早用在我独立开发的 <a href="../../index.html#teachercopilot">TeacherCopilot</a>（已上线收费的 AI 教研桌面应用）上，后来带进 AllyOS，在一个每天上线的业务系统里跑到了现在的规模。</p>
 
 <h2 id="approach">我做了什么</h2>
 <h3>1. 自动化开发工作流：顺序本身就是规则</h3>
@@ -106,18 +106,18 @@
 <h3>3. 事故 → 规则 → 守卫：同一个错不犯第三次</h3>
 <p>错一次，写一份事故记录；同一根因出现两次，就立一条规则；规则成熟了，就写成推送前自动跑的守卫。守卫缺前提就报错，绝不默默放行；拦下时写清哪条规则、缺什么、怎么修。一次真实例子：从提出问题，到规则加检查上线，用了 39 分钟。</p>
 <h3>4. 做成可安装的包</h3>
-<p>这套东西已经从 AllyOS 拆出来，叫 claude-dev-harness（0.2.x），与技术栈无关：新项目写一个 harness.toml 就能接入同一套工序、守卫框架和发布节奏；每个团队自己的守卫，按它自己的事故去长。</p>
+<p>这套东西已经拆成独立的包，叫 claude-dev-harness（0.2.x），与技术栈无关：新项目写一个 harness.toml 就能接入同一套工序、守卫框架和发布节奏；每个团队自己的守卫，按它自己的事故去长。</p>
 
 <h2 id="results">结果与证据</h2>
 <p>方法的结果看样板：AllyOS 截至 2026-11-28 处理了 1,280 个需求、1,630 次数据库迁移，118 道守卫在推送前把关，1,057 份事故记录沉淀为 19 条规则；2026-07-18 起连续运行 <span data-days>138</span> 天。逐条口径见<a href="../allyos/#results">案例 02 的结果表</a>。</p>
-<p>它在第二个团队里装机的效果：<mark class="tbd">[[待确认: claude-dev-harness 有没有在 AllyOS 之外的仓库装过；有的话写哪个（可匿名）和结果，没有就写"目前只在 AllyOS 上运行"]]</mark></p>
+<p>它不只在 AllyOS 上跑过：TeacherCopilot 的仓库里也装着它——准确说，这套做法就是从 TeacherCopilot 带进 AllyOS 的。两个项目的技术栈完全不同（Electron 桌面应用 / Supabase 业务系统），走的是同一套工序。</p>
 
 <h2 id="verify">可验证性</h2>
 <dl class="verify">
   <div><dt>可公开查看</dt><dd><a href="../../notes/">四篇工程笔记</a>（守卫、代码地图、发布列车）、<a href="../../films/">四集短片</a>，以及 GitHub 上公开的<a href="https://github.com/lx307697527/myresume/blob/main/examples/repo-map.template.md" rel="noopener">代码地图模板</a>。</dd></div>
-  <div><dt>可演示</dt><dd><mark class="tbd">[[待确认: 能否约屏幕共享，演示一个需求在 AllyOS 上走完七道工序]]</mark></dd></div>
+  <div><dt>可演示</dt><dd>可以。预约屏幕共享，演示一个需求在 AllyOS 上走完七道工序。</dd></div>
   <div><dt>受限制</dt><dd>claude-dev-harness 的包与源码随授权提供；AllyOS 的源码和业务数据不公开。</dd></div>
-  <div><dt>可提供 reference</dt><dd>同案例 02：<mark class="tbd">[[待确认: 能否提供 AllyNutra 方的 reference 联系人]]</mark></dd></div>
+  <div><dt>可提供 reference</dt><dd>同案例 02：AllyNutra 方愿意作为 reference。</dd></div>
 </dl>
 
 <h2 id="service">和我现在的服务有什么关系</h2>
