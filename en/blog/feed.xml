@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/en/blog/</link>
     <description>Field notes from an AI engineering systems architect: each post takes one real problem from AllyOS and explains the fix with measured numbers. Claude Code, multi-agent pipelines, incident reviews.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/en/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How do you stop two sales reps from calling the same lead?</title>
+      <link>https://myaiwebdev.com/en/blog/stop-two-sales-reps-calling-same-lead/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/en/blog/stop-two-sales-reps-calling-same-lead/</guid>
+      <pubDate>Thu, 03 Dec 2026 08:00:00 +0800</pubDate>
+      <category>For Business Owners</category>
+      <description>Don&#x27;t make the first caller the owner. Add a separate &quot;working this lead&quot; mark: the first rep to call, text or email gets it; it is derived from contact history you already keep, so no backfill; it never expires; a second rep gets a warning with &quot;Call anyway&quot;, not a block; only a manager can move or clear it, and each change is logged.</description>
+    </item>
     <item>
       <title>Self-hosted LLM with cloud fallback: what timeout should you set?</title>
       <link>https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/</link>
