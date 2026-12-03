@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/blog/</link>
     <description>成都 AI 研发系统架构师晨星·路西法的实战笔记:每篇从 AllyOS 的真实问题出发,讲清问题、解法和实测数字,覆盖 Claude Code、多 Agent 研发流水线、事故复盘与业务系统数字化。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>两个销售打给同一个客户,系统该怎么防撞单?</title>
+      <link>https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/</guid>
+      <pubDate>Thu, 03 Dec 2026 08:00:00 +0800</pubDate>
+      <category>老板视角</category>
+      <description>防撞单不要靠&quot;抢负责人&quot;,而是给线索加一块&quot;谁在跟进&quot;的牌子:第一个打电话、发短信或发邮件的人自动挂牌;牌子从已有的联系记录里推算出来,不单独存、不需要补数据;牌子不自动过期;别人再联系时弹窗提醒、可以&quot;仍然拨打&quot;;只有经理能改派或摘牌,每次都写进时间线。</description>
+    </item>
     <item>
       <title>自建大模型挂了自动切云端,超时到底该设多少?</title>
       <link>https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/</link>
