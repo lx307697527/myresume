@@ -10,10 +10,10 @@
 首页仍然围绕一个比方讲:**AllyNutra 是一家营养品代工厂,原料进去、按工序、过质检,胶囊出来;我给它的软件也建了一座工厂
 (claude-dev-harness),需求进去、按规格、按工序、过质检,上线的代码出来。** 这座工厂现在单独出售。
 
-首页八个区块:开场 → **01 短片** → 02 代码工厂(问题 + 七层 + 七道工序)→ 03 项目 → 04 买工厂 → 05 经历 → 06 笔记(+ 博客最新)→ 07 合作与联系 → 问答。
+首页八个区块:开场 → **01 短片** → 02 代码工厂(问题 + 七层 + 七道工序)→ 03 案例与项目 → 04 买工厂 → 05 经历 → 06 笔记(+ 博客最新)→ 07 合作与联系 → 问答。
 三条路径分流:
 
-- **求职路径(HR / 技术负责人)**:「代码工厂」「项目」两节,AllyOS / TeacherCopilot 案例卡数字前置。
+- **求职路径(HR / 技术负责人)**:「代码工厂」「案例与项目」两节;三张案例卡链到案例集 `cases/`,下面一排是更早的项目(TeacherCopilot / 霸王茶姬 / Dell EMC)。
 - **买工厂路径(有研发团队的公司)**:首页「买工厂」节 + 服务页 `services.html#factory`,三种买法:工厂授权 / 装机交付 / 驻厂改进。
 - **获客路径(中小企业老板)**:先看短片,再去服务页 `services.html`,用非技术语言写清接什么、怎么交付、怎么计费。
 
@@ -50,10 +50,19 @@ v5 是照搬 AllyOS 官网的滚动叙事:五个被"钉住"的章节加起来要
 | 1,057 份事故记录 → 19 条规则 | `ops/incidents/BUG-*` / `ops/rules/RULE-*` 个数 |
 | 25 个模块 / 89 个边缘函数 / 7 个子 Agent / 14 个技能 | 根地图模块表行数 / `supabase/functions` 目录数 / `.claude/agents` / `.claude/skills` |
 
-改数字时 `index.html`(正文 + JSON-LD)、`services.html`、`llms.txt` 三处一起改。
+改数字时 `index.html`(正文 + JSON-LD)、`services.html`、`llms.txt`、案例页(`cases/`,先改 `cases/README.md` 的指标卡数字表)几处一起改。
 
 交付前自检:桌面浅色 / 深色、手机 390px 截图无溢出;控制台无报错。v6 上线后需要重新跑一次 Lighthouse 移动端
 (v4 在 2026-11-13 实测为 性能 99 / 无障碍 100 / 最佳实践 100 / SEO 100,LCP 1.8s)。
+
+## 📂 案例集 `cases/`(2026-12-03)
+
+三个真实交付做成可核实的案例页:`/cases/`(列表)、`/cases/ontology-data-agent/`(BrandPal 本体问数 Agent)、
+`/cases/allyos/`、`/cases/ai-native-delivery/`。每页固定六个区块(一句话摘要 / 背景与问题 / 我做了什么 / 结果与证据 /
+可验证性 / 与服务的关系)+ 证据等级标签 + 3–5 个带口径的指标卡;首页「03」节放三张卡,导航「案例」进入。
+
+- 规矩、指标卡数字表、待确认清单、分享图重出方法、回滚方式:[`cases/README.md`](cases/README.md)
+- 上线前:`python3 scripts/check_cases.py`(残留 `[[待确认]]`、营销腔用词、缺区块、数字和表对不上,任何一条都不过)
 
 ## 🎬 AllyOS 短片(Remotion)
 
@@ -91,6 +100,16 @@ npm run render     # 输出 assets/allyos-film.mp4、assets/allyos-poster.jpg、
 
 - 做法、量出来的尺寸和品牌规则的关系在 `films/cap/README.md`;片子里用不用它待拍板(`films/README.md` 第 6 题)
 - 同一个模型的英文版放在公司仓库 `docs/design/cap-3d/`
+
+## 🎬 《立规矩》AI 工厂第 4 集
+
+60 秒竖屏短片,页面 [`films/rule/`](films/rule/)(https://myaiwebdev.com/films/rule/),首页「01 · 短片」和短片列表页 [`films/`](films/) 都能直接播放。
+老板问「这个错,上回不是改了?」,员工答「下次一定注意」;1,075 张事故单里 428 张和更早的一张是同一个根:不是新错,是旧错重犯。
+修好一处,不等于堵住这个坑;错两次就立规矩,再交给推送前的自动检查(真实例子:从老板提出来到规矩加检查上线,39 分钟)。
+
+- 由每日定时任务无人值守做完并合并;替业主做的决定写在 `films/rule/README.md`「本集决定」一节,待复核
+- 脚本、分镜、数字口径在 `films/rule/README.md`;抖音文案在 `films/rule/douyin-post.md`;`bash films/rule/src/build.sh` 一条命令重出
+- 抖音母版(约 179MB)不进仓库,由 `build.sh` 重出
 
 ## 🎬 《质检门》AI 工厂第 3 集
 
@@ -146,6 +165,7 @@ python3 scripts/test_blog.py                              # 证明红线规则�
 ```
 ├── index.html      # 首页(求职路径:6 秒测试 + 深度工程证据,个人信息都在这里改,✏️ 注释标记了可编辑处)
 ├── services.html   # 服务与流程页(获客路径:接什么 / 怎么交付 / 怎么计费,老板向非技术语言)
+├── cases/          # 案例集:列表页 + 三个案例详情页 + 分享图;规矩、数字表、待确认清单在 cases/README.md,上线前跑 scripts/check_cases.py
 ├── blog/  en/blog/ # 博客产物(scripts/blog.py 生成,勿手改):中文 / 英文文章页、列表页、RSS
 ├── _blog/          # 博客源稿(posts/*.zh.md + *.en.md)、编辑手册 EDITORIAL.md、外链白名单
 ├── scripts/        # blog.py(生成 + 检查,零依赖)与 test_blog.py(自测)
@@ -191,7 +211,7 @@ python3 scripts/test_blog.py                              # 证明红线规则�
 按优先级从高到低,每处引用 `https://myaiwebdev.com`:
 
 1. **GitHub Profile README**(建 `lx307697527/lx307697527` 仓库):github.com 权重高,是"晨星·路西法 = 这个 GitHub 账号"实体消歧的第一锚点
-2. **GitHub 各仓库**:TeacherCopilot、UniInsight 等产品仓库的 README、About 描述、Topics 链回品牌域名
+2. **GitHub 各仓库**:TeacherCopilot 等产品仓库的 README、About 描述、Topics 链回品牌域名
 3. **TeacherCopilot 产品站**(teachercopilot.pages.dev):页脚 / 关于页互链,自有站点形成引用网络
 4. **知乎**:个人简介 + 围绕"AI 写代码如何把关"写深度回答与专栏(中文 AI 引擎引用率最高的来源)
 5. **掘金 / CSDN / V2EX / SegmentFault**:技术长文 + 个人主页资料页
