@@ -110,6 +110,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/match-leads-to-company-by-email-domain/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/match-leads-to-company-by-email-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/match-leads-to-company-by-email-domain/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/" />
