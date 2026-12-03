@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrandPal 案例：用本体让自然语言查数可核对 | 晨星·路西法</title>
+  <meta name="description" content="为社交电商 AI 公司 BrandPal 设计本体层与问数管道,并参与落地、调优、上线:本体只做语义控制面、不搬数据;大模型只做理解与选择,取数、算数由确定性代码完成并逐层校验。" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="晨星·路西法 (Morningstar Lucifer)" />
+  <link rel="canonical" href="https://myaiwebdev.com/cases/ontology-data-agent/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/cases/ontology-data-agent/" />
+  <link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/cases/ontology-data-agent/" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="BrandPal 案例：用本体让自然语言查数可核对" />
+  <meta property="og:description" content="大模型不产出给用户看的数字,也不持有数据库连接。本体层 + 六步问数管道,已上线。" />
+  <meta property="og:url" content="https://myaiwebdev.com/cases/ontology-data-agent/" />
+  <meta property="og:image" content="https://myaiwebdev.com/cases/ontology-data-agent/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BrandPal 案例:用本体让自然语言查数可核对" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="晨星·路西法 · AI 研发系统架构师" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BrandPal 案例：用本体让自然语言查数可核对" />
+  <meta name="twitter:description" content="大模型不产出给用户看的数字,也不持有数据库连接。本体层 + 六步问数管道,已上线。" />
+  <meta name="twitter:image" content="https://myaiwebdev.com/cases/ontology-data-agent/og.png" />
+  <!-- [[待确认: BrandPal 官网地址;确认后在下面 Organization 里补 "url",正文客户名加外链]] -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://myaiwebdev.com/cases/ontology-data-agent/#article",
+      "headline": "BrandPal 案例：用本体让自然语言查数可核对",
+      "description": "为社交电商 AI 公司 BrandPal 设计本体层与问数管道,并参与落地、调优、上线。本体只做语义控制面、不搬数据;大模型只做理解与选择,取数、算数由确定性代码完成并逐层校验。",
+      "abstract": "为 BrandPal 设计本体层与问数管道:自然语言查数,数字可核对,已上线。",
+      "genre": "案例研究",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": { "@type": "Person", "@id": "https://myaiwebdev.com/#person", "name": "晨星·路西法", "url": "https://myaiwebdev.com/" },
+      "publisher": { "@id": "https://myaiwebdev.com/#person" },
+      "image": "https://myaiwebdev.com/cases/ontology-data-agent/og.png",
+      "url": "https://myaiwebdev.com/cases/ontology-data-agent/",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://myaiwebdev.com/cases/ontology-data-agent/" },
+      "about": [
+        { "@type": "Organization", "name": "BrandPal" },
+        { "@type": "Thing", "name": "本体驱动的自然语言数据分析" }
+      ],
+      "isPartOf": { "@id": "https://myaiwebdev.com/cases/#collection" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://myaiwebdev.com/" },
+        { "@type": "ListItem", "position": 2, "name": "案例集", "item": "https://myaiwebdev.com/cases/" },
+        { "@type": "ListItem", "position": 3, "name": "本体问数 Agent", "item": "https://myaiwebdev.com/cases/ontology-data-agent/" }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>(function () { var t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.setAttribute("data-theme", t); document.documentElement.classList.add("js"); })();</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav" id="nav"><div class="wrap nav-row">
+  <a href="../../index.html" class="brand" title="回到首页"><span class="seal" aria-hidden="true">晨<br />星</span><span class="brand-name">晨星·路西法<small>AI 研发系统架构师</small></span></a>
+  <nav class="nav-menu" id="navMenu" aria-label="主导航"><a href="../../films/">短片</a><a href="../../index.html#approach">方案</a><a href="../" aria-current="true">案例</a><a href="../../index.html#experience">经历</a><a href="../../index.html#work">合作</a><a href="../../services.html">服务</a><a href="../../notes/">笔记</a><a href="../../index.html#faq">问答</a></nav>
+  <div class="nav-actions"><a class="nav-cta" href="mailto:307697527@qq.com?subject=%E9%A2%84%E7%BA%A6%2015%20%E5%88%86%E9%92%9F%E9%80%9A%E8%AF%9D">预约 15 分钟</a><button class="icon-btn" id="themeToggle" aria-label="切换深浅色"><span aria-hidden="true">◐</span></button><button class="icon-btn burger" id="burger" aria-label="打开菜单" data-label-open="打开菜单" data-label-close="关闭菜单" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button></div>
+</div></header>
+
+<main id="main"><article class="post"><div class="wrap narrow">
+<nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><a href="../">案例集</a><span aria-hidden="true">/</span><span>本体问数 Agent</span></nav>
+
+<header class="post-head">
+  <p class="kicker">案例 01 · 社交电商 · BrandPal · 方案 → 落地 → 调优 → 上线</p>
+  <h1 class="post-title">BrandPal：用本体让自然语言查数可核对</h1>
+  <p class="post-meta">客户 BrandPal <mark class="tbd">[[待确认: 官网地址，确认后这里加外链]]</mark> · 时间 <mark class="tbd">[[待确认: 项目起止时间；交付文档日期为 2026-07 至 2026-08]]</mark> · 更新 <time datetime="2026-12-03">2026-12-03</time></p>
+</header>
+
+<aside class="answer" aria-label="一句话摘要" id="summary">
+  <p class="answer-label">一句话摘要</p>
+  <p>为 BrandPal 设计本体层与问数管道：自然语言查数，数字可核对，已上线。</p>
+</aside>
+<a class="evidence" href="../#levels"><i aria-hidden="true">◐</i>证据等级：客户保密，可口头介绍</a>
+
+<dl class="metrics" aria-label="关键数字">
+  <div><dt>约 6.79 亿</dt><dd>MongoDB 文档（约 2TB），不复制进本体<small class="src">方案盘点时的客户数据规模 <mark class="tbd">[[待确认: 客户数据规模可否公开]]</mark></small></dd></div>
+  <div><dt>约 1.75 亿</dt><dd>Elasticsearch 文档，查询下推到源库<small class="src">同上 <mark class="tbd">[[待确认: 同上]]</mark></small></dd></div>
+  <div><dt>9 + 11</dt><dd>类业务对象 + 类关系<small class="src">交付的本体设计方案</small></dd></div>
+  <div><dt>6 步</dt><dd>问数管道，大模型不产出给用户看的数字<small class="src">交付的技术说明，2026-07-14</small></dd></div>
+  <div><dt>约 100 条</dt><dd>算法，绝大多数是确定性代码<small class="src">交付的算法清单，逐条对照代码核实，2026-07-09</small></dd></div>
+</dl>
+
+<div class="prose">
+<h2 id="background">背景与问题</h2>
+<p>BrandPal 是一家做社交电商的 AI 公司<mark class="tbd">[[待确认: 是否写"硅谷"——G2、CB Insights 登记的总部在洛杉矶 / Glendale]]</mark>，<mark class="tbd">[[待确认: "曾被斯坦福商学院收录为案例"的公开链接；没有链接就删掉这句]]</mark>。它的业务数据围绕商品、达人、视频、店铺展开，分在两套库里：Elasticsearch 和 MongoDB。他们想让业务同事直接用一句话问数据，并拿到能拿来做决定的分析。</p>
+<p>这件事在很多企业都会卡在同样三个地方：</p>
+<ul>
+  <li><strong>数据散。</strong>同一个"商品"分在几套库里，表名、字段名和问题里的用词对不上，模型只能猜该查哪张表。</li>
+  <li><strong>口径没写下来。</strong>"销售额"算不算未支付的订单、按下单时间还是支付时间，只存在于人脑和报表脚本里。报表能看，新问题却要排期等人做，所以 BI 常常没人用。</li>
+  <li><strong>自然语言问数不可靠。</strong>直接让大模型写查询，它会编造字段、算错日期边界、把一对多关联后的金额求和算虚高，而且结果看起来完全合理。</li>
+</ul>
+<p>本体做的就是第二件事：把业务里有哪些对象、它们怎么关联、每个指标怎么算、对应到哪张表哪一列，写成人和代码都能检查的定义。这一层没有，前面的模型再强也是在猜；所以我认为它是企业 AI 落地最常卡住的地方。</p>
+
+<h2 id="approach">我做了什么</h2>
+<p>我负责方案设计，并参与了落地、调优和上线。方案分三块。</p>
+
+<h3>1. 本体只做"控制面"，不搬数据</h3>
+<p>客户问过一个关键问题：定义了本体之后，是不是要把商品、达人、视频这些实例都复制进本体自己的库，再从那里查？我的答案是不。本体保存类型、关系、指标口径、字段映射、关联规则和分析方法；大规模实例留在 ES 和 MongoDB，运行时由语义层生成逻辑计划，再把查询下推到源库执行。理由有四条：</p>
+<ul>
+  <li>数据量大，全量复制会带来同步、存储、一致性和运维成本；</li>
+  <li>两套库各有所长：ES 适合全局筛选、排名和聚合，MongoDB 适合按 ID 定向下钻，所以先聚合缩小候选，再按关系下钻；</li>
+  <li>本体变得慢、事实数据变得快，绑在一起会互相拖累；</li>
+  <li>不让本体库变成第三份事实副本，避免新的口径漂移。</li>
+</ul>
+<p>只有四类数据会有目的地物化：历史指标快照、任务级分析图、训练特征、缓存结果。方案同时要求每个物化层记录来源、数据截止时间、本体版本和结果哈希，防止它变成新的口径来源。</p>
+
+<h3>2. 两张图：业务图 + 查询模式图</h3>
+<p><strong>业务图</strong>定义 9 类对象（商品、品牌、类目、达人、视频、店铺、受众、内容风格、市场）和 11 类关系（如商品竞争、达人带货、视频提及商品）。节点只保留识别字段和排序公式要用的字段，不做全字段镜像，详情回源查询；容易长成"超级节点"的关系设了上限，例如每个商品最多 5 条竞品边，每个达人最多保留 10 条带货边，超出部分回源查。</p>
+<p><strong>查询模式图</strong>描述"一类业务问题该怎么查"：查找、过滤、补充特征、排序、聚合五种操作。它和业务图之间只有一个耦合点：查找操作引用的关系，必须是业务图里真实存在的边，不能虚构。特征带可信度标记（精确 / 估算 / 未验证），未验证的特征不能用来排序。</p>
+
+<h3>3. 问数管道：大模型只做理解与选择，确定性代码做计算与执行</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>步骤</th><th>大模型做什么</th><th>确定性代码做什么</th></tr></thead>
+  <tbody>
+    <tr><td>① 意图理解</td><td>听懂问题、判定类型、提取要什么指标和维度</td><td>语义召回 + 重排；沿本体关系补齐事实表；把"上半年"这类说法换算成半开区间；注入录入时冻结的指标口径</td></tr>
+    <tr><td>② 查询生成</td><td>写只读查询草稿，按报错修改</td><td>逐层校验：语法、只读、表和列是否真实存在、口径是否保留、关联是否合法、能否在库端执行；最多 3 轮</td></tr>
+    <tr><td>③ 只读执行</td><td>不参与</td><td>只读取数；双层超时，按这条连接的历史耗时自适应；结果规模上限</td></tr>
+    <tr><td>④ 数据呈现</td><td>对默认图型提微调建议</td><td>按问题类型定默认图型，不合法的建议丢弃</td></tr>
+    <tr><td>⑤ 深度分析</td><td>决定调用哪个统计工具、组织结论</td><td>执行算法、算出全部数字；最多 8 轮，同一工具出错 3 次即停用</td></tr>
+    <tr><td>⑥ 业务建议</td><td>根据结论写建议</td><td>校验范围：不建议改客户的库，每条关联到支撑它的结论</td></tr>
+  </tbody>
+</table></div>
+<p>边界只有一句：<strong>大模型不产出给用户看的数字，也不持有数据库连接。</strong>统计结论的强弱按真实 p 值、R² 等统计量计算，不让模型自己打分。</p>
+<p>举个例子：问"北美地区上半年销售额趋势"，系统把"上半年"换算成 [2026-01-01, 2026-07-01)，并按录入的口径自动补上"已支付"过滤、以支付时间为时间轴。用户没说"已支付"，系统按口径补齐了。</p>
+
+<h3>4. 失败要说清楚，不编结果</h3>
+<p>找不到对应的数据，就说"未找到"，不编一张表；3 轮修不出可靠查询，就说"无法为该问题生成可靠查询"；查询过慢被中止，显示"过慢已中止"，不当成"无数据"。</p>
+
+<h2 id="results">结果与证据</h2>
+<p>系统已上线。<mark class="tbd">[[待确认: 上线日期，以及上线范围——接入了哪些数据源（ES / MongoDB / 关系库）、哪些业务场景]]</mark></p>
+<p>交付物：本体设计方案、问数管道技术说明（含数据流向与边界）、算法清单（约 100 条，逐条对照代码核实）、本体类型与运行时实例的架构说明。</p>
+<p>上线后的效果数字（问数准确率、使用情况、响应时间）：可口头介绍。</p>
+<p>已知局限也写进了交付文档：</p>
+<ul>
+  <li>答得准的前提是口径已经录入；没录入的词，系统会退回模型的通用理解，可能用错口径；</li>
+  <li>归因和下钻只沿已确认的维度层级展开；</li>
+  <li>没覆盖到的查询结构（比如新的多时间窗对比）和不常见的时间说法，仍可能出错；</li>
+  <li>对客户库只读，超大扫描会超时中止，不能靠加索引解决；</li>
+  <li>预测是统计外推并附区间，不是机器学习模型。</li>
+</ul>
+
+<h2 id="verify">可验证性</h2>
+<dl class="verify">
+  <div><dt>可公开</dt><dd>客户名称与官网链接（合同约定可以公开引用）；本页的架构与机制描述。</dd></div>
+  <div><dt>受保密限制</dt><dd>客户的数据、查询内容、系统界面与源码，以及上线后的使用数据。</dd></div>
+  <div><dt>可口头介绍</dt><dd>设计取舍的来龙去脉、上线过程、调优中遇到的问题和效果数字。</dd></div>
+  <div><dt>可提供 reference</dt><dd><mark class="tbd">[[待确认: 能否提供 BrandPal 方的 reference 联系人]]</mark></dd></div>
+</dl>
+
+<h2 id="service">和我现在的服务有什么关系</h2>
+<p>如果你的数据分在几套系统里，报表有，新问题却总要排期等人，又想让业务同事直接用一句话问数，先要做的不是买一个更强的大模型，而是把本体写下来：对象、关系、指标口径、字段映射。这一步做对了，后面的问数和分析才能核对。我可以从梳理本体做起，再把问数管道接到你现有的库上：只读，不搬数据。</p>
+</div>
+
+<div class="post-cta">
+  <a class="btn" href="mailto:307697527@qq.com?subject=%E5%92%A8%E8%AF%A2%20%E6%9C%AC%E4%BD%93%E4%B8%8E%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E9%97%AE%E6%95%B0">聊聊你的数据</a>
+  <a class="link-arrow" href="../../services.html">服务与流程 <span aria-hidden="true">→</span></a>
+</div>
+
+<section class="author-card" aria-labelledby="authorTitle"><h2 id="authorTitle">关于作者</h2><p><b>晨星·路西法</b>，成都，12 年前端架构与团队管理，近年专注把大模型接进企业真实数据和研发流程。</p><p class="author-note">本页由作者与 AI 协作完成，内容依据交付给客户的文档；客户数据与使用数据不公开。</p></section>
+
+<nav class="case-pager" aria-label="上一个 / 下一个案例"><a class="link-arrow" href="../"><span aria-hidden="true">←</span> 全部案例</a><a class="link-arrow" href="../allyos/">案例 02 · AllyOS <span aria-hidden="true">→</span></a></nav>
+</div></article></main>
+
+<footer class="footer"><div class="wrap footer-row"><p>© <span id="year">2026</span> 晨星·路西法 · 成都</p><p class="footer-sub"><a href="../../index.html">首页</a> · <a href="../">案例集</a> · <a href="../../services.html">服务与流程</a> · <a href="../../notes/">工程笔记</a> · <a href="../../blog/">博客归档</a> · 与 AI 协作构建 · 零框架</p></div></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

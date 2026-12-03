@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 原生交付工作流：把"AI 写代码不出事"做成可安装的方法 | 晨星·路西法</title>
+  <meta name="description" content="从 AllyOS 交付里拆出来的方法论案例:七道工序的自动化开发工作流、每日发布列车、事故到规则再到守卫的闭环,做成与技术栈无关的 claude-dev-harness。截至 2026-11-28:118 道守卫、1,057 份事故记录沉淀为 19 条规则。" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="晨星·路西法 (Morningstar Lucifer)" />
+  <link rel="canonical" href="https://myaiwebdev.com/cases/ai-native-delivery/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/cases/ai-native-delivery/" />
+  <link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/cases/ai-native-delivery/" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI 原生交付工作流：把“AI 写代码不出事”做成可安装的方法" />
+  <meta property="og:description" content="七道工序、每日发布列车、事故 → 规则 → 守卫的闭环。从 AllyOS 里拆出来,装得进别的团队。" />
+  <meta property="og:url" content="https://myaiwebdev.com/cases/ai-native-delivery/" />
+  <meta property="og:image" content="https://myaiwebdev.com/cases/ai-native-delivery/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AI 原生交付工作流:把 AI 写代码不出事做成可安装的方法" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="晨星·路西法 · AI 研发系统架构师" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 原生交付工作流：把“AI 写代码不出事”做成可安装的方法" />
+  <meta name="twitter:description" content="七道工序、每日发布列车、事故 → 规则 → 守卫的闭环。" />
+  <meta name="twitter:image" content="https://myaiwebdev.com/cases/ai-native-delivery/og.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://myaiwebdev.com/cases/ai-native-delivery/#article",
+      "headline": "AI 原生交付工作流：把“AI 写代码不出事”做成可安装的方法",
+      "description": "从 AllyOS 交付里拆出来的方法论:七道工序的自动化开发工作流、每日发布列车、事故到规则再到守卫的闭环,做成与技术栈无关的 claude-dev-harness。",
+      "abstract": "把交付 AllyOS 的开发纪律拆成可安装的工厂:规格先行、守卫把关、列车上线。",
+      "genre": "案例研究",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": { "@type": "Person", "@id": "https://myaiwebdev.com/#person", "name": "晨星·路西法", "url": "https://myaiwebdev.com/" },
+      "publisher": { "@id": "https://myaiwebdev.com/#person" },
+      "image": "https://myaiwebdev.com/cases/ai-native-delivery/og.png",
+      "url": "https://myaiwebdev.com/cases/ai-native-delivery/",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://myaiwebdev.com/cases/ai-native-delivery/" },
+      "about": [{ "@id": "https://myaiwebdev.com/#claude-dev-harness" }],
+      "isPartOf": { "@id": "https://myaiwebdev.com/cases/#collection" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://myaiwebdev.com/" },
+        { "@type": "ListItem", "position": 2, "name": "案例集", "item": "https://myaiwebdev.com/cases/" },
+        { "@type": "ListItem", "position": 3, "name": "AI 原生交付工作流", "item": "https://myaiwebdev.com/cases/ai-native-delivery/" }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>(function () { var t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.setAttribute("data-theme", t); document.documentElement.classList.add("js"); })();</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav" id="nav"><div class="wrap nav-row">
+  <a href="../../index.html" class="brand" title="回到首页"><span class="seal" aria-hidden="true">晨<br />星</span><span class="brand-name">晨星·路西法<small>AI 研发系统架构师</small></span></a>
+  <nav class="nav-menu" id="navMenu" aria-label="主导航"><a href="../../films/">短片</a><a href="../../index.html#approach">方案</a><a href="../" aria-current="true">案例</a><a href="../../index.html#experience">经历</a><a href="../../index.html#work">合作</a><a href="../../services.html">服务</a><a href="../../notes/">笔记</a><a href="../../index.html#faq">问答</a></nav>
+  <div class="nav-actions"><a class="nav-cta" href="mailto:307697527@qq.com?subject=%E9%A2%84%E7%BA%A6%2015%20%E5%88%86%E9%92%9F%E9%80%9A%E8%AF%9D">预约 15 分钟</a><button class="icon-btn" id="themeToggle" aria-label="切换深浅色"><span aria-hidden="true">◐</span></button><button class="icon-btn burger" id="burger" aria-label="打开菜单" data-label-open="打开菜单" data-label-close="关闭菜单" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button></div>
+</div></header>
+
+<main id="main"><article class="post"><div class="wrap narrow">
+<nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><a href="../">案例集</a><span aria-hidden="true">/</span><span>AI 原生交付工作流</span></nav>
+
+<header class="post-head">
+  <p class="kicker">案例 03 · 方法论 · 来自 AllyOS 的交付实践</p>
+  <h1 class="post-title">AI 原生交付工作流：把"AI 写代码不出事"做成可安装的方法</h1>
+  <p class="post-meta">样板项目 <a href="../allyos/">AllyOS（案例 02）</a> · 数字口径 <time datetime="2026-11-28">2026-11-28</time> 实测 · 更新 <time datetime="2026-12-03">2026-12-03</time></p>
+</header>
+
+<aside class="answer" aria-label="一句话摘要" id="summary">
+  <p class="answer-label">一句话摘要</p>
+  <p>把交付 AllyOS 的开发纪律拆成可安装的工厂：规格先行、守卫把关、列车上线。</p>
+</aside>
+<a class="evidence" href="../#levels"><i aria-hidden="true">○</i>证据等级：自述，可提供 reference</a>
+
+<dl class="metrics" aria-label="关键数字">
+  <div><dt>7 道</dt><dd>工序，每个需求都走<small class="src">需求 → 追问 → 规格 → 实现 → 守卫 → 集成 → 上线</small></dd></div>
+  <div><dt>118 道</dt><dd>质量守卫，各自带自测（共 133 个）<small class="src">AllyOS 仓库实测，2026-11-28</small></dd></div>
+  <div><dt>1,057 → 19</dt><dd>份事故记录沉淀成规则<small class="src">AllyOS 仓库实测，2026-11-28</small></dd></div>
+  <div><dt>39 分钟</dt><dd>从提出问题到规则加检查上线<small class="src">一次真实例子，见短片《立规矩》</small></dd></div>
+</dl>
+
+<div class="prose">
+<h2 id="background">背景与问题</h2>
+<p>AI 写代码很快，难的是让它一直靠谱：仓库一大它就<strong>猜</strong>，没人把关错误就<strong>漏</strong>，改动随时合、随时发就<strong>乱</strong>。常见的两种应对，一是把"请小心"写进提示词，二是让人逐行看。前者管不住，后者跟不上 AI 的产出速度。</p>
+<p>AllyOS 是我用 AI 写出来、每天在跑真实业务的系统（见<a href="../allyos/">案例 02</a>）。这一页讲的不是那个系统，而是让它不出事的那套方法，以及它怎么变成别的团队也能装的东西。</p>
+
+<h2 id="approach">我做了什么</h2>
+<h3>1. 自动化开发工作流：顺序本身就是规则</h3>
+<p>任何需求先认领、分配编号、开独立工作区，再由"产品经理 Agent"逐条追问，定下的决定写回仓库，然后写规格（PRD、设计、测试计划）。实现、测试、评审交给互相隔离的子 Agent；给模型的是地图而不是全文：一张根地图加每个模块一张子地图，只写"去哪找"和"不能破什么"。跳步会被拦下。</p>
+<h3>2. 发布列车：改动不随时上线</h3>
+<p>功能和修复先合进集成分支，跑全量测试和密钥扫描；每天固定时间冒烟、定格、上线（AllyOS 上是 11:11 定格、15:00 上线，周末也不停）。出了问题能定位到哪一趟车，也能只把出问题的那一张改动退出批次。</p>
+<h3>3. 事故 → 规则 → 守卫：同一个错不犯第三次</h3>
+<p>错一次，写一份事故记录；同一根因出现两次，就立一条规则；规则成熟了，就写成推送前自动跑的守卫。守卫缺前提就报错，绝不默默放行；拦下时写清哪条规则、缺什么、怎么修。一次真实例子：从提出问题，到规则加检查上线，用了 39 分钟。</p>
+<h3>4. 做成可安装的包</h3>
+<p>这套东西已经从 AllyOS 拆出来，叫 claude-dev-harness（0.2.x），与技术栈无关：新项目写一个 harness.toml 就能接入同一套工序、守卫框架和发布节奏；每个团队自己的守卫，按它自己的事故去长。</p>
+
+<h2 id="results">结果与证据</h2>
+<p>方法的结果看样板：AllyOS 截至 2026-11-28 处理了 1,280 个需求、1,630 次数据库迁移，118 道守卫在推送前把关，1,057 份事故记录沉淀为 19 条规则；2026-07-18 起连续运行 <span data-days>138</span> 天。逐条口径见<a href="../allyos/#results">案例 02 的结果表</a>。</p>
+<p>它在第二个团队里装机的效果：<mark class="tbd">[[待确认: claude-dev-harness 有没有在 AllyOS 之外的仓库装过；有的话写哪个（可匿名）和结果，没有就写"目前只在 AllyOS 上运行"]]</mark></p>
+
+<h2 id="verify">可验证性</h2>
+<dl class="verify">
+  <div><dt>可公开查看</dt><dd><a href="../../notes/">四篇工程笔记</a>（守卫、代码地图、发布列车）、<a href="../../films/">四集短片</a>，以及 GitHub 上公开的<a href="https://github.com/lx307697527/myresume/blob/main/examples/repo-map.template.md" rel="noopener">代码地图模板</a>。</dd></div>
+  <div><dt>可演示</dt><dd><mark class="tbd">[[待确认: 能否约屏幕共享，演示一个需求在 AllyOS 上走完七道工序]]</mark></dd></div>
+  <div><dt>受限制</dt><dd>claude-dev-harness 的包与源码随授权提供；AllyOS 的源码和业务数据不公开。</dd></div>
+  <div><dt>可提供 reference</dt><dd>同案例 02：<mark class="tbd">[[待确认: 能否提供 AllyNutra 方的 reference 联系人]]</mark></dd></div>
+</dl>
+
+<h2 id="service">和我现在的服务有什么关系</h2>
+<p>这套方法就是 claude-dev-harness 卖的东西。三种买法对应三种团队现状，不用重新比较卖点，只看你在哪一种：</p>
+<ul>
+  <li>团队已经在用 Claude Code，有人能自己维护 → <strong>工厂授权</strong>，自己装；</li>
+  <li>想直接装进自己的仓库，按自己的技术栈配好守卫 → <strong>装机交付</strong>，我来装；</li>
+  <li>装完想持续把事故变成规则 → <strong>驻厂改进</strong>，按月复盘。</li>
+</ul>
+</div>
+
+<div class="post-cta">
+  <a class="btn" href="../../index.html#buy">看三种买法</a>
+  <a class="link-arrow" href="../../services.html#factory">服务与流程 <span aria-hidden="true">→</span></a>
+</div>
+
+<section class="author-card" aria-labelledby="authorTitle"><h2 id="authorTitle">关于作者</h2><p><b>晨星·路西法</b>，成都，12 年前端架构与团队管理，2026 年起用 Claude Code 建自动化代码开发工厂。</p><p class="author-note">本页由作者与 AI 协作完成。数字均注明口径与日期。</p></section>
+
+<nav class="case-pager" aria-label="上一个 / 下一个案例"><a class="link-arrow" href="../allyos/"><span aria-hidden="true">←</span> 案例 02 · AllyOS</a><a class="link-arrow" href="../">全部案例 <span aria-hidden="true">→</span></a></nav>
+</div></article></main>
+
+<footer class="footer"><div class="wrap footer-row"><p>© <span id="year">2026</span> 晨星·路西法 · 成都</p><p class="footer-sub"><a href="../../index.html">首页</a> · <a href="../">案例集</a> · <a href="../../services.html">服务与流程</a> · <a href="../../notes/">工程笔记</a> · <a href="../../blog/">博客归档</a> · 与 AI 协作构建 · 零框架</p></div></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

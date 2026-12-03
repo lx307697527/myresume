@@ -450,7 +450,7 @@ def newest_first(posts):
 # ============================================================ 页面片段
 def nav_html(lang: str, rel: str) -> str:
     if lang == "zh":
-        items = [("films/", "短片"), ("index.html#approach", "方案"), ("index.html#proof", "证据"), ("index.html#experience", "经历"),
+        items = [("films/", "短片"), ("index.html#approach", "方案"), ("cases/", "案例"), ("index.html#experience", "经历"),
                  ("index.html#work", "合作"), ("services.html", "服务"), ("blog/", "博客"), ("index.html#faq", "问答")]
         current, small, cta, cta_text = "blog/", "AI 研发系统架构师", MAILTO_ZH, "预约 15 分钟"
         theme, burger, burger_close, nav_label, home_title = "切换深浅色", "打开菜单", "关闭菜单", "主导航", "回到首页"
@@ -645,10 +645,10 @@ def render_post(p: Post, twin: Post, same_lang: list[Post]) -> str:
                f'{"了解服务与流程" if p.lang == "zh" else "Services and process (in Chinese)"} <span aria-hidden="true">→</span></a>')
     elif p.lang == "zh":
         cta = (f'<a class="btn" href="{rel}services.html">想给团队也装上守卫?看服务与流程</a>\n'
-               f'        <a class="link-arrow" href="{rel}index.html#proof">看 AllyOS 工程证据 <span aria-hidden="true">→</span></a>')
+               f'        <a class="link-arrow" href="{rel}cases/allyos/">看 AllyOS 完整案例 <span aria-hidden="true">→</span></a>')
     else:
         cta = (f'<a class="btn" href="{MAILTO_EN}">Want guardrails like this? Email me</a>\n'
-               f'        <a class="link-arrow" href="{rel}index.html#proof">The AllyOS case study (in Chinese) <span aria-hidden="true">→</span></a>')
+               f'        <a class="link-arrow" href="{rel}cases/allyos/">The AllyOS case study (in Chinese) <span aria-hidden="true">→</span></a>')
     others = [q for q in same_lang if q.slug != p.slug]
     others = sorted(others, key=lambda q: (q.meta["pillar"] != p.meta["pillar"],
                                            -int(q.meta["date"].replace("-", ""))))[:3]

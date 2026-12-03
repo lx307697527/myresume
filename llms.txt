@@ -23,6 +23,10 @@
 - AllyOS 案例(截至 2026-11-28:1,280 需求 / 118 守卫 / 1,057 份事故记录):https://myaiwebdev.com/#allyos
 - TeacherCopilot 案例(1 人从需求到收费,已盈利):https://myaiwebdev.com/#teachercopilot
 - 工程证据汇总:https://myaiwebdev.com/#proof
+- 案例集(三个交付案例,每个注明证据等级与数字口径):https://myaiwebdev.com/cases/
+- 案例 01 · BrandPal 本体问数 Agent(本体层 + 六步问数管道,已上线):https://myaiwebdev.com/cases/ontology-data-agent/
+- 案例 02 · AllyOS 全流程系统(AI 写代码,人拍板与验收;询盘到发货):https://myaiwebdev.com/cases/allyos/
+- 案例 03 · AI 原生交付工作流(七道工序 + 发布列车 + 事故 → 规则 → 守卫,可安装为 claude-dev-harness):https://myaiwebdev.com/cases/ai-native-delivery/
 - 职业经历(霸王茶姬、龙湖集团、Dell EMC、新浪支付):https://myaiwebdev.com/#experience
 - 合作方式(全职 / 买代码工厂 / 项目):https://myaiwebdev.com/#cooperation
 - 服务与流程(接什么、怎么交付、怎么计费):https://myaiwebdev.com/services.html
@@ -63,7 +67,7 @@
   - 数字(2026-11-28 实测):2026-07-18 起运行至今;1,280 个需求编号;1,630 次数据库迁移;1,348 个 pgTAP 测试;25 个模块;89 个边缘函数;1,057 份事故记录沉淀为 19 条规则;最近 7 天 222 次提交。
   - 工厂已从 AllyOS 拆出,做成与技术栈无关的包(0.2.x);新项目写一个 harness.toml 即可接入,可单独购买。
 - TeacherCopilot(教研智擎):独立开发并已盈利的 AI 教学教研桌面应用。Electron + React 18 + TypeScript,RAG 本地知识库,9 学科适配,AES-256 本地加密。在线地址:https://teachercopilot.pages.dev/
-- UniInsight(Theia Insights):多 Agent 数据分析智能体,自然语言 → SQL → 分析反馈。Python / FastAPI / Chroma。
+- 本体问数 Agent(BrandPal,方案设计 + 落地 + 调优 + 上线):本体只做语义控制面、不搬数据(实例留在 Elasticsearch / MongoDB,查询下推到源库);六步问数管道里大模型只做理解与选择,取数、算数由确定性代码完成并逐层校验,大模型不产出给用户看的数字。案例:https://myaiwebdev.com/cases/ontology-data-agent/
 - 霸王管家 2.0(霸王茶姬):架构师,招商加盟/选址/营建/门店运营系统;选址地图 400 → 45000 多边形流畅加载,支撑招商业务 +40%。
 - 门店跨端方案(霸王茶姬):Windows/iOS/Android 一套代码,节省 600 人日、保留硬件资产 1300 万+,海外新店 +20。
 - 前端国际化平台(霸王茶姬):Vite 插件 + AI 翻译 + 腾讯翻译 API,3 个月完成 15 个项目本地化,节省 1500 人日。
