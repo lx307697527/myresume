@@ -293,7 +293,7 @@
       "name": "claude-dev-harness(自动化代码开发工厂)是什么?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "claude-dev-harness 是晨星·路西法从 AllyOS 里拆出来的自动化代码开发工厂,与技术栈无关:需求进去,按规格、按工序、过质检,上线的代码出来。它由七层组成:图纸库(根地图 + 模块地图)、工序(14 个技能)、工位(7 个互相隔离的子 Agent)、自动开关(Claude Code 与 Git 钩子)、质检(推送前并行跑的守卫,AllyOS 上为 118 道)、出货班次(CI 分流 + 每日 11:11 定格、15:00 上线)、返修改进(事故复盘沉淀为规则和守卫)。可三种方式购买:工厂授权(自己装)、装机交付(装进你的仓库,通常 2–6 周)、驻厂改进(每月复盘)。"
+        "text": "claude-dev-harness 是晨星·路西法的自动化代码开发工厂,先后用在三个项目上:TeacherCopilot(起点)、AllyOS(规模化)和给 BrandPal 的代码工程方案;已做成独立的包,与技术栈无关:需求进去,按规格、按工序、过质检,上线的代码出来。它由七层组成:图纸库(根地图 + 模块地图)、工序(14 个技能)、工位(7 个互相隔离的子 Agent)、自动开关(Claude Code 与 Git 钩子)、质检(推送前并行跑的守卫,AllyOS 上为 118 道)、出货班次(CI 分流 + 每日 11:11 定格、15:00 上线)、返修改进(事故复盘沉淀为规则和守卫)。可三种方式购买:工厂授权(自己装)、装机交付(装进你的仓库,通常 2–6 周)、驻厂改进(每月复盘)。"
       }
     },
     {
@@ -586,7 +586,7 @@
         <li class="layer" id="guards"><p class="lyr">05 · 质检</p><h3>118 道守卫，133 个自测</h3><p>推送前在本机并行跑完。缺前提就报错，绝不默默放行；拦下就写清哪条规则、缺什么、怎么修。</p></li>
         <li class="layer"><p class="lyr">06 · 出货班次</p><h3>每天两班车</h3><p>合进 develop 走全量测试和密钥扫描；每天 11:11 冒烟定格，15:00 合并上线。</p></li>
         <li class="layer"><p class="lyr">07 · 返修改进</p><h3>1,057 份事故 → 19 条规则</h3><p>同一根因出现两次就立规则，规则成熟就写成守卫，系统越跑越难犯错。</p></li>
-        <li class="layer pkg"><p class="lyr">整座工厂</p><h3>一个包 + 一个 harness.toml</h3><p>已从 AllyOS 拆出，与技术栈无关（0.2.x）。新项目当天就能用同一套纪律开工。</p><a class="go" href="#buy">怎么买 ↓</a></li>
+        <li class="layer pkg"><p class="lyr">整座工厂</p><h3>一个包 + 一个 harness.toml</h3><p>已做成独立的包，与技术栈无关（0.2.x），先后用在 TeacherCopilot、AllyOS 和给 BrandPal 的代码工程方案里。新项目当天就能用同一套纪律开工。</p><a class="go" href="#buy">怎么买 ↓</a></li>
       </ol>
       <div class="flow" id="pipeline">
         <p class="flow-cap">一张需求单，七道工序走完 <span>示意：样品确认 → 定金发票</span></p>

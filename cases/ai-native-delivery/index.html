@@ -96,7 +96,7 @@
 <div class="prose">
 <h2 id="background">背景与问题</h2>
 <p>AI 写代码很快，难的是让它一直靠谱：仓库一大它就<strong>猜</strong>，没人把关错误就<strong>漏</strong>，改动随时合、随时发就<strong>乱</strong>。常见的两种应对，一是把"请小心"写进提示词，二是让人逐行看。前者管不住，后者跟不上 AI 的产出速度。</p>
-<p>AllyOS 是我用 AI 写出来、每天在跑真实业务的系统（见<a href="../allyos/">案例 02</a>）。这一页讲的不是那个系统，而是让它不出事的那套方法，以及它怎么变成别的团队也能装的东西。这套方法最早用在我独立开发的 <a href="../../index.html#teachercopilot">TeacherCopilot</a>（已上线收费的 AI 教研桌面应用）上，后来带进 AllyOS，在一个每天上线的业务系统里跑到了现在的规模。</p>
+<p>AllyOS 是我用 AI 写出来、每天在跑真实业务的系统（见<a href="../allyos/">案例 02</a>）。这一页讲的不是那个系统，而是让它不出事的那套方法，以及它怎么变成别的团队也能装的东西。这套方法最早用在我独立开发的 <a href="../../index.html#teachercopilot">TeacherCopilot</a>（已上线收费的 AI 教研桌面应用）上，后来带进 AllyOS，在一个每天上线的业务系统里跑到了现在的规模；给 BrandPal 的代码工程方案也用了它（见<a href="../ontology-data-agent/">案例 01</a>）。</p>
 
 <h2 id="approach">我做了什么</h2>
 <h3>1. 自动化开发工作流：顺序本身就是规则</h3>
@@ -110,7 +110,7 @@
 
 <h2 id="results">结果与证据</h2>
 <p>方法的结果看样板：AllyOS 截至 2026-11-28 处理了 1,280 个需求、1,630 次数据库迁移，118 道守卫在推送前把关，1,057 份事故记录沉淀为 19 条规则；2026-07-18 起连续运行 <span data-days>138</span> 天。逐条口径见<a href="../allyos/#results">案例 02 的结果表</a>。</p>
-<p>它不只在 AllyOS 上跑过：TeacherCopilot 的仓库里也装着它——准确说，这套做法就是从 TeacherCopilot 带进 AllyOS 的。两个项目的技术栈完全不同（Electron 桌面应用 / Supabase 业务系统），走的是同一套工序。</p>
+<p>它先后用在三个项目上：TeacherCopilot 是起点（Electron 桌面应用）；带进 AllyOS 后规模化（Supabase 业务系统，每天上线）；给 BrandPal 的代码工程方案也用它（数据问数 Agent，见<a href="../ontology-data-agent/">案例 01</a>）。三个项目的技术栈和业务各不相同，走的是同一套工序。</p>
 
 <h2 id="verify">可验证性</h2>
 <dl class="verify">

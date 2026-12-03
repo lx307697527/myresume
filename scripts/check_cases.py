@@ -31,7 +31,7 @@ CASES = ROOT / "cases"
 README = CASES / "README.md"
 DETAIL_SLUGS = ("ontology-data-agent", "allyos", "ai-native-delivery")
 SECTIONS = ("summary", "background", "approach", "results", "verify", "service")
-EVIDENCE = ("可公开验证", "客户保密，可口头介绍", "自述，可提供 reference")
+EVIDENCE = ("可公开验证", "自述，可提供 reference")
 BANNED = ("行业领先", "业界领先", "遥遥领先", "颠覆", "首创", "最强", "顶级", "革命性",
           "极致", "赋能", "无与伦比", "全网最", "史上", "领跑")
 PENDING = "[[待确认"
