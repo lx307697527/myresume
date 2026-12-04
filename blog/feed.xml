@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/blog/</link>
     <description>成都 AI 研发系统架构师晨星·路西法的实战笔记:每篇从 AllyOS 的真实问题出发,讲清问题、解法和实测数字,覆盖 Claude Code、多 Agent 研发流水线、事故复盘与业务系统数字化。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?</title>
+      <link>https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0800</pubDate>
+      <category>数据与权限</category>
+      <description>在迁移里用普通 SET lock_timeout 给改表语句设等锁上限,并在它保护的语句之后写 RESET lock_timeout;不要用 SET LOCAL。不复位,同一文件后面本该排队的回填也会被掐断;SET LOCAL 在不同执行方式下可能直接失效。2026-12-04 本地 PostgreSQL 16 实测:不复位时回填 5.03 秒被取消,复位后 7.04 秒正常完成。</description>
+    </item>
     <item>
       <title>两个销售打给同一个客户,系统该怎么防撞单?</title>
       <link>https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/</link>
