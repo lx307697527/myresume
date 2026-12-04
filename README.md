@@ -101,6 +101,16 @@ npm run render     # 输出 assets/allyos-film.mp4、assets/allyos-poster.jpg、
 - 做法、量出来的尺寸和品牌规则的关系在 `films/cap/README.md`;片子里用不用它待拍板(`films/README.md` 第 6 题)
 - 同一个模型的英文版放在公司仓库 `docs/design/cap-3d/`
 
+## 🎬 《发车》AI 工厂第 5 集
+
+60 秒竖屏短片,页面 [`films/train/`](films/train/)(https://myaiwebdev.com/films/train/),首页「01 · 短片」和短片列表页 [`films/`](films/) 都能直接播放。
+老板问「昨天好好的,今天怎么坏了?」,改完就上线,出了事说不清是哪一次;AI 工厂 66 天 2,044 张改动坐的是 47 趟车,每趟带一张货单。
+每天 13:13 定格、机器验货(今天 11 道全过)、车上每一张都能叫停,出了事按车次找。金句:上线,不是随手一推,是一趟有货单的车。
+
+- 由每日定时任务无人值守做完并合并;替业主做的决定写在 `films/train/README.md`「本集决定」一节,待复核
+- 脚本、分镜、数字口径在 `films/train/README.md`;抖音文案在 `films/train/douyin-post.md`;`bash films/train/src/build.sh` 一条命令重出
+- 抖音母版(约 183MB)不进仓库,由 `build.sh` 重出
+
 ## 🎬 《立规矩》AI 工厂第 4 集
 
 60 秒竖屏短片,页面 [`films/rule/`](films/rule/)(https://myaiwebdev.com/films/rule/),首页「01 · 短片」和短片列表页 [`films/`](films/) 都能直接播放。
