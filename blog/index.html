@@ -65,6 +65,13 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://myaiwebdev.com/blog/setup-python-version-file-single-source/#article",
+          "headline": "CI 里的 Python 版本写了 17 处,怎么收成一处?",
+          "url": "https://myaiwebdev.com/blog/setup-python-version-file-single-source/",
+          "datePublished": "2026-12-05T08:00:00+08:00"
+        },
+        {
+          "@type": "BlogPosting",
           "@id": "https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/#article",
           "headline": "PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?",
           "url": "https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/",
@@ -201,6 +208,11 @@
           <p class="post-meta"><a href="feed.xml">RSS 订阅</a> · <a href="../en/blog/" hreflang="en" lang="en">English</a></p>
         </header>
         <ul class="post-list">
+      <li>
+        <p class="case-meta">工具短文 · <time datetime="2026-12-05">2026-12-05</time></p>
+        <h2><a href="../blog/setup-python-version-file-single-source/">CI 里的 Python 版本写了 17 处,怎么收成一处?</a></h2>
+        <p>让 .python-version 成为唯一写版本号的地方,所有 setup-python 步骤改用 python-version-file 读它,再加一道检查:改动过的工作流里出现写死的 python-version 就报错。我在 AllyOS 里把 17 处收成 1 处,检查扫 20 个工作流约 0.03 秒。升版本时还要顾好稀疏检出、本地钩子的解释器和新 f-string 三个坑。</p>
+      </li>
       <li>
         <p class="case-meta">数据与权限 · <time datetime="2026-12-04">2026-12-04</time></p>
         <h2><a href="../blog/postgres-migration-lock-timeout-reset/">PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?</a></h2>

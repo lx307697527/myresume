@@ -288,14 +288,14 @@
         <p>Claude Code 每次新建 worktree(包括子 Agent 的工作树隔离),都会把共享 <code>.git/config</code> 里相对写法的 <code>core.hooksPath</code> 改成主目录的绝对路径,之后没单独钉住配置的工作目录都会去跑主目录那份 Git 钩子。解法是把同一个&quot;改回相对路径&quot;的修复脚本同时挂到 SessionStart、PostToolUse(EnterWorktree)和 SubagentStart 三个入口,实测 68 毫秒内复原。</p>
       </li>
       <li>
+        <p class="case-meta">工具短文 · <time datetime="2026-12-05">2026-12-05</time></p>
+        <h3><a href="../../blog/setup-python-version-file-single-source/">CI 里的 Python 版本写了 17 处,怎么收成一处?</a></h3>
+        <p>让 .python-version 成为唯一写版本号的地方,所有 setup-python 步骤改用 python-version-file 读它,再加一道检查:改动过的工作流里出现写死的 python-version 就报错。我在 AllyOS 里把 17 处收成 1 处,检查扫 20 个工作流约 0.03 秒。升版本时还要顾好稀疏检出、本地钩子的解释器和新 f-string 三个坑。</p>
+      </li>
+      <li>
         <p class="case-meta">数据与权限 · <time datetime="2026-12-04">2026-12-04</time></p>
         <h3><a href="../../blog/postgres-migration-lock-timeout-reset/">PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?</a></h3>
         <p>在迁移里用普通 SET lock_timeout 给改表语句设等锁上限,并在它保护的语句之后写 RESET lock_timeout;不要用 SET LOCAL。不复位,同一文件后面本该排队的回填也会被掐断;SET LOCAL 在不同执行方式下可能直接失效。2026-12-04 本地 PostgreSQL 16 实测:不复位时回填 5.03 秒被取消,复位后 7.04 秒正常完成。</p>
-      </li>
-      <li>
-        <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
-        <h3><a href="../../blog/stop-two-sales-reps-calling-same-lead/">两个销售打给同一个客户,系统该怎么防撞单?</a></h3>
-        <p>防撞单不要靠&quot;抢负责人&quot;,而是给线索加一块&quot;谁在跟进&quot;的牌子:第一个打电话、发短信或发邮件的人自动挂牌;牌子从已有的联系记录里推算出来,不单独存、不需要补数据;牌子不自动过期;别人再联系时弹窗提醒、可以&quot;仍然拨打&quot;;只有经理能改派或摘牌,每次都写进时间线。</p>
       </li>
     </ul>
       </section>

@@ -283,14 +283,14 @@ def company_key(email: str) -&gt; str | None:
         <p>防撞单不要靠&quot;抢负责人&quot;,而是给线索加一块&quot;谁在跟进&quot;的牌子:第一个打电话、发短信或发邮件的人自动挂牌;牌子从已有的联系记录里推算出来,不单独存、不需要补数据;牌子不自动过期;别人再联系时弹窗提醒、可以&quot;仍然拨打&quot;;只有经理能改派或摘牌,每次都写进时间线。</p>
       </li>
       <li>
+        <p class="case-meta">工具短文 · <time datetime="2026-12-05">2026-12-05</time></p>
+        <h3><a href="../../blog/setup-python-version-file-single-source/">CI 里的 Python 版本写了 17 处,怎么收成一处?</a></h3>
+        <p>让 .python-version 成为唯一写版本号的地方,所有 setup-python 步骤改用 python-version-file 读它,再加一道检查:改动过的工作流里出现写死的 python-version 就报错。我在 AllyOS 里把 17 处收成 1 处,检查扫 20 个工作流约 0.03 秒。升版本时还要顾好稀疏检出、本地钩子的解释器和新 f-string 三个坑。</p>
+      </li>
+      <li>
         <p class="case-meta">数据与权限 · <time datetime="2026-12-04">2026-12-04</time></p>
         <h3><a href="../../blog/postgres-migration-lock-timeout-reset/">PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?</a></h3>
         <p>在迁移里用普通 SET lock_timeout 给改表语句设等锁上限,并在它保护的语句之后写 RESET lock_timeout;不要用 SET LOCAL。不复位,同一文件后面本该排队的回填也会被掐断;SET LOCAL 在不同执行方式下可能直接失效。2026-12-04 本地 PostgreSQL 16 实测:不复位时回填 5.03 秒被取消,复位后 7.04 秒正常完成。</p>
-      </li>
-      <li>
-        <p class="case-meta">架构取舍 · <time datetime="2026-12-02">2026-12-02</time></p>
-        <h3><a href="../../blog/local-llm-cloud-fallback-timeout/">自建大模型挂了自动切云端,超时到底该设多少?</a></h3>
-        <p>给自建模型配云端备胎时,本地那一跳必须有自己的超时,否则它&quot;挂住不回&quot;时备胎永远轮不到;超时按&quot;谁在等&quot;分两档:有人盯着页面等的设 25 秒,后台任务设 60 秒,并保证&quot;本地超时 + 一次云端调用&quot;小于平台 150 秒的请求上限。另外,本地服务回 401/403 或一张 HTML 页面时也要切云端,但云端自己的 401 不切,免得把过期密钥藏起来。</p>
       </li>
     </ul>
       </section>
