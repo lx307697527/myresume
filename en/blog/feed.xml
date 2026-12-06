@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/en/blog/</link>
     <description>Field notes from an AI engineering systems architect: each post takes one real problem from AllyOS and explains the fix with measured numbers. Claude Code, multi-agent pipelines, incident reviews.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/en/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Postgres migrations: why reset lock_timeout after SET?</title>
+      <link>https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0800</pubDate>
+      <category>Data &amp; Access Control</category>
+      <description>Use a plain SET lock_timeout before the DDL it protects and RESET lock_timeout right after; avoid SET LOCAL. Without the reset, a later backfill in the same file inherits the limit and is cancelled; SET LOCAL can be silently discarded. Measured 2026-12-04 on local PostgreSQL 16: backfill cancelled at 5.03 s without the reset, finished at 7.04 s with it.</description>
+    </item>
     <item>
       <title>How do you stop two sales reps from calling the same lead?</title>
       <link>https://myaiwebdev.com/en/blog/stop-two-sales-reps-calling-same-lead/</link>

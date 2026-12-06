@@ -267,14 +267,14 @@
         <p>Use the email domain as the company key, but give public mailboxes (Gmail, Outlook, Yahoo), throwaway domains and your own domain no key. Keep public mailboxes in a maintained list, not a heuristic. Don&#x27;t fold subdomains. A match only flags the lead for its existing owner; staff confirm attaching the contact. If one domain fits several owned companies, tell a manager.</p>
       </li>
       <li>
+        <p class="case-meta">Data &amp; Access Control · <time datetime="2026-12-04">2026-12-04</time></p>
+        <h3><a href="../../../en/blog/postgres-migration-lock-timeout-reset/">Postgres migrations: why reset lock_timeout after SET?</a></h3>
+        <p>Use a plain SET lock_timeout before the DDL it protects and RESET lock_timeout right after; avoid SET LOCAL. Without the reset, a later backfill in the same file inherits the limit and is cancelled; SET LOCAL can be silently discarded. Measured 2026-12-04 on local PostgreSQL 16: backfill cancelled at 5.03 s without the reset, finished at 7.04 s with it.</p>
+      </li>
+      <li>
         <p class="case-meta">Architecture Decisions · <time datetime="2026-12-02">2026-12-02</time></p>
         <h3><a href="../../../en/blog/local-llm-cloud-fallback-timeout/">Self-hosted LLM with cloud fallback: what timeout should you set?</a></h3>
         <p>Give the self-hosted hop its own timeout, or a hung local server means the cloud fallback never runs. Use 25 seconds when a person watches a page and 60 for background jobs, so &quot;local timeout + one cloud call&quot; fits the platform&#x27;s 150-second limit. Fall back on a local 401/403 or HTML page, but still stop on a cloud 401.</p>
-      </li>
-      <li>
-        <p class="case-meta">Incident Review · <time datetime="2026-12-01">2026-12-01</time></p>
-        <h3><a href="../../../en/blog/incremental-sync-timestamp-watermark-ties/">Why does incremental sync by updated_at silently miss records?</a></h3>
-        <p>If a sync asks for &quot;updated_at &gt; last max timestamp&quot; and each run has a page cap, a cap that cuts through records sharing one timestamp loses the rest of that group for good. Fix it by storing &quot;within this instant, read up to id X&quot; next to the watermark, and never let a failed run blank the cursor. Measured 2026-12-01: 6 of 7 reproduction tests failed before the fix, all 7 pass after.</p>
       </li>
     </ul>
       </section>

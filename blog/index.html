@@ -65,6 +65,13 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/#article",
+          "headline": "PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?",
+          "url": "https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/",
+          "datePublished": "2026-12-04T08:00:00+08:00"
+        },
+        {
+          "@type": "BlogPosting",
           "@id": "https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/#article",
           "headline": "两个销售打给同一个客户,系统该怎么防撞单?",
           "url": "https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/",
@@ -194,6 +201,11 @@
           <p class="post-meta"><a href="feed.xml">RSS 订阅</a> · <a href="../en/blog/" hreflang="en" lang="en">English</a></p>
         </header>
         <ul class="post-list">
+      <li>
+        <p class="case-meta">数据与权限 · <time datetime="2026-12-04">2026-12-04</time></p>
+        <h2><a href="../blog/postgres-migration-lock-timeout-reset/">PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?</a></h2>
+        <p>在迁移里用普通 SET lock_timeout 给改表语句设等锁上限,并在它保护的语句之后写 RESET lock_timeout;不要用 SET LOCAL。不复位,同一文件后面本该排队的回填也会被掐断;SET LOCAL 在不同执行方式下可能直接失效。2026-12-04 本地 PostgreSQL 16 实测:不复位时回填 5.03 秒被取消,复位后 7.04 秒正常完成。</p>
+      </li>
       <li>
         <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
         <h2><a href="../blog/stop-two-sales-reps-calling-same-lead/">两个销售打给同一个客户,系统该怎么防撞单?</a></h2>

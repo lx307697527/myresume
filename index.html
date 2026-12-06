@@ -556,16 +556,16 @@
       </div>
       <div class="film-row">
         <article class="film">
+          <a class="film-cover" href="films/train/" data-video="films/train/train.mp4" aria-label="播放《发车》，60 秒"><img src="films/train/poster.jpg" width="720" height="1280" alt="《发车》封面：昨天好好的，今天怎么坏了？上线，是一趟有货单的车" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">1:00</span></a>
+          <div class="film-meta"><p class="tag">第 5 集 · <b>最新</b></p><h3><a href="films/train/">《发车》</a></h3><p>昨天好好的，今天怎么坏了？66 天 2,044 张改动，坐的是 47 趟车，每趟带货单。上线不是随手一推，是一趟有货单的车。</p><a class="go" href="films/train/">详情与下载 →</a></div>
+        </article>
+        <article class="film">
           <a class="film-cover" href="films/rule/" data-video="films/rule/rule.mp4" aria-label="播放《立规矩》，60 秒"><img src="films/rule/poster.jpg" width="720" height="1280" alt="《立规矩》封面：这个错，上回不是改了？错两次，是没立规矩" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">1:00</span></a>
-          <div class="film-meta"><p class="tag">第 4 集 · <b>最新</b></p><h3><a href="films/rule/">《立规矩》</a></h3><p>这个错，上回不是改了？1,075 张事故单，428 张是旧错重犯。错两次，就立规矩，再交给机器在推送前查。</p><a class="go" href="films/rule/">详情与下载 →</a></div>
+          <div class="film-meta"><p class="tag">第 4 集</p><h3><a href="films/rule/">《立规矩》</a></h3><p>这个错，上回不是改了？1,075 张事故单，428 张是旧错重犯。错两次，就立规矩，再交给机器在推送前查。</p><a class="go" href="films/rule/">详情与下载 →</a></div>
         </article>
         <article class="film">
           <a class="film-cover" href="films/gate/" data-video="films/gate/gate.mp4" aria-label="播放《质检门》，60 秒"><img src="films/gate/poster.jpg" width="720" height="1280" alt="《质检门》封面：改好了，没问题？看起来没问题，才是最大的问题" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">1:00</span></a>
           <div class="film-meta"><p class="tag">第 3 集</p><h3><a href="films/gate/">《质检门》</a></h3><p>改好了，没问题？200 张报价，145 张合计显示 0，页面不报错、不转圈。出厂前的质检门只要证据。</p><a class="go" href="films/gate/">详情与下载 →</a></div>
-        </article>
-        <article class="film">
-          <a class="film-cover" href="films/intake/" data-video="films/intake/intake.mp4" aria-label="播放《接单员》，60 秒"><img src="films/intake/poster.jpg" width="720" height="1280" alt="《接单员》封面：老板又改需求了？不是你变卦，是没人问你" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">1:00</span></a>
-          <div class="film-meta"><p class="tag">第 2 集</p><h3><a href="films/intake/">《接单员》</a></h3><p>老板又改需求了？翻了 210 张返工单，改主意的只有 2 张。第一个 AI 工位不写代码，只做一件事：问。</p><a class="go" href="films/intake/">详情与下载 →</a></div>
         </article>
       </div>
     </div>
@@ -617,9 +617,9 @@
         <article class="case">
           <p class="meta">案例 01 · 社交电商 · BrandPal · 2026.07 至今</p>
           <h3><a href="cases/ontology-data-agent/">用本体让自然语言查数可核对</a></h3>
-          <p>为 BrandPal 设计本体层与问数管道：自然语言查数，数字可核对，已上线。</p>
+          <p>BrandPal OS 的数据问数与洞察系统，按我的本体方案建成并上线。</p>
           <div class="kpis"><div><b>约 100 条</b><span>算法，绝大多数是确定性代码</span></div></div>
-          <p class="ev"><span aria-hidden="true">○</span> 自述，可提供 reference</p>
+          <p class="ev"><span aria-hidden="true">●</span> 可公开验证</p>
           <a class="go" href="cases/ontology-data-agent/">看完整案例 →</a>
         </article>
         <article class="case" id="allyos">
@@ -755,6 +755,11 @@
         <div class="reveal">
     <ul class="post-list">
       <li>
+        <p class="case-meta">数据与权限 · <time datetime="2026-12-04">2026-12-04</time></p>
+        <h3><a href="blog/postgres-migration-lock-timeout-reset/">PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?</a></h3>
+        <p>在迁移里用普通 SET lock_timeout 给改表语句设等锁上限,并在它保护的语句之后写 RESET lock_timeout;不要用 SET LOCAL。不复位,同一文件后面本该排队的回填也会被掐断;SET LOCAL 在不同执行方式下可能直接失效。2026-12-04 本地 PostgreSQL 16 实测:不复位时回填 5.03 秒被取消,复位后 7.04 秒正常完成。</p>
+      </li>
+      <li>
         <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
         <h3><a href="blog/stop-two-sales-reps-calling-same-lead/">两个销售打给同一个客户,系统该怎么防撞单?</a></h3>
         <p>防撞单不要靠&quot;抢负责人&quot;,而是给线索加一块&quot;谁在跟进&quot;的牌子:第一个打电话、发短信或发邮件的人自动挂牌;牌子从已有的联系记录里推算出来,不单独存、不需要补数据;牌子不自动过期;别人再联系时弹窗提醒、可以&quot;仍然拨打&quot;;只有经理能改派或摘牌,每次都写进时间线。</p>
@@ -763,11 +768,6 @@
         <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
         <h3><a href="blog/match-leads-to-company-by-email-domain/">按邮箱域名认出客户公司,Gmail、QQ 邮箱怎么办?</a></h3>
         <p>用邮箱 @ 后面的域名当&quot;公司钥匙&quot;,但公共邮箱(Gmail、Outlook、QQ、163 等)、临时邮箱和自家邮箱一律不算;公共邮箱用一份人能维护的名单判断,不用&quot;多少人共用&quot;这种会变的规则;子域名不合并;认出公司后只在线索上打标记、交给原负责人,把联系人正式挂到客户名下仍由员工确认;一个域名对上好几家有主的公司时不猜,通知经理。</p>
-      </li>
-      <li>
-        <p class="case-meta">架构取舍 · <time datetime="2026-12-02">2026-12-02</time></p>
-        <h3><a href="blog/local-llm-cloud-fallback-timeout/">自建大模型挂了自动切云端,超时到底该设多少?</a></h3>
-        <p>给自建模型配云端备胎时,本地那一跳必须有自己的超时,否则它&quot;挂住不回&quot;时备胎永远轮不到;超时按&quot;谁在等&quot;分两档:有人盯着页面等的设 25 秒,后台任务设 60 秒,并保证&quot;本地超时 + 一次云端调用&quot;小于平台 150 秒的请求上限。另外,本地服务回 401/403 或一张 HTML 页面时也要切云端,但云端自己的 401 不切,免得把过期密钥藏起来。</p>
       </li>
     </ul>
         </div>

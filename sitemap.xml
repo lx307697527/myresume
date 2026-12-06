@@ -69,7 +69,7 @@
   </url>
   <url>
     <loc>https://myaiwebdev.com/films/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -78,6 +78,12 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/films/train/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://myaiwebdev.com/films/rule/</loc>
@@ -108,7 +114,7 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/" />
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -117,9 +123,27 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/" />
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/" />
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/" />
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/</loc>
