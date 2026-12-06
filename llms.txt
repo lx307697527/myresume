@@ -23,12 +23,18 @@
 - AllyOS 案例(截至 2026-11-28:1,280 需求 / 118 守卫 / 1,057 份事故记录):https://myaiwebdev.com/#allyos
 - TeacherCopilot 案例(1 人从需求到收费,已盈利):https://myaiwebdev.com/#teachercopilot
 - 工程证据汇总:https://myaiwebdev.com/#proof
+- 案例集(三个交付案例,每个注明证据等级与数字口径):https://myaiwebdev.com/cases/
+- 案例 01 · BrandPal 本体问数 Agent(BrandPal OS 的数据问数与洞察系统按本方案建成并上线):https://myaiwebdev.com/cases/ontology-data-agent/
+- 案例 02 · AllyOS 全流程系统(AI 写代码,人拍板与验收;询盘到发货):https://myaiwebdev.com/cases/allyos/
+- 案例 03 · AI 原生交付工作流(七道工序 + 发布列车 + 事故 → 规则 → 守卫,可安装为 claude-dev-harness):https://myaiwebdev.com/cases/ai-native-delivery/
 - 职业经历(霸王茶姬、龙湖集团、Dell EMC、新浪支付):https://myaiwebdev.com/#experience
 - 合作方式(全职 / 买代码工厂 / 项目):https://myaiwebdev.com/#cooperation
 - 服务与流程(接什么、怎么交付、怎么计费):https://myaiwebdev.com/services.html
 - 常见问题(身份、能力、合作、流程、技术栈):https://myaiwebdev.com/#faq
 - AI 工厂短片合集(每集 60 秒讲一个工位,在这一页直接播放;首页第二个区块也能直接播放):https://myaiwebdev.com/films/ · https://myaiwebdev.com/#films
 - Cap 立体版(照公司官网吉祥物原图重建的可动三维模型:七个动作,眼睛跟着鼠标,可与原图叠着对照):https://myaiwebdev.com/films/cap/
+- 短片《发车》(AI 工厂第 5 集,60 秒竖屏:66 天 2,044 张改动坐的是 47 趟车,每趟带货单;每天 13:13 定格、机器验货、每一张都能叫停,出了事按车次找;上线不是随手一推,是一趟有货单的车;片中数字 2026-12-04 实测):https://myaiwebdev.com/films/train/
+- 短片《立规矩》(AI 工厂第 4 集,60 秒竖屏:1,075 张事故单里 428 张是旧错重犯;错一次是意外,错两次是没立规矩:记下来、立规矩、交给机器在推送前查;片中数字 2026-12-03 实测):https://myaiwebdev.com/films/rule/
 - 短片《质检门》(AI 工厂第 3 集,60 秒竖屏:200 张报价里 145 张合计显示 0,页面却一切正常;出厂前的质检门拦下改动要说清哪条规矩、缺什么、怎么修;片中数字 2026-12-02 实测):https://myaiwebdev.com/films/gate/
 - 短片《接单员》(AI 工厂第 2 集,60 秒竖屏:210 张返工单里改主意的只有 2 张,第一个 AI 工位只做一件事:问;片中数字 2026-12-01 实测):https://myaiwebdev.com/films/intake/
 - 短片《夜班》(60 秒竖屏:凌晨三点车间熄灯,AI 生产线没停;片中数字 2026-11-30 实测,画面和配乐全部用代码生成):https://myaiwebdev.com/night-shift/
@@ -60,9 +66,9 @@
 - AllyOS(AllyNutra,2026.07 至今,AI 研发系统架构师):定制营养补充剂代工厂的全部业务系统 —— 客户门户(Next.js 15 SSR)+ 员工运营系统(Vite / React 18)+ 供应商协同,覆盖询盘、报价、打样、订单、采购、生产、开票、收款。Supabase / Postgres 15,无 ORM,前端不直接写表(每次写入都是带审计与事件的受治理 RPC),RLS 覆盖全部客户表。
   - 自动化代码开发工厂 claude-dev-harness:Claude Code + 14 个技能 + 7 个子 Agent + Claude Code / Git 钩子;需求 → 产品经理 Agent 追问 → 规格(PRD / 设计 / 测试计划)→ implementer / test-runner / reviewer 闭环 → 118 道自测守卫(推送前 fail-closed)→ PR 自开自盯 → 每日北京 11:11 定格 release、15:00 上 main。
   - 数字(2026-11-28 实测):2026-07-18 起运行至今;1,280 个需求编号;1,630 次数据库迁移;1,348 个 pgTAP 测试;25 个模块;89 个边缘函数;1,057 份事故记录沉淀为 19 条规则;最近 7 天 222 次提交。
-  - 工厂已从 AllyOS 拆出,做成与技术栈无关的包(0.2.x);新项目写一个 harness.toml 即可接入,可单独购买。
+  - 工厂先后用在三个项目上:TeacherCopilot(起点)、AllyOS(规模化)和给 BrandPal 的代码工程方案;已做成与技术栈无关的包(0.2.x);新项目写一个 harness.toml 即可接入,可单独购买。
 - TeacherCopilot(教研智擎):独立开发并已盈利的 AI 教学教研桌面应用。Electron + React 18 + TypeScript,RAG 本地知识库,9 学科适配,AES-256 本地加密。在线地址:https://teachercopilot.pages.dev/
-- UniInsight(Theia Insights):多 Agent 数据分析智能体,自然语言 → SQL → 分析反馈。Python / FastAPI / Chroma。
+- 本体问数 Agent(BrandPal https://www.brandpal.ai/ ,已作为 BrandPal OS 的数据分析智能体上线 https://www.brandpal.ai/os ;方案设计 + 落地 + 调优 + 上线):本体只做语义控制面、不搬数据(实例留在 Elasticsearch / MongoDB,查询下推到源库);六步问数管道里大模型只做理解与选择,取数、算数由确定性代码完成并逐层校验,大模型不产出给用户看的数字。案例:https://myaiwebdev.com/cases/ontology-data-agent/
 - 霸王管家 2.0(霸王茶姬):架构师,招商加盟/选址/营建/门店运营系统;选址地图 400 → 45000 多边形流畅加载,支撑招商业务 +40%。
 - 门店跨端方案(霸王茶姬):Windows/iOS/Android 一套代码,节省 600 人日、保留硬件资产 1300 万+,海外新店 +20。
 - 前端国际化平台(霸王茶姬):Vite 插件 + AI 翻译 + 腾讯翻译 API,3 个月完成 15 个项目本地化,节省 1500 人日。
@@ -98,7 +104,9 @@
 - English blog: https://myaiwebdev.com/en/blog/ · RSS: https://myaiwebdev.com/en/blog/feed.xml
 
 ### 最新文章(中文)
+- [PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?](https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/)(2026-12-04 · 数据与权限):在迁移里用普通 SET lock_timeout 给改表语句设等锁上限,并在它保护的语句之后写 RESET lock_timeout;不要用 SET LOCAL。不复位,同一文件后面本该排队的回填也会被掐断;SET LOCAL 在不同执行方式下可能直接失效。2026-12-04 本地 PostgreSQL 16 实测:不复位时回填 5.03 秒被取消,复位后 7.04 秒正常完成。
 - [两个销售打给同一个客户,系统该怎么防撞单?](https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/)(2026-12-03 · 老板视角):防撞单不要靠"抢负责人",而是给线索加一块"谁在跟进"的牌子:第一个打电话、发短信或发邮件的人自动挂牌;牌子从已有的联系记录里推算出来,不单独存、不需要补数据;牌子不自动过期;别人再联系时弹窗提醒、可以"仍然拨打";只有经理能改派或摘牌,每次都写进时间线。
+- [按邮箱域名认出客户公司,Gmail、QQ 邮箱怎么办?](https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/)(2026-12-03 · 老板视角):用邮箱 @ 后面的域名当"公司钥匙",但公共邮箱(Gmail、Outlook、QQ、163 等)、临时邮箱和自家邮箱一律不算;公共邮箱用一份人能维护的名单判断,不用"多少人共用"这种会变的规则;子域名不合并;认出公司后只在线索上打标记、交给原负责人,把联系人正式挂到客户名下仍由员工确认;一个域名对上好几家有主的公司时不猜,通知经理。
 - [自建大模型挂了自动切云端,超时到底该设多少?](https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/)(2026-12-02 · 架构取舍):给自建模型配云端备胎时,本地那一跳必须有自己的超时,否则它"挂住不回"时备胎永远轮不到;超时按"谁在等"分两档:有人盯着页面等的设 25 秒,后台任务设 60 秒,并保证"本地超时 + 一次云端调用"小于平台 150 秒的请求上限。另外,本地服务回 401/403 或一张 HTML 页面时也要切云端,但云端自己的 401 不切,免得把过期密钥藏起来。
 - [增量同步按修改时间续拉,为什么会永久漏掉几条记录?](https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/)(2026-12-01 · 事故复盘):增量同步用"修改时间 > 上次最大时间"做水位、每次又限量拉取时,上限一旦切在一组修改时间完全相同的记录中间,这组剩下的就永远不满足"严格大于",被永久漏掉。解法是在水位旁再记"这一刻已按 id 读到哪",按 id 把这组读完,并保证出错的运行绝不把书签写空。2026-12-01 实测:修复前 7 条复现测试红 6 条,修复后全绿。
 - [删了一列,旧函数却不报错?plpgsql_check 接入 CI 实录](https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/)(2026-11-30 · AI 研发流水线):PL/pgSQL 函数里的查询要等第一次运行才检查,删列、改表名后引用旧名字的函数会静默坏掉。解法:CI 里用 plpgsql_check 在回滚的事务里静态检查全部函数,先只报告、数清存量,再把已有错误写进"只减不增"的基线,新错误拦下,修好的也必须同步调低。实测 1,632 个函数,7 个有错,其中 2 个是真 bug。
@@ -107,7 +115,9 @@
 - [Claude Code 子 Agent 一开 worktree,Git 钩子为什么就跑错了?](https://myaiwebdev.com/blog/claude-code-subagent-worktree-git-hooks/)(2026-11-27 · 事故复盘):Claude Code 每次新建 worktree(包括子 Agent 的工作树隔离),都会把共享 .git/config 里相对写法的 core.hooksPath 改成主目录的绝对路径,之后没单独钉住配置的工作目录都会去跑主目录那份 Git 钩子。解法是把同一个"改回相对路径"的修复脚本同时挂到 SessionStart、PostToolUse(EnterWorktree)和 SubagentStart 三个入口,实测 68 毫秒内复原。
 
 ### Latest posts (English)
+- [Postgres migrations: why reset lock_timeout after SET?](https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/) (2026-12-04 · Data & Access Control): Use a plain SET lock_timeout before the DDL it protects and RESET lock_timeout right after; avoid SET LOCAL. Without the reset, a later backfill in the same file inherits the limit and is cancelled; SET LOCAL can be silently discarded. Measured 2026-12-04 on local PostgreSQL 16: backfill cancelled at 5.03 s without the reset, finished at 7.04 s with it.
 - [How do you stop two sales reps from calling the same lead?](https://myaiwebdev.com/en/blog/stop-two-sales-reps-calling-same-lead/) (2026-12-03 · For Business Owners): Don't make the first caller the owner. Add a separate "working this lead" mark: the first rep to call, text or email gets it; it is derived from contact history you already keep, so no backfill; it never expires; a second rep gets a warning with "Call anyway", not a block; only a manager can move or clear it, and each change is logged.
+- [How to match a new lead to an existing account by email domain](https://myaiwebdev.com/en/blog/match-leads-to-company-by-email-domain/) (2026-12-03 · For Business Owners): Use the email domain as the company key, but give public mailboxes (Gmail, Outlook, Yahoo), throwaway domains and your own domain no key. Keep public mailboxes in a maintained list, not a heuristic. Don't fold subdomains. A match only flags the lead for its existing owner; staff confirm attaching the contact. If one domain fits several owned companies, tell a manager.
 - [Self-hosted LLM with cloud fallback: what timeout should you set?](https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/) (2026-12-02 · Architecture Decisions): Give the self-hosted hop its own timeout, or a hung local server means the cloud fallback never runs. Use 25 seconds when a person watches a page and 60 for background jobs, so "local timeout + one cloud call" fits the platform's 150-second limit. Fall back on a local 401/403 or HTML page, but still stop on a cloud 401.
 - [Why does incremental sync by updated_at silently miss records?](https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/) (2026-12-01 · Incident Review): If a sync asks for "updated_at > last max timestamp" and each run has a page cap, a cap that cuts through records sharing one timestamp loses the rest of that group for good. Fix it by storing "within this instant, read up to id X" next to the watermark, and never let a failed run blank the cursor. Measured 2026-12-01: 6 of 7 reproduction tests failed before the fix, all 7 pass after.
 - [Add plpgsql_check to CI Without Drowning in Legacy Errors](https://myaiwebdev.com/en/blog/static-analysis-baseline-legacy-codebase/) (2026-11-30 · AI Dev Pipeline): PostgreSQL plans PL/pgSQL queries only on first run, so a dropped column silently breaks functions that still name it. Run plpgsql_check in CI inside a rolled-back transaction, report only until you know the backlog, then freeze it in a shrink-only baseline that fails on any new error. Of 1,632 functions, 7 had errors; 2 were real bugs.

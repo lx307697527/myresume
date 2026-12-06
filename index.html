@@ -69,10 +69,6 @@
     {
       "@type": "Organization",
       "name": "AllyNutra"
-    },
-    {
-      "@type": "Organization",
-      "name": "Theia Insights"
     }
   ],
   "email": "mailto:307697527@qq.com",
@@ -297,7 +293,7 @@
       "name": "claude-dev-harness(自动化代码开发工厂)是什么?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "claude-dev-harness 是晨星·路西法从 AllyOS 里拆出来的自动化代码开发工厂,与技术栈无关:需求进去,按规格、按工序、过质检,上线的代码出来。它由七层组成:图纸库(根地图 + 模块地图)、工序(14 个技能)、工位(7 个互相隔离的子 Agent)、自动开关(Claude Code 与 Git 钩子)、质检(推送前并行跑的守卫,AllyOS 上为 118 道)、出货班次(CI 分流 + 每日 11:11 定格、15:00 上线)、返修改进(事故复盘沉淀为规则和守卫)。可三种方式购买:工厂授权(自己装)、装机交付(装进你的仓库,通常 2–6 周)、驻厂改进(每月复盘)。"
+        "text": "claude-dev-harness 是晨星·路西法的自动化代码开发工厂,先后用在三个项目上:TeacherCopilot(起点)、AllyOS(规模化)和给 BrandPal 的代码工程方案;已做成独立的包,与技术栈无关:需求进去,按规格、按工序、过质检,上线的代码出来。它由七层组成:图纸库(根地图 + 模块地图)、工序(14 个技能)、工位(7 个互相隔离的子 Agent)、自动开关(Claude Code 与 Git 钩子)、质检(推送前并行跑的守卫,AllyOS 上为 118 道)、出货班次(CI 分流 + 每日 11:11 定格、15:00 上线)、返修改进(事故复盘沉淀为规则和守卫)。可三种方式购买:工厂授权(自己装)、装机交付(装进你的仓库,通常 2–6 周)、驻厂改进(每月复盘)。"
       }
     },
     {
@@ -491,7 +487,7 @@
     <nav class="nav-links" id="navMenu" aria-label="主导航">
       <a href="#films">短片</a>
       <a href="#approach">代码工厂</a>
-      <a href="#proof">项目</a>
+      <a href="cases/">案例</a>
       <a href="#buy">买工厂</a>
       <a href="#experience">经历</a>
       <a href="#notes">笔记</a>
@@ -560,16 +556,16 @@
       </div>
       <div class="film-row">
         <article class="film">
+          <a class="film-cover" href="films/train/" data-video="films/train/train.mp4" aria-label="播放《发车》，60 秒"><img src="films/train/poster.jpg" width="720" height="1280" alt="《发车》封面：昨天好好的，今天怎么坏了？上线，是一趟有货单的车" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">1:00</span></a>
+          <div class="film-meta"><p class="tag">第 5 集 · <b>最新</b></p><h3><a href="films/train/">《发车》</a></h3><p>昨天好好的，今天怎么坏了？66 天 2,044 张改动，坐的是 47 趟车，每趟带货单。上线不是随手一推，是一趟有货单的车。</p><a class="go" href="films/train/">详情与下载 →</a></div>
+        </article>
+        <article class="film">
+          <a class="film-cover" href="films/rule/" data-video="films/rule/rule.mp4" aria-label="播放《立规矩》，60 秒"><img src="films/rule/poster.jpg" width="720" height="1280" alt="《立规矩》封面：这个错，上回不是改了？错两次，是没立规矩" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">1:00</span></a>
+          <div class="film-meta"><p class="tag">第 4 集</p><h3><a href="films/rule/">《立规矩》</a></h3><p>这个错，上回不是改了？1,075 张事故单，428 张是旧错重犯。错两次，就立规矩，再交给机器在推送前查。</p><a class="go" href="films/rule/">详情与下载 →</a></div>
+        </article>
+        <article class="film">
           <a class="film-cover" href="films/gate/" data-video="films/gate/gate.mp4" aria-label="播放《质检门》，60 秒"><img src="films/gate/poster.jpg" width="720" height="1280" alt="《质检门》封面：改好了，没问题？看起来没问题，才是最大的问题" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">1:00</span></a>
-          <div class="film-meta"><p class="tag">第 3 集 · <b>最新</b></p><h3><a href="films/gate/">《质检门》</a></h3><p>改好了，没问题？200 张报价，145 张合计显示 0，页面不报错、不转圈。出厂前的质检门只要证据。</p><a class="go" href="films/gate/">详情与下载 →</a></div>
-        </article>
-        <article class="film">
-          <a class="film-cover" href="films/intake/" data-video="films/intake/intake.mp4" aria-label="播放《接单员》，60 秒"><img src="films/intake/poster.jpg" width="720" height="1280" alt="《接单员》封面：老板又改需求了？不是你变卦，是没人问你" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">1:00</span></a>
-          <div class="film-meta"><p class="tag">第 2 集</p><h3><a href="films/intake/">《接单员》</a></h3><p>老板又改需求了？翻了 210 张返工单，改主意的只有 2 张。第一个 AI 工位不写代码，只做一件事：问。</p><a class="go" href="films/intake/">详情与下载 →</a></div>
-        </article>
-        <article class="film">
-          <a class="film-cover" href="night-shift/" data-video="night-shift/night-shift.mp4" aria-label="播放《夜班》，60 秒"><img src="night-shift/poster.jpg" width="720" height="1280" alt="《夜班》封面：凌晨三点，车间熄灯，AI 生产线没停过" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span><span class="dur">1:00</span></a>
-          <div class="film-meta"><p class="tag">第 1 集</p><h3><a href="night-shift/">《夜班》</a></h3><p>凌晨三点车间熄灯，AI 生产线没停：五个 AI 工位、一百多道质检、每天 15:00 准点上线。人只做一件事：拍板。</p><a class="go" href="night-shift/">详情与下载 →</a></div>
+          <div class="film-meta"><p class="tag">第 3 集</p><h3><a href="films/gate/">《质检门》</a></h3><p>改好了，没问题？200 张报价，145 张合计显示 0，页面不报错、不转圈。出厂前的质检门只要证据。</p><a class="go" href="films/gate/">详情与下载 →</a></div>
         </article>
       </div>
     </div>
@@ -590,7 +586,7 @@
         <li class="layer" id="guards"><p class="lyr">05 · 质检</p><h3>118 道守卫，133 个自测</h3><p>推送前在本机并行跑完。缺前提就报错，绝不默默放行；拦下就写清哪条规则、缺什么、怎么修。</p></li>
         <li class="layer"><p class="lyr">06 · 出货班次</p><h3>每天两班车</h3><p>合进 develop 走全量测试和密钥扫描；每天 11:11 冒烟定格，15:00 合并上线。</p></li>
         <li class="layer"><p class="lyr">07 · 返修改进</p><h3>1,057 份事故 → 19 条规则</h3><p>同一根因出现两次就立规则，规则成熟就写成守卫，系统越跑越难犯错。</p></li>
-        <li class="layer pkg"><p class="lyr">整座工厂</p><h3>一个包 + 一个 harness.toml</h3><p>已从 AllyOS 拆出，与技术栈无关（0.2.x）。新项目当天就能用同一套纪律开工。</p><a class="go" href="#buy">怎么买 ↓</a></li>
+        <li class="layer pkg"><p class="lyr">整座工厂</p><h3>一个包 + 一个 harness.toml</h3><p>已做成独立的包，与技术栈无关（0.2.x），先后用在 TeacherCopilot、AllyOS 和给 BrandPal 的代码工程方案里。新项目当天就能用同一套纪律开工。</p><a class="go" href="#buy">怎么买 ↓</a></li>
       </ol>
       <div class="flow" id="pipeline">
         <p class="flow-cap">一张需求单，七道工序走完 <span>示意：样品确认 → 定金发票</span></p>
@@ -610,27 +606,40 @@
   <!-- 03 项目 -->
   <section class="proof sec alt" id="proof" aria-labelledby="proofTitle">
     <div class="wrap">
-      <p class="eyebrow">03 · 项目 · 工厂的第一张大订单</p>
-      <h2 class="h2" id="proofTitle">不是演示，是每天在跑的业务。</h2>
-      <article class="case wide" id="allyos">
-        <div class="case-main">
-          <p class="meta">AllyNutra · 2026.07 至今 · AI 研发系统架构师</p>
-          <h3>AllyOS：一家制造企业的全部业务系统</h3>
-          <p>询盘、报价、打样、订单、采购、生产、开票、收款，原来全靠表格和聊天记录人工流转。我先建了一座代码工厂，再用它造出 <b>25 个模块</b>：一个人类，带一支有纪律的 AI 队伍。</p>
-          <ul class="decisions">
-            <li><b>规则，不是概率</b>拦截必须有可审计的理由：哪条规则、缺什么前提、怎么修。</li>
-            <li><b>地图，不是全文</b>根目录一张地图、每个模块一张子地图，只写"去哪找"和"不能破"。</li>
-            <li><b>列车，不是随时发</b>每天 11:11 定格、15:00 发车，出了问题能定位到哪一趟车。</li>
-          </ul>
-          <p class="stack-line">Claude Code · 14 个技能 + 7 个子 Agent · Supabase / Postgres · Next.js 15 · React · Deno · pgTAP · Playwright</p>
+      <div class="sec-top">
+        <div>
+          <p class="eyebrow">03 · 案例与项目</p>
+          <h2 class="h2" id="proofTitle">不是演示，是每天在跑的业务。</h2>
         </div>
-        <div class="kpis">
-          <div><b><span data-days>133</span> 天</b><span>上线并运行至今</span></div>
-          <div><b>1,630</b><span>次数据库迁移，无一人工执行</span></div>
-          <div><b>1,348</b><span>个数据库测试随时可跑</span></div>
-          <div><b>89</b><span>个边缘函数</span></div>
-        </div>
-      </article>
+        <a class="more" href="cases/">全部案例 →</a>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <p class="meta">案例 01 · 社交电商 · BrandPal · 2026.07 至今</p>
+          <h3><a href="cases/ontology-data-agent/">用本体让自然语言查数可核对</a></h3>
+          <p>BrandPal OS 的数据问数与洞察系统，按我的本体方案建成并上线。</p>
+          <div class="kpis"><div><b>约 100 条</b><span>算法，绝大多数是确定性代码</span></div></div>
+          <p class="ev"><span aria-hidden="true">●</span> 可公开验证</p>
+          <a class="go" href="cases/ontology-data-agent/">看完整案例 →</a>
+        </article>
+        <article class="case" id="allyos">
+          <p class="meta">案例 02 · AllyNutra · 2026.07 至今</p>
+          <h3><a href="cases/allyos/">AllyOS：询盘到发货的全流程系统</a></h3>
+          <p>为营养品代工厂建成询盘到发货的业务系统，AI 写代码，已连续运行 <b><span data-days>138</span> 天</b>。</p>
+          <div class="kpis"><div><b>1,280</b><span>个需求走完同一条流水线</span></div></div>
+          <p class="ev"><span aria-hidden="true">●</span> 可公开验证</p>
+          <a class="go" href="cases/allyos/">看完整案例 →</a>
+        </article>
+        <article class="case">
+          <p class="meta">案例 03 · 方法论</p>
+          <h3><a href="cases/ai-native-delivery/">AI 原生交付工作流</a></h3>
+          <p>把 AI 写代码的开发纪律做成可安装的工厂：规格先行、守卫把关、列车上线。</p>
+          <div class="kpis"><div><b>118</b><span>道质量守卫，推送前全绿才放行</span></div></div>
+          <p class="ev"><span aria-hidden="true">●</span> 可公开验证</p>
+          <a class="go" href="cases/ai-native-delivery/">看完整案例 →</a>
+        </article>
+      </div>
+      <p class="eyebrow later">更早的项目</p>
       <div class="cases">
         <article class="case" id="teachercopilot">
           <p class="meta">独立产品 · 2026.03 至今 · 已上线并盈利</p>
@@ -701,7 +710,6 @@
         <ol class="tl">
           <li class="now"><span class="when">2026.07 — 至今</span><div><h3>AllyNutra · AI 研发系统架构师</h3><p>建起 AllyOS 背后的自动化代码开发工厂（claude-dev-harness）：图纸库、工序、工位、自动开关、质检、出货班次、返修改进。</p></div></li>
           <li class="now"><span class="when">2026.03 — 至今</span><div><h3>TeacherCopilot · 独立开发者</h3><p>Electron + React 18 + TypeScript 桌面应用，RAG 本地知识库，已上线并盈利。</p></div></li>
-          <li class="now"><span class="when">2025.06 — 至今</span><div><h3>Theia Insights · 系统架构师</h3><p>多 Agent 数据分析产品 UniInsight：自然语言 → 本体匹配 → 生成 SQL → 分析反馈。</p></div></li>
           <li><span class="when">2023.09 — 2025.03</span><div><h3>霸王茶姬 · 前端负责人 / 项目经理</h3><p>3 个前端团队、30+ 人；霸王管家 2.0、跨端方案、国际化平台；支撑全球 6,500+ 门店。</p></div></li>
           <li><span class="when">2021.05 — 2023.04</span><div><h3>龙湖集团 · Web 前端高级工程师</h3><p>带 6 人团队交付「蜜蜂派」3.0，对接全国 200+ 高校；营销决策平台 2.0 提前上线。</p></div></li>
           <li><span class="when">2018.06 — 2021.03</span><div><h3>Dell EMC · 前端开发工程师</h3><p>Avamar AUI 前端 Owner，Angular 2→10 迁移，中 / 日 / 法 / 英四语国际化。</p></div></li>
@@ -747,19 +755,19 @@
         <div class="reveal">
     <ul class="post-list">
       <li>
+        <p class="case-meta">数据与权限 · <time datetime="2026-12-04">2026-12-04</time></p>
+        <h3><a href="blog/postgres-migration-lock-timeout-reset/">PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?</a></h3>
+        <p>在迁移里用普通 SET lock_timeout 给改表语句设等锁上限,并在它保护的语句之后写 RESET lock_timeout;不要用 SET LOCAL。不复位,同一文件后面本该排队的回填也会被掐断;SET LOCAL 在不同执行方式下可能直接失效。2026-12-04 本地 PostgreSQL 16 实测:不复位时回填 5.03 秒被取消,复位后 7.04 秒正常完成。</p>
+      </li>
+      <li>
         <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
         <h3><a href="blog/stop-two-sales-reps-calling-same-lead/">两个销售打给同一个客户,系统该怎么防撞单?</a></h3>
         <p>防撞单不要靠&quot;抢负责人&quot;,而是给线索加一块&quot;谁在跟进&quot;的牌子:第一个打电话、发短信或发邮件的人自动挂牌;牌子从已有的联系记录里推算出来,不单独存、不需要补数据;牌子不自动过期;别人再联系时弹窗提醒、可以&quot;仍然拨打&quot;;只有经理能改派或摘牌,每次都写进时间线。</p>
       </li>
       <li>
-        <p class="case-meta">架构取舍 · <time datetime="2026-12-02">2026-12-02</time></p>
-        <h3><a href="blog/local-llm-cloud-fallback-timeout/">自建大模型挂了自动切云端,超时到底该设多少?</a></h3>
-        <p>给自建模型配云端备胎时,本地那一跳必须有自己的超时,否则它&quot;挂住不回&quot;时备胎永远轮不到;超时按&quot;谁在等&quot;分两档:有人盯着页面等的设 25 秒,后台任务设 60 秒,并保证&quot;本地超时 + 一次云端调用&quot;小于平台 150 秒的请求上限。另外,本地服务回 401/403 或一张 HTML 页面时也要切云端,但云端自己的 401 不切,免得把过期密钥藏起来。</p>
-      </li>
-      <li>
-        <p class="case-meta">事故复盘 · <time datetime="2026-12-01">2026-12-01</time></p>
-        <h3><a href="blog/incremental-sync-timestamp-watermark-ties/">增量同步按修改时间续拉,为什么会永久漏掉几条记录?</a></h3>
-        <p>增量同步用&quot;修改时间 &gt; 上次最大时间&quot;做水位、每次又限量拉取时,上限一旦切在一组修改时间完全相同的记录中间,这组剩下的就永远不满足&quot;严格大于&quot;,被永久漏掉。解法是在水位旁再记&quot;这一刻已按 id 读到哪&quot;,按 id 把这组读完,并保证出错的运行绝不把书签写空。2026-12-01 实测:修复前 7 条复现测试红 6 条,修复后全绿。</p>
+        <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
+        <h3><a href="blog/match-leads-to-company-by-email-domain/">按邮箱域名认出客户公司,Gmail、QQ 邮箱怎么办?</a></h3>
+        <p>用邮箱 @ 后面的域名当&quot;公司钥匙&quot;,但公共邮箱(Gmail、Outlook、QQ、163 等)、临时邮箱和自家邮箱一律不算;公共邮箱用一份人能维护的名单判断,不用&quot;多少人共用&quot;这种会变的规则;子域名不合并;认出公司后只在线索上打标记、交给原负责人,把联系人正式挂到客户名下仍由员工确认;一个域名对上好几家有主的公司时不猜,通知经理。</p>
       </li>
     </ul>
         </div>
@@ -840,7 +848,7 @@
   <div class="wrap">
     <div class="foot-row">
       <p>© <span id="year">2026</span> 晨星·路西法 · 成都</p>
-      <p><a href="films/">短片</a> · <a href="services.html">服务与流程</a> · <a href="notes/">工程拆解笔记</a> · <a href="blog/">博客归档</a> · 与 AI 协作构建 · 零框架</p>
+      <p><a href="films/">短片</a> · <a href="cases/">案例集</a> · <a href="services.html">服务与流程</a> · <a href="notes/">工程拆解笔记</a> · <a href="blog/">博客归档</a> · 与 AI 协作构建 · 零框架</p>
     </div>
   </div>
 </footer>

@@ -172,7 +172,7 @@
       <nav class="nav-menu" id="navMenu" aria-label="主导航">
         <a href="../../films/">短片</a>
         <a href="../../index.html#approach">方案</a>
-        <a href="../../index.html#proof">证据</a>
+        <a href="../../cases/">案例</a>
         <a href="../../index.html#experience">经历</a>
         <a href="../../index.html#work">合作</a>
         <a href="../../services.html">服务</a>
@@ -263,25 +263,25 @@
         </section>
         <div class="post-cta">
         <a class="btn" href="../../services.html">想给团队也装上守卫?看服务与流程</a>
-        <a class="link-arrow" href="../../index.html#proof">看 AllyOS 工程证据 <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="../../cases/allyos/">看 AllyOS 完整案例 <span aria-hidden="true">→</span></a>
         </div>
       <section class="related" aria-labelledby="relTitle">
         <h2 id="relTitle">相关文章</h2>
         <ul class="post-list">
+      <li>
+        <p class="case-meta">数据与权限 · <time datetime="2026-12-04">2026-12-04</time></p>
+        <h3><a href="../../blog/postgres-migration-lock-timeout-reset/">PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?</a></h3>
+        <p>在迁移里用普通 SET lock_timeout 给改表语句设等锁上限,并在它保护的语句之后写 RESET lock_timeout;不要用 SET LOCAL。不复位,同一文件后面本该排队的回填也会被掐断;SET LOCAL 在不同执行方式下可能直接失效。2026-12-04 本地 PostgreSQL 16 实测:不复位时回填 5.03 秒被取消,复位后 7.04 秒正常完成。</p>
+      </li>
       <li>
         <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
         <h3><a href="../../blog/stop-two-sales-reps-calling-same-lead/">两个销售打给同一个客户,系统该怎么防撞单?</a></h3>
         <p>防撞单不要靠&quot;抢负责人&quot;,而是给线索加一块&quot;谁在跟进&quot;的牌子:第一个打电话、发短信或发邮件的人自动挂牌;牌子从已有的联系记录里推算出来,不单独存、不需要补数据;牌子不自动过期;别人再联系时弹窗提醒、可以&quot;仍然拨打&quot;;只有经理能改派或摘牌,每次都写进时间线。</p>
       </li>
       <li>
-        <p class="case-meta">事故复盘 · <time datetime="2026-12-01">2026-12-01</time></p>
-        <h3><a href="../../blog/incremental-sync-timestamp-watermark-ties/">增量同步按修改时间续拉,为什么会永久漏掉几条记录?</a></h3>
-        <p>增量同步用&quot;修改时间 &gt; 上次最大时间&quot;做水位、每次又限量拉取时,上限一旦切在一组修改时间完全相同的记录中间,这组剩下的就永远不满足&quot;严格大于&quot;,被永久漏掉。解法是在水位旁再记&quot;这一刻已按 id 读到哪&quot;,按 id 把这组读完,并保证出错的运行绝不把书签写空。2026-12-01 实测:修复前 7 条复现测试红 6 条,修复后全绿。</p>
-      </li>
-      <li>
-        <p class="case-meta">AI 研发流水线 · <time datetime="2026-11-30">2026-11-30</time></p>
-        <h3><a href="../../blog/static-analysis-baseline-legacy-codebase/">删了一列,旧函数却不报错?plpgsql_check 接入 CI 实录</a></h3>
-        <p>PL/pgSQL 函数里的查询要等第一次运行才检查,删列、改表名后引用旧名字的函数会静默坏掉。解法:CI 里用 plpgsql_check 在回滚的事务里静态检查全部函数,先只报告、数清存量,再把已有错误写进&quot;只减不增&quot;的基线,新错误拦下,修好的也必须同步调低。实测 1,632 个函数,7 个有错,其中 2 个是真 bug。</p>
+        <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
+        <h3><a href="../../blog/match-leads-to-company-by-email-domain/">按邮箱域名认出客户公司,Gmail、QQ 邮箱怎么办?</a></h3>
+        <p>用邮箱 @ 后面的域名当&quot;公司钥匙&quot;,但公共邮箱(Gmail、Outlook、QQ、163 等)、临时邮箱和自家邮箱一律不算;公共邮箱用一份人能维护的名单判断,不用&quot;多少人共用&quot;这种会变的规则;子域名不合并;认出公司后只在线索上打标记、交给原负责人,把联系人正式挂到客户名下仍由员工确认;一个域名对上好几家有主的公司时不猜,通知经理。</p>
       </li>
     </ul>
       </section>
