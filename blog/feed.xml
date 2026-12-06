@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/blog/</link>
     <description>成都 AI 研发系统架构师晨星·路西法的实战笔记:每篇从 AllyOS 的真实问题出发,讲清问题、解法和实测数字,覆盖 Claude Code、多 Agent 研发流水线、事故复盘与业务系统数字化。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>集成分支一周红了 68 小时:AI 写代码第二周账本</title>
+      <link>https://myaiwebdev.com/blog/ci-red-time-week-two-ai-coding-ledger/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/blog/ci-red-time-week-two-ai-coding-ledger/</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0800</pubDate>
+      <category>本周数字</category>
+      <description>2026-11-29 至 12-05 这一周,AllyOS 集成分支合入 164 个合并请求、447 次非合并提交,94% 带 Claude 协作署名;&quot;修复&quot;提交(111 次)第一次超过&quot;新功能&quot;(90 次)。最该反思的是红灯时间:本周集成分支有 67.9 小时处于测试失败状态,上周只有 4.9 小时;7 天里只有 5 天按时上线,紧急修复仍是 18 次。</description>
+    </item>
     <item>
       <title>CI 里的 Python 版本写了 17 处,怎么收成一处?</title>
       <link>https://myaiwebdev.com/blog/setup-python-version-file-single-source/</link>

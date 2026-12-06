@@ -5,8 +5,16 @@
     <link>https://myaiwebdev.com/en/blog/</link>
     <description>Field notes from an AI engineering systems architect: each post takes one real problem from AllyOS and explains the fix with measured numbers. Claude Code, multi-agent pipelines, incident reviews.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 08:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 08:00:00 +0800</lastBuildDate>
     <atom:link href="https://myaiwebdev.com/en/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How Long Was CI Red? Week 2 of an AI Coding Ledger</title>
+      <link>https://myaiwebdev.com/en/blog/ci-red-time-week-two-ai-coding-ledger/</link>
+      <guid isPermaLink="true">https://myaiwebdev.com/en/blog/ci-red-time-week-two-ai-coding-ledger/</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 +0800</pubDate>
+      <category>Weekly Numbers</category>
+      <description>From Nov 29 to Dec 5, 2026, the AllyOS integration branch took 164 merged pull requests and 447 non-merge commits, 94% co-authored by Claude, and fix commits (111) outnumbered feature commits (90) for the first time. The number that matters most is red time: the branch sat in a failing state for 67.9 hours this week versus 4.9 hours last week. Only 5 of 7 daily releases shipped, and hotfixes stayed at 18.</description>
+    </item>
     <item>
       <title>setup-python python-version-file: pin Python once in CI</title>
       <link>https://myaiwebdev.com/en/blog/setup-python-version-file-single-source/</link>
