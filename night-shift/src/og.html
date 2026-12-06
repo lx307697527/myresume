@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>夜班 · share card</title>
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-sc/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-serif-sc/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jetbrains-mono/800.css">
+<style>html,body{margin:0;background:#000}#c{display:none}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<canvas id="og" width="1200" height="630"></canvas>
+<script src="film.js"></script>
+<script>
+// 1200×630 share card: the zoomed stamping shot on the right, the title on the left.
+window.renderOg = async () => {
+  await window.filmReady;
+  const og = document.getElementById('og').getContext('2d');
+  await document.fonts.load('900 150px "Noto Serif SC"', '夜班');
+  await document.fonts.load('700 40px "Noto Serif SC"', '凌晨三点，车间熄灯 AI 生产线没停过');
+  await document.fonts.load('500 22px "Noto Sans SC"', '60 秒短片 · 晨星·路西法');
+  renderFrame(10.02, 301, { noText: true });
+  og.fillStyle = '#07070A'; og.fillRect(0, 0, 1200, 630);
+  og.drawImage(document.getElementById('c'), 230, 880, 640, 630, 560, 0, 640, 630);
+  const g = og.createLinearGradient(560, 0, 820, 0);
+  g.addColorStop(0, 'rgba(7,7,10,1)'); g.addColorStop(1, 'rgba(7,7,10,0)');
+  og.fillStyle = g; og.fillRect(560, 0, 260, 630);
+  og.textBaseline = 'alphabetic';
+  og.font = '500 22px "JetBrains Mono"'; og.letterSpacing = '6px'; og.fillStyle = '#FFA62E';
+  og.fillText('SUN 03:23 AM', 80, 150);
+  og.font = '900 150px "Noto Serif SC"'; og.letterSpacing = '24px'; og.fillStyle = '#F2ECE2';
+  og.shadowColor = 'rgba(255,166,46,0.45)'; og.shadowBlur = 40;
+  og.fillText('夜班', 72, 318);
+  og.shadowBlur = 0; og.letterSpacing = '0px';
+  og.font = '700 40px "Noto Serif SC"'; og.fillStyle = '#F2ECE2';
+  og.fillText('凌晨三点，车间熄灯', 80, 400);
+  og.fillStyle = '#FFA62E';
+  og.fillText('AI 生产线没停过', 80, 456);
+  og.font = '500 22px "Noto Sans SC"'; og.fillStyle = 'rgba(242,236,226,0.6)';
+  og.fillText('60 秒短片 · 晨星·路西法 · myaiwebdev.com', 80, 560);
+  return document.getElementById('og').toDataURL('image/png').split(',')[1];
+};
+</script>
+</body>
+</html>

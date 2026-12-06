@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AllyOS 案例：AI 写代码，撑起一家代工厂从询盘到发货的全部流程 | 晨星·路西法</title>
+  <meta name="description" content="AllyNutra 全流程业务系统 AllyOS 的交付案例:代码由 AI 执行编写,人负责架构拍板与验收;2026-07-18 起连续运行,截至 2026-11-28 实测 1,280 个需求、118 道质量守卫、1,630 次数据库迁移,当前仓库代码约 300 万行。" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="晨星·路西法 (Morningstar Lucifer)" />
+  <link rel="canonical" href="https://myaiwebdev.com/cases/allyos/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/cases/allyos/" />
+  <link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/cases/allyos/" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AllyOS 案例：AI 写代码，撑起一家代工厂从询盘到发货的全部流程" />
+  <meta property="og:description" content="人拍板与验收,AI 执行开发;118 道质量守卫与每日发布列车让它不出事。2026-07-18 起连续运行。" />
+  <meta property="og:url" content="https://myaiwebdev.com/cases/allyos/" />
+  <meta property="og:image" content="https://myaiwebdev.com/cases/allyos/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AllyOS 案例:AI 写代码,询盘到发货的全流程系统" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="晨星·路西法 · AI 研发系统架构师" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AllyOS 案例：AI 写代码，撑起一家代工厂从询盘到发货的全部流程" />
+  <meta name="twitter:description" content="人拍板与验收,AI 执行开发;118 道质量守卫与每日发布列车让它不出事。" />
+  <meta name="twitter:image" content="https://myaiwebdev.com/cases/allyos/og.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://myaiwebdev.com/cases/allyos/#article",
+      "headline": "AllyOS 案例：AI 写代码，撑起一家代工厂从询盘到发货的全部流程",
+      "description": "AllyNutra 全流程业务系统 AllyOS 的交付案例:代码由 AI 执行编写,人负责架构拍板与验收;118 道质量守卫、每日发布列车与事故复盘闭环是核心资产。",
+      "abstract": "为营养品代工厂建成询盘到发货的业务系统,AI 写代码,2026-07-18 起连续运行。",
+      "genre": "案例研究",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": { "@type": "Person", "@id": "https://myaiwebdev.com/#person", "name": "晨星·路西法", "url": "https://myaiwebdev.com/" },
+      "publisher": { "@id": "https://myaiwebdev.com/#person" },
+      "image": "https://myaiwebdev.com/cases/allyos/og.png",
+      "url": "https://myaiwebdev.com/cases/allyos/",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://myaiwebdev.com/cases/allyos/" },
+      "about": [
+        { "@type": "SoftwareApplication", "name": "AllyOS", "applicationCategory": "BusinessApplication", "creator": { "@type": "Organization", "name": "AllyNutra" } },
+        { "@id": "https://myaiwebdev.com/#claude-dev-harness" }
+      ],
+      "isPartOf": { "@id": "https://myaiwebdev.com/cases/#collection" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://myaiwebdev.com/" },
+        { "@type": "ListItem", "position": 2, "name": "案例集", "item": "https://myaiwebdev.com/cases/" },
+        { "@type": "ListItem", "position": 3, "name": "AllyOS", "item": "https://myaiwebdev.com/cases/allyos/" }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>(function () { var t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.setAttribute("data-theme", t); document.documentElement.classList.add("js"); })();</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav" id="nav"><div class="wrap nav-row">
+  <a href="../../index.html" class="brand" title="回到首页"><span class="seal" aria-hidden="true">晨<br />星</span><span class="brand-name">晨星·路西法<small>AI 研发系统架构师</small></span></a>
+  <nav class="nav-menu" id="navMenu" aria-label="主导航"><a href="../../films/">短片</a><a href="../../index.html#approach">方案</a><a href="../" aria-current="true">案例</a><a href="../../index.html#experience">经历</a><a href="../../index.html#work">合作</a><a href="../../services.html">服务</a><a href="../../notes/">笔记</a><a href="../../index.html#faq">问答</a></nav>
+  <div class="nav-actions"><a class="nav-cta" href="mailto:307697527@qq.com?subject=%E9%A2%84%E7%BA%A6%2015%20%E5%88%86%E9%92%9F%E9%80%9A%E8%AF%9D">预约 15 分钟</a><button class="icon-btn" id="themeToggle" aria-label="切换深浅色"><span aria-hidden="true">◐</span></button><button class="icon-btn burger" id="burger" aria-label="打开菜单" data-label-open="打开菜单" data-label-close="关闭菜单" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button></div>
+</div></header>
+
+<main id="main"><article class="post"><div class="wrap narrow">
+<nav class="crumbs" aria-label="面包屑"><a href="../../index.html">首页</a><span aria-hidden="true">/</span><a href="../">案例集</a><span aria-hidden="true">/</span><span>AllyOS</span></nav>
+
+<header class="post-head">
+  <p class="kicker">案例 02 · 营养补充剂代工 · AllyNutra · 2026.07 至今</p>
+  <h1 class="post-title">AllyOS：AI 写代码，撑起一家代工厂从询盘到发货的全部流程</h1>
+  <p class="post-meta">参与：方案、开发、落地、上线、调优 · 更新 <time datetime="2026-12-03">2026-12-03</time></p>
+</header>
+
+<aside class="answer" aria-label="一句话摘要" id="summary">
+  <p class="answer-label">一句话摘要</p>
+  <p>为营养品代工厂建成询盘到发货的业务系统，AI 写代码，已连续运行 <span data-days>138</span> 天。</p>
+</aside>
+<a class="evidence" href="../#levels"><i aria-hidden="true">●</i>证据等级：可公开验证</a>
+
+<dl class="metrics" aria-label="关键数字">
+  <div><dt><span data-days>138</span> 天</dt><dd>连续运行<small class="src">2026-07-18 第一行迁移起，页面每天自动计算</small></dd></div>
+  <div><dt>约 300 万行</dt><dd>代码，由 AI 执行编写<small class="src">2026-12-03 仓库代码文件总行数，含测试、迁移与自动生成文件</small></dd></div>
+  <div><dt>1,280</dt><dd>个需求走完同一条流水线<small class="src">已分配的最大需求编号，2026-11-28</small></dd></div>
+  <div><dt>118</dt><dd>道质量守卫，推送前全绿才放行<small class="src">检查脚本个数，2026-11-28</small></dd></div>
+  <div><dt>1,630</dt><dd>次数据库迁移<small class="src">迁移文件个数，2026-11-28</small></dd></div>
+</dl>
+
+<div class="prose">
+<h2 id="background">背景与问题</h2>
+<p>AllyNutra 是一家定制营养补充剂代工厂：客户提出产品需求，工厂报价、打样、采购原料、排产、发货。询盘、报价、打样、订单、采购、生产、开票、收款，原来靠表格和聊天记录在人与部门之间流转，一张单子走到哪一步，要靠人去问。</p>
+<p>工程上的问题同样具体：要在没有一支传统研发团队的情况下，让 AI 写出一套撑真实业务的系统，而且<strong>上线后不出事</strong>。AI 写代码很快，难的是让它一直靠谱：仓库一大它就猜，没人把关错误就漏，改动随时合、随时发就乱。</p>
+
+<h2 id="approach">我做了什么</h2>
+<p>分工是固定的：<strong>架构和业务规则由人拍板，开发由 AI 执行，结果由人验收。</strong>我把这叫"半许愿式开发"——人把"要什么、什么不能破"说清楚，AI 去做；但许的愿要先过追问和规格，做完要过机器质检，不是说一句就等结果。</p>
+
+<h3>1. 一套系统走完询盘到发货</h3>
+<p>覆盖的业务链路：询盘 → 营销站 → 销售跟进 → 网页接打电话 → 预约会议 → 成交 → 订单 → 采购 → 生产 → 发货。客户门户（Next.js 15 SSR）、员工运营系统（Vite / React 18）和供应商协同共用一个 Supabase / Postgres 后端，按业务划成 25 个模块。</p>
+
+<h3>2. 每个需求走同一条七道工序</h3>
+<p>需求 → 追问 → 规格 → 实现 → 守卫 → 集成 → 上线。"产品经理 Agent"先逐条追问业务规则，定下的决定写回仓库；规格是 PRD、设计、测试计划三件套；实现、测试、评审由互相隔离的子 Agent 完成——写测试的看不到实现，写实现的不许改测试，"测试全绿"才可信。</p>
+
+<h3>3. 118 道质量守卫</h3>
+<p>守卫是自带自测的检查脚本，推送前在本机并行跑完。缺前提就报错，绝不默默放行；拦下时写清哪条规则、缺什么、怎么修。数据库只能通过迁移改动；前端不直接写表，每次写入都走带审计的受治理函数。</p>
+
+<h3>4. 分布式 CI：用办公电脑的算力分片跑</h3>
+<p>CI 跑在自建的 GitHub Runner 上，利用办公电脑的算力，把测试切成多片并行。合进集成分支的改动跑全量测试和密钥扫描。</p>
+
+<h3>5. 发布列车与事故闭环</h3>
+<p>改动不随时上线：每天 11:11 冒烟定格、15:00 合并上线，出了问题能定位到是哪一趟车。每次事故写一份记录；同一根因出现两次就立规则，规则成熟就写成守卫。截至 2026-11-28，1,057 份事故记录沉淀为 19 条规则。</p>
+
+<h3>关键决策</h3>
+<ul class="decisions">
+  <li><b>规则，不是概率</b><p>拦截必须有可审计的理由：哪条规则、缺什么前提、怎么修。</p></li>
+  <li><b>地图，不是全文</b><p>1 张根地图 + 25 张模块地图，只写"去哪找"和"不能破什么"。模型先查路由表，只读一个目的地，再打开源码。</p></li>
+  <li><b>隔离，不是自查</b><p>写测试和写实现由不同的子 Agent 做，彼此看不见。</p></li>
+  <li><b>列车，不是随时发</b><p>固定时间定格、上线，问题能定位到具体一趟车。</p></li>
+</ul>
+<p class="stack">Claude Code · 14 个技能 + 7 个子 Agent · Supabase / Postgres · Next.js 15 · React · Deno · pgTAP · Playwright</p>
+
+<h2 id="results">结果与证据</h2>
+<p>这不是一个 AI 写代码的演示，而是一套每天在跑真实业务的系统。下面是工程计数，口径逐条写明：</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>指标</th><th>数字</th><th>口径</th></tr></thead>
+  <tbody>
+    <tr><td>连续运行</td><td><span data-days>138</span> 天</td><td>2026-07-18 第一行迁移起，每天自动计算</td></tr>
+    <tr><td>代码规模</td><td>约 300 万行</td><td>2026-12-03 仓库内 ts / tsx / sql / py / js / mjs / sh 文件总行数（3,025,392），含测试、迁移和自动生成的文件</td></tr>
+    <tr><td>需求</td><td>1,280 个</td><td>已分配的最大需求编号，2026-11-28</td></tr>
+    <tr><td>质量守卫</td><td>118 道，133 个自测</td><td>检查脚本个数 / 守卫自测文件个数，2026-11-28</td></tr>
+    <tr><td>数据库迁移</td><td>1,630 次</td><td>迁移文件个数，全部由流水线执行，2026-11-28</td></tr>
+    <tr><td>数据库测试</td><td>1,348 个</td><td>数据库测试文件个数，2026-11-28</td></tr>
+    <tr><td>事故记录 → 规则</td><td>1,057 → 19</td><td>事故记录文件个数 / 规则文件个数，2026-11-28</td></tr>
+    <tr><td>模块 / 边缘函数</td><td>25 / 89</td><td>根地图模块表行数 / 边缘函数目录数，2026-11-28</td></tr>
+  </tbody>
+</table></div>
+<p>按建仓起算的前 3 个月（2026-07-17 至 10-17），仓库累计写入 3,236,687 行（全部文件类型，含文档、测试、迁移，不扣除后来删改的部分）；到 10-17 当天仍留在仓库里的代码文件约 183 万行。指标卡上的"约 300 万行"是 2026-12-03 的代码文件现存行数，两个数口径不同。</p>
+<p>这些数字说明的是"同一套纪律在真实业务上跑了多久、管住了多少改动"，不是效率提升比例，也不代表系统没有缺陷。</p>
+
+<h2 id="verify">可验证性</h2>
+<dl class="verify">
+  <div><dt>可公开查看</dt><dd>本页全部数字的口径；<a href="../../films/">四集 60 秒短片</a>和<a href="../../notes/">四篇工程笔记</a>里的真实例子；<a href="https://github.com/lx307697527/myresume/blob/main/examples/repo-map.template.md" rel="noopener">代码地图模板</a>（GitHub 公开，已通用化处理）。</dd></div>
+  <div><dt>可演示</dt><dd>可以。预约屏幕共享，现场演示 AllyOS 系统，以及一个需求从认领到上线的全过程。</dd></div>
+  <div><dt>受保密限制</dt><dd>源码（私有仓库）、客户与订单数据、报价与成本、内部决策记录。</dd></div>
+  <div><dt>可提供 reference</dt><dd>可以。AllyNutra 方愿意作为 reference，联系方式在沟通中提供。</dd></div>
+</dl>
+
+<h2 id="service">和我现在的服务有什么关系</h2>
+<p>AllyOS 背后那座"代码工厂"叫 claude-dev-harness，已做成独立的包，与技术栈无关；除了 AllyOS，它也用在 TeacherCopilot 和给 BrandPal 的代码工程方案里。如果你的团队已经在用 AI 写代码，卡在"写得快，但不敢上线"，它解决的就是这件事：给 AI 配上图纸、工序、质检和出货节奏。如果你是没有研发团队的企业，想要一套从询盘到交付的业务系统，AllyOS 就是可以对照的样板。</p>
+</div>
+
+<div class="post-cta">
+  <a class="btn" href="../../index.html#buy">看代码工厂的三种买法</a>
+  <a class="link-arrow" href="../ai-native-delivery/">这套方法本身：案例 03 <span aria-hidden="true">→</span></a>
+</div>
+
+<section class="author-card" aria-labelledby="authorTitle"><h2 id="authorTitle">关于作者</h2><p><b>晨星·路西法</b>，成都，12 年前端架构与团队管理，2026 年起用 Claude Code 建自动化代码开发工厂。</p><p class="author-note">本页由作者与 AI 协作完成。数字均注明口径与日期；客户与经营数据不公开。</p></section>
+
+<nav class="case-pager" aria-label="上一个 / 下一个案例"><a class="link-arrow" href="../ontology-data-agent/"><span aria-hidden="true">←</span> 案例 01 · 本体问数 Agent</a><a class="link-arrow" href="../ai-native-delivery/">案例 03 · AI 原生交付工作流 <span aria-hidden="true">→</span></a></nav>
+</div></article></main>
+
+<footer class="footer"><div class="wrap footer-row"><p>© <span id="year">2026</span> 晨星·路西法 · 成都</p><p class="footer-sub"><a href="../../index.html">首页</a> · <a href="../">案例集</a> · <a href="../../services.html">服务与流程</a> · <a href="../../notes/">工程笔记</a> · <a href="../../blog/">博客归档</a> · 与 AI 协作构建 · 零框架</p></div></footer>
+<script src="../../js/main.js" defer></script>
+</body>
+</html>

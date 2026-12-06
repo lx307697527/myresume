@@ -1,5 +1,5 @@
 /* ============================================================
-   刘星 · 个人网站 v4 交互脚本 —— 零依赖,无任何 scroll 监听
+   晨星·路西法 · 个人网站 v4 交互脚本 —— 零依赖,无任何 scroll 监听
    - 滚动永远是浏览器原生的;和滚动有关的一切都交给 IntersectionObserver
    - 动效只有入场淡入(CSS 控制,≤ 0.5s);系统开了"减少动态效果"就全部跳过
    ============================================================ */
@@ -23,7 +23,7 @@
   function setMenu(open) {
     menu.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+    burger.setAttribute("aria-label", open ? (burger.dataset.labelClose || "关闭菜单") : (burger.dataset.labelOpen || "打开菜单"));
   }
   burger.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
   menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
@@ -116,6 +116,9 @@
     });
   })();
 
-  /* 6. 年份 */
+  /* 6. 年份 + AllyOS 连续运行天数(2026-07-18 起,每天自动算,HTML 里写的是兜底值) */
   document.getElementById("year").textContent = new Date().getFullYear();
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var days = Math.max(0, Math.round((today - new Date(2026, 6, 18)) / 86400000));
+  Array.prototype.forEach.call(document.querySelectorAll("[data-days]"), function (el) { el.textContent = days.toLocaleString("en-US"); });
 })();

@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cap 立体版：按官网原图逐像素量出比例、用 three.js 重建的可动三维吉祥物。手脚能弯，眼睛跟着鼠标，七个动作，带和原图的对照滑块。">
+<link rel="canonical" href="https://myaiwebdev.com/films/cap/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Cap 立体版 | 晨星·路西法</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a brand toy, built to match the official render
+   IDEA a photo studio: paper sweep, two tall softboxes, the model on a turntable
+   PICTURE the three.js Cap, rigged (rubber-hose limbs, eyes, mouth), acting out seven moves; a wipe slider lays the official image over it
+   COLOUR paper #F4F5F8, warm sweep, navy #1E3A5F for selected controls, gold #F0A829 accents
+   TYPE Roboto Slab (brand headings) + Noto Sans SC
+   LAYOUT laptop: stage 60% left, title, moods, compare, controls right; phone: title, stage, moods, compare */
+:root{color-scheme:light;--bg:#F4F5F8;--panel:#FFFFFF;--line:#DDE2EA;--ink:#0A1424;--mute:#5A6782;--gold:#F0A829;--navy:#1E3A5F}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"stage head" "stage side";grid-template-rows:auto 1fr;align-items:start;gap:clamp(16px,3vw,36px);min-height:100%;padding-block:clamp(16px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+.head{grid-area:head;display:flex;flex-direction:column;gap:10px}
+.side{grid-area:side;display:flex;flex-direction:column;gap:18px}
+.stage{grid-area:stage;align-self:stretch;position:relative;min-height:600px;border-radius:24px;overflow:hidden;background:radial-gradient(50% 42% at 50% 58%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),linear-gradient(180deg,#F7F8FA 0%,#F1EEE8 58%,#E9E0CF 100%);border:1px solid var(--line);cursor:grab;touch-action:none;user-select:none}
+.stage.drag{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#orig{position:absolute;pointer-events:none;display:none}
+#wipeLine{position:absolute;width:2px;background:var(--gold);pointer-events:none;display:none;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.tag{position:absolute;top:14px;font:500 13px "Noto Sans SC",sans-serif;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.85);color:var(--ink);pointer-events:none;display:none}
+#tagL{left:14px}#tagR{right:14px}
+.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--mute);pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+h1{font:700 clamp(32px,4vw,48px)/1.05 "Roboto Slab","Noto Sans SC",serif;letter-spacing:-.02em;margin:4px 0 0}
+.lede{margin:0;color:var(--mute);max-width:34em}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.moods button{min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px/1.2 "Noto Sans SC",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px}
+.moods button small{font-size:12px;color:var(--mute)}
+.moods button:hover{border-color:var(--gold);background:#FFF8EA}
+.moods button:focus-visible,.ghost:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.moods button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.moods button[aria-pressed=true] small{color:#F0C46B}
+.desc{margin:0;font-size:15px;min-height:3em}
+.cmp{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:10px}
+.cmp h2{font:600 18px/1.3 "Roboto Slab","Noto Sans SC",serif;margin:0}
+.cmp p{margin:0;font-size:14px;color:var(--mute)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--v,0%),#E3E7EE var(--v,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#E3E7EE}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--navy);margin-top:-10px;box-shadow:0 1px 4px rgba(10,20,36,.25)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--navy)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14px "Noto Sans SC",sans-serif;cursor:pointer}
+.ghost:hover{border-color:var(--gold)}
+.ghost[aria-pressed=true]{border-color:var(--navy);background:#EEF2F8}
+.note{font-size:13px;color:var(--mute);margin:0;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "side";grid-template-rows:auto}.stage{min-height:min(68svh,600px)}}
+@media(max-width:480px){.moods{gap:6px}.moods button{font-size:14px;min-height:54px}}
+body{min-height:100%}
+.back{font-size:14px;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="head">
+    <a class="back" href="../../index.html">← 晨星·路西法 · 首页</a>
+    <h1>Cap 立体版</h1>
+    <p class="lede">按官网原图逐像素量出比例重建，现在会自己动了：手、脚、眼睛、嘴都能单独动。眼睛跟着你的鼠标或手指转，戳它一下会缩一下。</p>
+  </div>
+  <div class="stage" id="stage" aria-label="可拖动旋转、可以戳的三维 Cap">
+    <div class="load" id="load">正在加载三维引擎…</div>
+    <img id="orig" alt="官网原图 Cap" src="cap.webp">
+    <div id="wipeLine"></div>
+    <span class="tag" id="tagL">官网原图</span><span class="tag" id="tagR">3D 模型</span>
+    <span class="hint" id="hint">戳它一下 · 拖动旋转 · 双击回正面</span>
+  </div>
+  <div class="side">
+    <div class="moods" role="group" aria-label="动作">
+      <button data-m="idle" aria-pressed="true">待机<small>idle</small></button>
+      <button data-m="wave" aria-pressed="false">招手<small>wave</small></button>
+      <button data-m="walk" aria-pressed="false">走路<small>walk</small></button>
+      <button data-m="hop" aria-pressed="false">跳<small>hop</small></button>
+      <button data-m="think" aria-pressed="false">思考<small>think</small></button>
+      <button data-m="sorry" aria-pressed="false">抱歉<small>sorry</small></button>
+      <button data-m="dance" aria-pressed="false">跳舞<small>dance</small></button>
+      <button data-m="tour" aria-pressed="false">轮播<small>auto</small></button>
+    </div>
+    <p class="desc" id="desc"></p>
+    <div class="cmp">
+      <h2>和原图对照</h2>
+      <p>拖动滑块，原图从左边盖上来，金线左边是原图、右边是 3D。对照时 Cap 站好、转回正面。</p>
+      <input id="wipe" type="range" min="0" max="100" value="0" step="1" aria-label="原图覆盖比例">
+      <div class="ends"><span>全是 3D</span><span id="wipeVal">0%</span><span>全是原图</span></div>
+    </div>
+    <div class="row">
+      <button class="ghost" id="front">回到正面</button>
+      <button class="ghost" id="spin" aria-pressed="false">转台</button>
+    </div>
+    <p class="note">片子和网站现在按品牌规则只用五种「整个身体一起动」的情绪；这一版的手脚动作要用进片子，得先改系列方案里的品牌规则。</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const TAU = Math.PI * 2;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HIP = 1.39;             // the hips (where the legs enter the body), in world units above the ground
+
+const DESC = {
+  idle: '待机：呼吸起伏，眼睛跟着你的鼠标转，隔几秒眨一下眼。',
+  wave: '招手：举起一只手左右摆，身子往另一边歪一点。',
+  walk: '走路：左右来回散步，手脚交替摆，走到头会转身。',
+  hop: '跳：先蹲下蓄力，双手举高跳起来，落地再压扁一下。',
+  think: '思考：一只手托下巴，一只手叉腰，脚尖打拍子，头顶冒出思考泡泡。',
+  sorry: '抱歉：双手合在身前，低头鞠躬，嘴角往下。',
+  dance: '跳舞：120 BPM，和片子的配乐同一个速度：扭胯、轮流举手、踩点。',
+  tour: '轮播：七个动作轮流来，每个大约六秒。',
+};
+
+// ---------------------------------------------------------------- poses
+// A pose is plain numbers so any two can be blended.
+//   rig   [x, y, z, yaw]                 where Cap stands (walking, jumping)
+//   torso [dy, bow, turn, tilt, sx, sy, dx]  the capsule, pivoting at the hips
+//   armL / armR [hand x, y, z, bend x, y, z, twist]  in the capsule's own space
+//   footL / footR [ankle x, y, z, toe pitch]
+//   face  [look x, look y, eyes open, smile, mouth half-width, mouth x]
+//   dots  [thought bubbles]
+function rest() {
+  return {
+    rig: [0, 0, 0, 0], torso: [0, 0, 0, 0, 1, 1, 0],
+    armL: [-1.675, 0.84, 0.03, -0.065, 0, 0.02, 0], armR: [1.675, 0.84, 0.03, 0.065, 0, 0.02, 0],
+    footL: [-0.47, 0.27, 0, 0], footR: [0.47, 0.27, 0, 0],
+    face: [0, 0, 1, 0.115, 0.25, 0], dots: [0],
+  };
+}
+const mixArr = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+const mix = (A, B, t) => Object.fromEntries(Object.keys(A).map(k => [k, mixArr(A[k], B[k], t)]));
+const setArm = (p, side, hand, bend, twist = 0, k = 1) => { const key = side < 0 ? 'armL' : 'armR'; p[key] = mixArr(p[key], [...hand, ...bend, twist], k); };
+const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+const look = (p, k = 1) => { p.face[0] += ptr.x * k; p.face[1] += ptr.y * k; };
+
+const ACT = {
+  rest: () => rest(),
+  idle(u) {
+    const p = rest(), b = reduce ? 0 : Math.sin(TAU * u / 3.2);
+    p.torso[0] = 0.025 * b; p.torso[5] = 1 + 0.008 * b; p.torso[4] = 1 - 0.004 * b;
+    if (!reduce) { p.armL[0] -= 0.035 * Math.sin(TAU * u / 3.2 + 0.6); p.armR[0] += 0.035 * Math.sin(TAU * u / 3.2 + 1.1); p.armL[2] += 0.05 * Math.sin(TAU * u / 4.1); p.armR[2] += 0.05 * Math.sin(TAU * u / 3.7 + 1); }
+    p.torso[2] = 0.14 * ptr.x; p.torso[3] = -0.03 * ptr.x; p.torso[1] = -0.03 * ptr.y;
+    look(p); return p;
+  },
+  wave(u) {
+    const p = ACT.idle(u), k = ease(clamp(u / 0.45)), w = Math.sin(TAU * 2.0 * u) * clamp((u - 0.3) / 0.3);
+    setArm(p, 1, [2.12 + 0.26 * w, 3.3 - 0.06 * Math.abs(w), 0.3], [0.3, -0.38, 0.05], 0.25, k);
+    p.torso[3] = 0.07 * k + 0.015 * w; p.torso[0] += 0.02 * Math.abs(w);
+    p.face[3] = lerp(0.115, 0.165, k); p.face[4] = 0.27; return p;
+  },
+  walk(u, ctx) {
+    const p = rest(), ph = TAU * u / 1.0, A = ctx.walkA, Tp = 9;
+    const x = A * Math.sin(TAU * u / Tp), v = A * TAU / Tp * Math.cos(TAU * u / Tp);
+    p.rig[0] = x; p.rig[3] = 0.8 * Math.tanh(v * 1.8);
+    [[-1, ph], [1, ph + Math.PI]].forEach(([s, f]) => {
+      const sw = Math.max(0, Math.cos(f)), key = s < 0 ? 'footL' : 'footR';
+      p[key] = [s * 0.44, 0.27 + 0.17 * sw, 0.24 * Math.sin(f), -0.3 * sw * Math.sin(f + 0.6)];
+      const arm = s < 0 ? 'armL' : 'armR', a = Math.sin(f + Math.PI);
+      p[arm][2] += 0.36 * a; p[arm][1] += 0.07 * Math.abs(a); p[arm][5] = -0.1 * a;
+    });
+    p.torso[0] = -0.05 + 0.05 * Math.cos(2 * ph); p.torso[2] = 0.1 * Math.sin(ph); p.torso[3] = 0.03 * Math.cos(ph); p.torso[1] = 0.04;
+    p.face[3] = 0.13; look(p, 0.4); return p;
+  },
+  hop(u) {
+    const p = rest(), v = u % 1.7;
+    if (v < 0.3) { // crouch, arms swing back
+      const c = ease(v / 0.3);
+      p.torso[0] = -0.3 * c; p.torso[5] = 1 - 0.09 * c; p.torso[4] = 1 + 0.045 * c;
+      setArm(p, -1, [-1.82, 0.95, -0.35], [-0.2, 0.1, -0.1], 0, c); setArm(p, 1, [1.82, 0.95, -0.35], [0.2, 0.1, -0.1], 0, c);
+    } else if (v < 0.88) { // airborne, arms up, feet tucked
+      const t = (v - 0.3) / 0.58, up = Math.sin(Math.PI * t), out = clamp((v - 0.3) / 0.08);
+      p.rig[1] = 0.8 * 4 * t * (1 - t);
+      p.torso[0] = -0.3 * (1 - out); p.torso[5] = 1 + 0.05 * up; p.torso[4] = 1 - 0.025 * up;
+      setArm(p, -1, [-1.95, 3.4, 0.25], [-0.4, -0.1, 0], 0, Math.sqrt(up)); setArm(p, 1, [1.95, 3.4, 0.25], [0.4, -0.1, 0], 0, Math.sqrt(up));
+      p.footL[1] += 0.2 * up; p.footR[1] += 0.2 * up; p.footL[2] -= 0.08 * up; p.footR[2] -= 0.08 * up;
+      p.footL[3] = p.footR[3] = 0.35 * up;
+      p.face[2] = lerp(1, 0.3, up); p.face[3] = lerp(0.115, 0.17, up);
+    } else if (v < 1.1) { // land and squash
+      const l = Math.sin(Math.PI * (v - 0.88) / 0.22);
+      p.torso[0] = -0.2 * l; p.torso[5] = 1 - 0.08 * l; p.torso[4] = 1 + 0.04 * l; p.face[3] = 0.15;
+    }
+    return p;
+  },
+  think(u) {
+    const p = rest(), k = ease(clamp(u / 0.55)), sway = Math.sin(TAU * u / 2.6);
+    setArm(p, -1, [-0.32, 2.3, 1.5], [-0.12, -0.6, 0.65], 0, k);         // hand under the chin
+    setArm(p, 1, [1.36, 1.05, 0.45], [0.62, 0.15, -0.25], 0, k);           // hand on the hip
+    p.torso[3] = -0.07 * k + 0.02 * sway; p.torso[2] = -0.12 * k; p.torso[0] = 0.015 * sway;
+    const tap = Math.max(0, Math.sin(TAU * u / 0.5)) * k;
+    p.footR[3] = -0.32 * tap; p.footR[1] += 0.04 * tap;
+    p.face = mixArr(p.face, [0.45, 0.6, 0.95, 0.015, 0.11, 0.07], k);
+    p.dots[0] = k; return p;
+  },
+  sorry(u) {
+    const p = rest(), v = u % 3.2, k = ease(clamp(u / 0.4));
+    const b = v < 0.5 ? ease(v / 0.5) : v < 2.3 ? 1 : v < 2.8 ? 1 - ease((v - 2.3) / 0.5) : 0;
+    setArm(p, -1, [-0.24, 0.62, 1.42], [-0.4, -0.05, 0.25], 0.4, k);
+    setArm(p, 1, [0.24, 0.62, 1.42], [0.4, -0.05, 0.25], -0.4, k);
+    p.torso[1] = 0.4 * b; p.torso[0] = -0.04 * b;
+    p.face = mixArr(p.face, [0, -0.7, 0.3, -0.06, 0.17, 0], k); return p;
+  },
+  dance(u) {
+    const p = rest(), ph = TAU * u / 1.0, s = Math.sin(ph), beat = Math.abs(Math.sin(Math.PI * u / 0.5));
+    p.torso[6] = 0.17 * s; p.torso[3] = -0.13 * s; p.torso[0] = -0.1 * (1 - beat); p.torso[2] = 0.12 * Math.sin(ph / 2);
+    setArm(p, -1, [-1.9, 3.35, 0.3], [-0.45, -0.15, 0], 0.2, Math.max(0, s));
+    setArm(p, 1, [1.9, 3.35, 0.3], [0.45, -0.15, 0], -0.2, Math.max(0, -s));
+    p.armL[2] += 0.25 * Math.max(0, -s); p.armR[2] += 0.25 * Math.max(0, s);
+    p.footL[1] += 0.13 * Math.max(0, -s); p.footR[1] += 0.13 * Math.max(0, s);
+    p.footL[3] = -0.2 * Math.max(0, -s); p.footR[3] = -0.2 * Math.max(0, s);
+    p.face[3] = 0.17; p.face[4] = 0.27; p.face[2] = Math.floor(u / 0.5) % 4 === 3 ? 0.35 : 1; look(p, 0.5); return p;
+  },
+};
+const TOUR = ['wave', 'walk', 'hop', 'think', 'dance', 'sorry', 'idle'];
+
+// ---------------------------------------------------------------- state
+let action = 'idle', tour = false, tourAt = 0, tourIdx = 0;
+let t0 = performance.now() / 1000, cur = rest(), from = rest(), poke = -10;
+let yaw = -0.42, pitch = 0.06, yawV = 0, spin = false, wipe = 0, home = false;
+function play(m, keepTour = false) {
+  if (!keepTour) tour = m === 'tour';
+  if (m === 'tour') { tourIdx = 0; tourAt = performance.now() / 1000; m = TOUR[0]; }
+  from = cur; action = m; t0 = performance.now() / 1000;
+  $('desc').textContent = DESC[tour ? 'tour' : m];
+  document.querySelectorAll('.moods button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === (tour ? 'tour' : m))));
+}
+document.querySelectorAll('.moods button').forEach(b => b.addEventListener('click', () => play(b.dataset.m)));
+play('idle');
+
+// the website picture is read from a file beside the page: if it is missing, say so and switch the comparison off
+const origFailed = () => { const w = $('wipe'); w.disabled = true; w.value = 0; w.closest('.cmp').querySelector('p').textContent = '原图没加载上（页面读的是同目录下的 cap.webp），对照滑块先停用。'; };
+$('orig').addEventListener('error', origFailed);
+if ($('orig').complete && !$('orig').naturalWidth) origFailed();
+
+const stage = $('stage');
+let three = null;
+try { if (window.THREE) three = build(); } catch (e) { console.error(e); }
+if (!three && $('load')) $('load').textContent = '三维引擎（从 cdnjs 加载的 three.js）没加载上。这个页面需要联网，刷新一下再试。';
+
+// ---------------------------------------------------------------- the model
+// Units: 1 = 100 px of the official 365×700 image; x = 0 at its centre (182.5 px), y = 0 at the ground (699 px).
+function build() {
+  const T = THREE;
+  const PX = (x, y, z = 0) => new T.Vector3((x - 182.5) / 100, (699 - y) / 100, z / 100);
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFShadowMap;
+  stage.prepend(renderer.domElement);
+  $('load').remove();
+
+  // studio: two tall softboxes left and right (the bright rims on both edges of the original), a top box, weak fills
+  const env = new T.Scene();
+  env.add(new T.Mesh(new T.BoxGeometry(24, 16, 24), new T.MeshBasicMaterial({ color: 0x3b3834, side: T.BackSide })));
+  const box = (w, h, x, y, z, ry, rx, k, c = 0xffffff) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide }));
+    m.material.color.multiplyScalar(k); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m);
+  };
+  box(5, 12, -10, 4, 1.5, Math.PI / 2, 0, 6.5);
+  box(5, 12, 10, 4, 0.5, -Math.PI / 2, 0, 6.5);
+  box(11, 9, -1.5, 7.9, 1, 0, Math.PI / 2, 1.5);
+  box(8, 5, 0, 3, 11.9, Math.PI, 0, 0.45);
+  box(24, 24, 0, -7.9, 0, 0, -Math.PI / 2, 1.3, 0xe8cf9f);
+  box(9, 3, 0, 0.5, 11.9, Math.PI, 0, 0.6);
+  const scene = new T.Scene();
+  scene.environment = new T.PMREMGenerator(renderer).fromScene(env, 0.035).texture;
+
+  const key = new T.DirectionalLight(0xffffff, 0.55);
+  key.position.set(-1.2, 14, 4); key.target.position.set(0, 2.5, 0);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -5, right: 5, top: 9, bottom: -3, near: 1, far: 30 });
+  key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 6;
+  scene.add(key, key.target);
+
+  const lin = h => new T.Color(h).convertSRGBToLinear();
+  const mat = (c, o) => new T.MeshPhysicalMaterial(Object.assign({ color: lin(c) }, o));
+  const NAVY = mat('#0e2346', { roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.45 });
+  const GOLD = mat('#ffffff', { roughness: 0.48, clearcoat: 0.15, clearcoatRoughness: 0.4, vertexColors: true });
+  const INK = mat('#0b0b0c', { roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.12 });
+  const PEARL = mat('#f3f0ea', { roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05 });
+  const SPH = new T.SphereGeometry(1, 24, 16);
+  const shade = m => { m.castShadow = true; m.receiveShadow = true; return m; };
+
+  // hierarchy: turn (your drag) > rig (where Cap stands) > torso (pivot at the hips) > shell (the capsule, face)
+  const turn = new T.Group(), rig = new T.Group(), torso = new T.Group(), shell = new T.Group();
+  scene.add(turn); turn.add(rig); rig.add(torso); torso.add(shell);
+  shell.position.y = -HIP; torso.matrixAutoUpdate = true;
+  const arc = (cy, r, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return new T.Vector2(Math.max(1e-4, r * Math.cos(a)), cy + r * Math.sin(a)); });
+
+  // gold body: radius 135 px, bottom pole 583 px, running up inside the cap; darker just under the cap's lip
+  const yS = PX(0, 312).y;
+  const gold = new T.LatheGeometry([...arc(PX(0, 448).y, 1.35, -Math.PI / 2, 0, 40), new T.Vector2(1.35, yS + 0.25)], 128);
+  { const pos = gold.attributes.position, col = [], base = lin('#f39312');
+    for (let i = 0; i < pos.count; i++) { const d = yS - pos.getY(i), k = 1 - 0.32 * Math.exp(-Math.max(0, d) / 0.07); col.push(base.r * k, base.g * k, base.b * k); }
+    gold.setAttribute('color', new T.Float32BufferAttribute(col, 3)); }
+  shell.add(shade(new T.Mesh(gold, GOLD)));
+  // navy cap: radius 137.5 px (a little wider than the body), top pole 1 px, rounded lip at the seam
+  const R = 1.375, cTop = PX(0, 138.5).y;
+  const capPts = [new T.Vector2(1.34, yS + 0.02), ...arc(yS + 0.03, 0.03, -Math.PI / 2, 0, 8).map(v => new T.Vector2(v.x + 1.345, v.y)),
+    new T.Vector2(R, yS + 0.06), ...arc(cTop, R, 0, Math.PI / 2, 48)];
+  shell.add(shade(new T.Mesh(new T.LatheGeometry(capPts, 128), NAVY)));
+  const onCap = (x, y, out = 0) => { const z = Math.sqrt(Math.max(0, R * R - x * x)); return new T.Vector3(x, y, z).add(new T.Vector3(x, 0, z).normalize().multiplyScalar(out)); };
+
+  // a bendable tube ("rubber hose") rebuilt in place every frame: tapered, with round ends
+  class Hose {
+    constructor(parent, m, seg = 48, rs = 14) {
+      this.seg = seg; this.rs = rs;
+      const n = (seg + 1) * (rs + 1), g = new T.BufferGeometry(), idx = [];
+      this.pos = new Float32Array(n * 3); this.nor = new Float32Array(n * 3);
+      g.setAttribute('position', new T.BufferAttribute(this.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(this.nor, 3));
+      for (let i = 1; i <= seg; i++) for (let j = 1; j <= rs; j++) {
+        const a = (rs + 1) * (i - 1) + (j - 1), b = (rs + 1) * i + (j - 1), c = (rs + 1) * i + j, d = (rs + 1) * (i - 1) + j; idx.push(a, b, d, b, c, d);
+      }
+      g.setIndex(idx); this.g = g;
+      this.mesh = shade(new T.Mesh(g, m)); this.mesh.frustumCulled = false; parent.add(this.mesh);
+      this.caps = [0, 1].map(() => { const c = shade(new T.Mesh(SPH, m)); parent.add(c); return c; });
+      this.P = new T.Vector3();
+    }
+    update(pts, r0, r1) {
+      const curve = new T.CatmullRomCurve3(pts, false, 'centripetal'), fr = curve.computeFrenetFrames(this.seg, false), P = this.P;
+      for (let i = 0; i <= this.seg; i++) {
+        curve.getPointAt(i / this.seg, P);
+        const N = fr.normals[i], B = fr.binormals[i], r = lerp(r0, r1, i / this.seg);
+        for (let j = 0; j <= this.rs; j++) {
+          const v = j / this.rs * TAU, sn = Math.sin(v), cs = -Math.cos(v), k = (i * (this.rs + 1) + j) * 3;
+          const nx = cs * N.x + sn * B.x, ny = cs * N.y + sn * B.y, nz = cs * N.z + sn * B.z;
+          this.nor[k] = nx; this.nor[k + 1] = ny; this.nor[k + 2] = nz;
+          this.pos[k] = P.x + r * nx; this.pos[k + 1] = P.y + r * ny; this.pos[k + 2] = P.z + r * nz;
+        }
+      }
+      this.g.attributes.position.needsUpdate = true; this.g.attributes.normal.needsUpdate = true;
+      curve.getPointAt(0, this.caps[0].position); this.caps[0].scale.setScalar(r0);
+      curve.getPointAt(1, this.caps[1].position); this.caps[1].scale.setScalar(r1);
+      return curve;
+    }
+  }
+
+  // face: eyes and mouth move; the sparkles ride on the eyes
+  const EYE = [[-0.53, PX(0, 228).y], [0.535, PX(0, 228).y]];
+  const eyes = EYE.map(() => { const e = shade(new T.Mesh(new T.SphereGeometry(0.11, 32, 24), PEARL)); shell.add(e); return e; });
+  const mouth = new Hose(shell, PEARL, 32, 10);
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  { const g = sc.getContext('2d'); g.translate(64, 64); g.fillStyle = '#fff';
+    for (const [a, l, w] of [[0, 60, 5], [Math.PI / 2, 60, 5], [Math.PI / 4, 26, 3], [-Math.PI / 4, 26, 3]]) {
+      g.save(); g.rotate(a); g.beginPath(); g.moveTo(-l, 0); g.quadraticCurveTo(0, -w, l, 0); g.quadraticCurveTo(0, w, -l, 0); g.fill(); g.restore(); }
+    const rg = g.createRadialGradient(0, 0, 0, 0, 0, 22); rg.addColorStop(0, '#fff'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(-22, -22, 44, 44); }
+  const sparkTex = new T.CanvasTexture(sc);
+  const sparks = [[1, 0.075, 0.13, 0.24], [0, -0.09, 0.06, 0.1]].map(([e, dx, dy, sz]) => {
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: sparkTex, transparent: true, depthTest: false, blending: T.AdditiveBlending }));
+    sp.scale.set(sz, sz, 1); shell.add(sp); return { sp, e, dx, dy };
+  });
+  // thought bubbles (think)
+  const BUBBLE = mat('#f0a829', { roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 });
+  const dots = [[1.62, 4.25, 0.35, 0.09], [1.92, 4.75, 0.3, 0.125], [2.18, 5.35, 0.25, 0.165]].map(([x, y, z, r]) => {
+    const d = shade(new T.Mesh(SPH, BUBBLE)); d.position.set(x, y, z); d.userData.r = r; d.scale.setScalar(0.0001); torso.add(d); return d;
+  });
+
+  // arms: shoulder inside the body, an exit point at the side, an elbow that bends, a gloved hand
+  const arms = [-1, 1].map(s => {
+    const hose = new Hose(torso, INK, 48, 16), hand = new T.Group(); torso.add(hand);
+    const X = v => -s * v;                                 // "inward" is toward the body
+    // the glove starts inside the end of the arm, so wrist and hand are one piece
+    const cuff = shade(new T.Mesh(SPH, INK)); cuff.position.set(0, -0.03, 0.005); cuff.scale.set(0.085, 0.1, 0.08); hand.add(cuff);
+    const palm = shade(new T.Mesh(SPH, INK)); palm.position.set(X(0.005), -0.21, 0.02); palm.scale.set(0.16, 0.235, 0.13); palm.rotation.z = s * 0.08; hand.add(palm);
+    const thumb = new Hose(hand, INK, 12, 10);
+    thumb.update([new T.Vector3(X(0.07), -0.13, 0.04), new T.Vector3(X(0.135), -0.21, 0.07), new T.Vector3(X(0.165), -0.31, 0.085)], 0.06, 0.052);
+    [[-0.055, 0.0], [0.01, 0.035], [0.07, 0.01]].forEach(([dx, dz], i) => {
+      const f = new Hose(hand, INK, 12, 10);
+      f.update([new T.Vector3(X(dx), -0.33, dz), new T.Vector3(X(dx - 0.005), -(0.47 + i * 0.01), dz + 0.04), new T.Vector3(X(dx + 0.01), -(0.58 - i * 0.025), dz + 0.1)], 0.06, 0.053);
+    });
+    return { s, hose, hand, S0: new T.Vector3(s * 1.245, 2.26, -0.02), S1: new T.Vector3(s * 1.465, 2.05, 0) };
+  });
+  // legs: hips inside the body, rubber-hose knees that bend forward when squashed, round shoes with the toes out
+  function shoeGeo() {
+    const g = new T.SphereGeometry(1, 48, 32), p = g.attributes.position, n = g.attributes.normal;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const toe = 1 + 0.16 * Math.max(0, z), sx = 0.22 * toe, sz = 0.36, sy = y > 0 ? 0.3 * (1 + 0.06 * z) : 0.035;
+      p.setXYZ(i, x * sx, y * sy + 0.035, z * sz);
+      const nn = new T.Vector3(n.getX(i) / sx, n.getY(i) / sy, n.getZ(i) / sz).normalize(); n.setXYZ(i, nn.x, nn.y, nn.z);
+    }
+    return g;
+  }
+  const SHOE = shoeGeo();
+  const legs = [-1, 1].map(s => {
+    const hose = new Hose(rig, INK, 40, 16), foot = new T.Group(); rig.add(foot);
+    const shoe = shade(new T.Mesh(SHOE, INK)); foot.add(shoe);
+    shoe.position.copy(new T.Vector3(s * 0.1, -0.27, 0.12).applyAxisAngle(new T.Vector3(0, 1, 0), -s * 0.75));
+    return { s, hose, foot, hip: new T.Vector3(s * 0.47, 0, 0) };
+  });
+
+  // floor: a soft shadow catcher plus a contact shadow that follows the feet
+  const floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({ opacity: 0.13 }));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const cc = document.createElement('canvas'); cc.width = cc.height = 128;
+  { const g = cc.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    rg.addColorStop(0, 'rgba(40,28,10,.55)'); rg.addColorStop(0.5, 'rgba(40,28,10,.22)'); rg.addColorStop(1, 'rgba(40,28,10,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+  const contact = new T.Mesh(new T.PlaneGeometry(2.6, 1.1), new T.MeshBasicMaterial({ map: new T.CanvasTexture(cc), transparent: true, depthWrite: false }));
+  contact.rotation.x = -Math.PI / 2; contact.position.y = 0.003; turn.add(contact);
+
+  // ---------------------------------------------------------------- apply a pose
+  const V = (a, i) => new T.Vector3(a[i], a[i + 1], a[i + 2]);
+  const UP = new T.Vector3(0, 1, 0), FWD = new T.Vector3(0, 0, 1), m4 = new T.Matrix4(), qt = new T.Quaternion();
+  function apply(p, now, pk) {
+    rig.position.set(p.rig[0], p.rig[1], p.rig[2]); rig.rotation.y = p.rig[3];
+    // poke: a damped wobble on top of whatever Cap is doing
+    const j = pk < 1.2 ? Math.exp(-pk * 5) * Math.sin(pk * 26) : 0;
+    torso.position.set(p.torso[6], HIP + p.torso[0], 0);
+    torso.rotation.set(p.torso[1], p.torso[2], p.torso[3] + 0.08 * j, 'YXZ');
+    torso.scale.set(p.torso[4] * (1 + 0.07 * j), p.torso[5] * (1 - 0.07 * j), p.torso[4] * (1 + 0.07 * j));
+    torso.updateMatrix();
+    arms.forEach(a => {
+      const arr = a.s < 0 ? p.armL : p.armR, H = V(arr, 0), bend = V(arr, 3);
+      const d = H.distanceTo(a.S1), extra = 0.4 * Math.sqrt(Math.max(0, 1.23 * 1.23 - d * d));
+      const dir = bend.lengthSq() > 1e-6 ? bend.clone().normalize() : new T.Vector3(a.s, 0, 0);
+      const M = a.S1.clone().add(H).multiplyScalar(0.5).add(bend).addScaledVector(dir, extra);
+      const curve = a.hose.update([a.S0, a.S1, M, H], 0.088, 0.068);
+      // the hand hangs along the arm's last direction, palm kept facing forward, then twisted
+      const y = curve.getTangentAt(1).negate(), z = FWD.clone().addScaledVector(y, -FWD.dot(y));
+      if (z.lengthSq() < 1e-4) z.set(a.s, 0, 0); z.normalize();
+      const x = new T.Vector3().crossVectors(y, z);
+      a.hand.position.copy(H);
+      a.hand.quaternion.setFromRotationMatrix(m4.makeBasis(x, y, z)).multiply(qt.setFromAxisAngle(UP, arr[6]));
+    });
+    legs.forEach(l => {
+      const arr = l.s < 0 ? p.footL : p.footR, ank = V(arr, 0);
+      const hip = l.hip.clone().applyMatrix4(torso.matrix), top = new T.Vector3(l.s * 0.47, 0.14, 0).applyMatrix4(torso.matrix);
+      const d = hip.distanceTo(ank), knee = hip.clone().add(ank).multiplyScalar(0.5);
+      knee.z += 0.5 * Math.sqrt(Math.max(0, 1.12 * 1.12 - d * d)); knee.x += l.s * 0.02;
+      l.hose.update([top, hip, knee, ank], 0.098, 0.105);
+      l.foot.position.copy(ank); l.foot.rotation.set(arr[3], l.s * 0.75, 0, 'YXZ');
+    });
+    // face
+    const [lx, ly, open0, smile, mw, mx] = p.face;
+    const blink = blinkAt(now), open = clamp(open0 * blink * (pk < 0.35 ? 0.25 : 1), 0.08, 1);
+    eyes.forEach((e, i) => {
+      const ex = EYE[i][0] + 0.06 * clamp(lx, -1, 1), ey = EYE[i][1] + 0.05 * clamp(ly, -1, 1);
+      e.position.copy(onCap(ex, ey, -0.03)); e.scale.set(1, open, 1); e.userData.x = ex; e.userData.y = ey;
+    });
+    sparks.forEach(({ sp, e, dx, dy }) => { sp.position.copy(onCap(eyes[e].userData.x + dx, eyes[e].userData.y + dy, 0.08)); sp.userData.open = open; });
+    const sm = smile + (pk < 0.8 ? 0.05 : 0);
+    mouth.update(Array.from({ length: 11 }, (_, i) => { const u = i / 10 * 2 - 1; return onCap(mx + u * mw, PX(0, 260.5).y + sm * (Math.pow(Math.abs(u), 1.8) - 0.5), 0.006); }), 0.028, 0.028);
+    dots.forEach((d, i) => { const k = p.dots[0] * clamp((now * 1.6 % 3) - i * 0.5) * (1 + 0.06 * Math.sin(now * 3 + i)); d.scale.setScalar(Math.max(1e-4, d.userData.r * k)); });
+    const lift = clamp(p.rig[1] / 0.9);
+    contact.position.set(p.rig[0], 0.003, p.rig[2]); contact.scale.set(1 - 0.4 * lift, 1 - 0.4 * lift, 1); contact.material.opacity = 1 - 0.6 * lift;
+  }
+  function blinkAt(now) {
+    if (reduce) return 1;
+    const t = now % 4.4, b = t2 => (t2 >= 0 && t2 < 0.16 ? 1 - Math.sin(Math.PI * t2 / 0.16) : 1);
+    return Math.min(b(t), Math.floor(now / 4.4) % 3 === 2 ? b(t - 0.28) : 1);
+  }
+
+  const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
+  const view = { k: 1, cy: 3.9 };
+  function sizeTo() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    view.k = Math.min(w / (3.65 * 1.32), h / (7.0 * 1.32));
+    const hw = w / 2 / view.k, hh = h / 2 / view.k;
+    Object.assign(camera, { left: -hw, right: hw, top: hh, bottom: -hh }); camera.updateProjectionMatrix();
+    placeOrig();
+  }
+  // where the official image's 365×700 box lands on screen in front view
+  function placeOrig() {
+    const w = stage.clientWidth, h = stage.clientHeight, k = view.k;
+    const left = w / 2 - 1.825 * k, top = h / 2 - (6.99 - view.cy) * k;
+    Object.assign($('orig').style, { left: left + 'px', top: top + 'px', width: 3.65 * k + 'px', height: 7.0 * k + 'px' });
+    window.__capRect = { left, top, width: 3.65 * k, height: 7.0 * k };
+    applyWipe();
+  }
+  new ResizeObserver(sizeTo).observe(stage); sizeTo();
+  const ray = new T.Raycaster();
+  function hit(cx, cy) {
+    const r = stage.getBoundingClientRect();
+    ray.setFromCamera({ x: (cx - r.left) / r.width * 2 - 1, y: -((cy - r.top) / r.height) * 2 + 1 }, camera);
+    return ray.intersectObject(rig, true).length > 0;
+  }
+  return { renderer, scene, camera, turn, view, apply, sparks, hit };
+}
+
+// ---------------------------------------------------------------- compare: wipe the official image over the model
+function applyWipe() {
+  const o = $('orig'), line = $('wipeLine'), r = window.__capRect, on = wipe > 0 && !!r;
+  o.style.display = on ? 'block' : 'none'; line.style.display = on && wipe < 100 ? 'block' : 'none';
+  $('tagL').style.display = $('tagR').style.display = on ? 'block' : 'none';
+  $('hint').style.display = on ? 'none' : '';
+  if (!on) return;
+  o.style.clipPath = `inset(0 ${100 - wipe}% 0 0)`;
+  Object.assign(line.style, { left: r.left + r.width * wipe / 100 - 1 + 'px', top: r.top - 12 + 'px', height: r.height + 24 + 'px' });
+}
+$('wipe').addEventListener('input', e => {
+  const was = wipe > 0;
+  wipe = +e.target.value; $('wipeVal').textContent = wipe + '%'; e.target.style.setProperty('--v', wipe + '%');
+  if (wipe > 0 && !was) { spin = false; $('spin').setAttribute('aria-pressed', 'false'); from = cur; t0 = performance.now() / 1000; }
+  if (wipe === 0 && was) { from = cur; t0 = performance.now() / 1000; }
+  applyWipe();
+});
+
+// ---------------------------------------------------------------- pointer: eyes follow, drag turns, a tap pokes
+addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect();
+  ptr.tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2.2, -1, 1);
+  ptr.ty = clamp(-((e.clientY - r.top) / r.height - 0.32) * 2.2, -1, 1);
+});
+let drag = null;
+stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => {
+  if (!drag || wipe > 0) return;
+  const dx = (e.clientX - drag.x) * 0.01, dy = (e.clientY - drag.y) * 0.006;
+  yaw += dx; yawV = dx; pitch = clamp(pitch + dy, -0.05, 0.45); drag.x = e.clientX; drag.y = e.clientY;
+});
+stage.addEventListener('pointerup', e => {
+  if (drag && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6 && three && three.hit(e.clientX, e.clientY)) poke = performance.now() / 1000;
+  drag = null; stage.classList.remove('drag');
+});
+stage.addEventListener('pointercancel', () => { drag = null; stage.classList.remove('drag'); });
+const goHome = () => { yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw)); yawV = 0; home = true; };
+stage.addEventListener('dblclick', goHome);
+$('front').addEventListener('click', goHome);
+$('spin').addEventListener('click', () => { spin = !spin; $('spin').setAttribute('aria-pressed', String(spin)); if (spin && wipe > 0) { $('wipe').value = 0; $('wipe').dispatchEvent(new Event('input')); } });
+
+function frame(ms) {
+  requestAnimationFrame(frame);
+  if (!three) return;
+  const now = ms / 1000, cmp = wipe > 0;
+  if (tour && !cmp && now - tourAt > 6) { tourIdx = (tourIdx + 1) % TOUR.length; tourAt = now; play(TOUR[tourIdx], true); }
+  ptr.x = lerp(ptr.x, ptr.tx, 0.08); ptr.y = lerp(ptr.y, ptr.ty, 0.08);
+  const { camera, view, turn } = three;
+  const ctx = { walkA: clamp(camera.right - 2.1, 0, 1.4) };
+  const target = cmp ? rest() : ACT[action](now - t0, ctx);
+  cur = mix(from, target, ease(clamp((now - t0) / 0.45)));
+  if (cmp) { yaw *= 0.8; pitch *= 0.8; yawV = 0; if (Math.abs(yaw) < 1e-3) yaw = 0; if (Math.abs(pitch) < 1e-3) pitch = 0; }
+  else if (!drag) { yaw += yawV; yawV *= 0.93; if (spin) yaw += 0.008; }
+  if (home && !cmp) { yaw *= 0.85; pitch = lerp(pitch, 0.06, 0.15); if (Math.abs(yaw) < 0.002) { yaw = 0; home = false; } }
+  turn.rotation.y = yaw;
+  three.apply(cur, cmp ? 1000 : now, cmp ? 99 : now - poke);
+  camera.position.set(0, view.cy + 20 * Math.sin(pitch), 20 * Math.cos(pitch));
+  camera.lookAt(0, view.cy, 0);
+  const facing = Math.cos(yaw + cur.rig[3] + cur.torso[2]);
+  three.sparks.forEach(({ sp }) => { sp.material.opacity = Math.pow(Math.max(0, facing), 6) * Math.max(0, 1 - pitch * 2.5) * (sp.userData.open > 0.6 ? 1 : 0); });
+  three.renderer.render(three.scene, camera);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

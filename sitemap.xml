@@ -1,15 +1,292 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://lx307697527.github.io/myresume/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <loc>https://myaiwebdev.com/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lx307697527.github.io/myresume/services.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <loc>https://myaiwebdev.com/services.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/cases/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/cases/ontology-data-agent/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/cases/allyos/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/cases/ai-native-delivery/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/notes/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/notes/ai-coding-guardrails-109/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/notes/repo-map-vs-full-context/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/notes/daily-release-train-ai/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/notes/local-hybrid-rag-electron/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/films/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/films/cap/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/films/train/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/films/rule/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/films/gate/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/films/intake/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/night-shift/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/" />
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/" />
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/" />
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/postgres-migration-lock-timeout-reset/" />
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/stop-two-sales-reps-calling-same-lead/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/stop-two-sales-reps-calling-same-lead/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/stop-two-sales-reps-calling-same-lead/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/stop-two-sales-reps-calling-same-lead/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/match-leads-to-company-by-email-domain/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/match-leads-to-company-by-email-domain/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/match-leads-to-company-by-email-domain/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/match-leads-to-company-by-email-domain/" />
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/local-llm-cloud-fallback-timeout/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/local-llm-cloud-fallback-timeout/" />
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/" />
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/incremental-sync-timestamp-watermark-ties/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/incremental-sync-timestamp-watermark-ties/" />
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/static-analysis-baseline-legacy-codebase/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/static-analysis-baseline-legacy-codebase/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/static-analysis-baseline-legacy-codebase/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/static-analysis-baseline-legacy-codebase/" />
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/claude-code-one-week-engineering-numbers/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/claude-code-one-week-engineering-numbers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/claude-code-one-week-engineering-numbers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/claude-code-one-week-engineering-numbers/" />
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/claude-code-one-week-engineering-numbers/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/claude-code-one-week-engineering-numbers/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/claude-code-one-week-engineering-numbers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/claude-code-one-week-engineering-numbers/" />
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/python-subprocess-utf8-windows-ai-scripts/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/python-subprocess-utf8-windows-ai-scripts/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/python-subprocess-utf8-windows-ai-scripts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/python-subprocess-utf8-windows-ai-scripts/" />
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/python-subprocess-utf8-windows-ai-scripts/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/python-subprocess-utf8-windows-ai-scripts/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/python-subprocess-utf8-windows-ai-scripts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/python-subprocess-utf8-windows-ai-scripts/" />
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/blog/claude-code-subagent-worktree-git-hooks/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/claude-code-subagent-worktree-git-hooks/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/claude-code-subagent-worktree-git-hooks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/claude-code-subagent-worktree-git-hooks/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://myaiwebdev.com/en/blog/claude-code-subagent-worktree-git-hooks/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://myaiwebdev.com/blog/claude-code-subagent-worktree-git-hooks/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://myaiwebdev.com/en/blog/claude-code-subagent-worktree-git-hooks/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myaiwebdev.com/blog/claude-code-subagent-worktree-git-hooks/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
