@@ -241,6 +241,11 @@
         <h2 id="relTitle">相关文章</h2>
         <ul class="post-list">
       <li>
+        <p class="case-meta">工具短文 · <time datetime="2026-12-05">2026-12-05</time></p>
+        <h3><a href="../../blog/setup-python-version-file-single-source/">CI 里的 Python 版本写了 17 处,怎么收成一处?</a></h3>
+        <p>让 .python-version 成为唯一写版本号的地方,所有 setup-python 步骤改用 python-version-file 读它,再加一道检查:改动过的工作流里出现写死的 python-version 就报错。我在 AllyOS 里把 17 处收成 1 处,检查扫 20 个工作流约 0.03 秒。升版本时还要顾好稀疏检出、本地钩子的解释器和新 f-string 三个坑。</p>
+      </li>
+      <li>
         <p class="case-meta">数据与权限 · <time datetime="2026-12-04">2026-12-04</time></p>
         <h3><a href="../../blog/postgres-migration-lock-timeout-reset/">PostgreSQL 迁移里设了 lock_timeout,为什么还要 RESET?</a></h3>
         <p>在迁移里用普通 SET lock_timeout 给改表语句设等锁上限,并在它保护的语句之后写 RESET lock_timeout;不要用 SET LOCAL。不复位,同一文件后面本该排队的回填也会被掐断;SET LOCAL 在不同执行方式下可能直接失效。2026-12-04 本地 PostgreSQL 16 实测:不复位时回填 5.03 秒被取消,复位后 7.04 秒正常完成。</p>
@@ -249,11 +254,6 @@
         <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
         <h3><a href="../../blog/stop-two-sales-reps-calling-same-lead/">两个销售打给同一个客户,系统该怎么防撞单?</a></h3>
         <p>防撞单不要靠&quot;抢负责人&quot;,而是给线索加一块&quot;谁在跟进&quot;的牌子:第一个打电话、发短信或发邮件的人自动挂牌;牌子从已有的联系记录里推算出来,不单独存、不需要补数据;牌子不自动过期;别人再联系时弹窗提醒、可以&quot;仍然拨打&quot;;只有经理能改派或摘牌,每次都写进时间线。</p>
-      </li>
-      <li>
-        <p class="case-meta">老板视角 · <time datetime="2026-12-03">2026-12-03</time></p>
-        <h3><a href="../../blog/match-leads-to-company-by-email-domain/">按邮箱域名认出客户公司,Gmail、QQ 邮箱怎么办?</a></h3>
-        <p>用邮箱 @ 后面的域名当&quot;公司钥匙&quot;,但公共邮箱(Gmail、Outlook、QQ、163 等)、临时邮箱和自家邮箱一律不算;公共邮箱用一份人能维护的名单判断,不用&quot;多少人共用&quot;这种会变的规则;子域名不合并;认出公司后只在线索上打标记、交给原负责人,把联系人正式挂到客户名下仍由员工确认;一个域名对上好几家有主的公司时不猜,通知经理。</p>
       </li>
     </ul>
       </section>

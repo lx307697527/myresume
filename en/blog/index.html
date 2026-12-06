@@ -65,6 +65,13 @@
       "blogPost": [
         {
           "@type": "BlogPosting",
+          "@id": "https://myaiwebdev.com/en/blog/setup-python-version-file-single-source/#article",
+          "headline": "setup-python python-version-file: pin Python once in CI",
+          "url": "https://myaiwebdev.com/en/blog/setup-python-version-file-single-source/",
+          "datePublished": "2026-12-05T08:00:00+08:00"
+        },
+        {
+          "@type": "BlogPosting",
           "@id": "https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/#article",
           "headline": "Postgres migrations: why reset lock_timeout after SET?",
           "url": "https://myaiwebdev.com/en/blog/postgres-migration-lock-timeout-reset/",
@@ -197,6 +204,11 @@
           <p class="post-meta"><a href="feed.xml">RSS feed</a> · <a href="../../blog/" hreflang="zh-CN" lang="zh-CN">中文</a></p>
         </header>
         <ul class="post-list">
+      <li>
+        <p class="case-meta">Tools &amp; Tips · <time datetime="2026-12-05">2026-12-05</time></p>
+        <h2><a href="../../en/blog/setup-python-version-file-single-source/">setup-python python-version-file: pin Python once in CI</a></h2>
+        <p>Make .python-version the only place that names the version, point every setup-python step at it with python-version-file, and fail any changed workflow that hard-codes python-version. In AllyOS that turned 17 copies into 1, and the check scans 20 workflows in about 0.03 s. Watch sparse checkouts, local hooks on older interpreters, and ast feature_version missing 3.12 f-strings.</p>
+      </li>
       <li>
         <p class="case-meta">Data &amp; Access Control · <time datetime="2026-12-04">2026-12-04</time></p>
         <h2><a href="../../en/blog/postgres-migration-lock-timeout-reset/">Postgres migrations: why reset lock_timeout after SET?</a></h2>

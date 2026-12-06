@@ -279,14 +279,14 @@ def company_key(email: str) -&gt; str | None:
         <p>Don&#x27;t make the first caller the owner. Add a separate &quot;working this lead&quot; mark: the first rep to call, text or email gets it; it is derived from contact history you already keep, so no backfill; it never expires; a second rep gets a warning with &quot;Call anyway&quot;, not a block; only a manager can move or clear it, and each change is logged.</p>
       </li>
       <li>
+        <p class="case-meta">Tools &amp; Tips · <time datetime="2026-12-05">2026-12-05</time></p>
+        <h3><a href="../../../en/blog/setup-python-version-file-single-source/">setup-python python-version-file: pin Python once in CI</a></h3>
+        <p>Make .python-version the only place that names the version, point every setup-python step at it with python-version-file, and fail any changed workflow that hard-codes python-version. In AllyOS that turned 17 copies into 1, and the check scans 20 workflows in about 0.03 s. Watch sparse checkouts, local hooks on older interpreters, and ast feature_version missing 3.12 f-strings.</p>
+      </li>
+      <li>
         <p class="case-meta">Data &amp; Access Control · <time datetime="2026-12-04">2026-12-04</time></p>
         <h3><a href="../../../en/blog/postgres-migration-lock-timeout-reset/">Postgres migrations: why reset lock_timeout after SET?</a></h3>
         <p>Use a plain SET lock_timeout before the DDL it protects and RESET lock_timeout right after; avoid SET LOCAL. Without the reset, a later backfill in the same file inherits the limit and is cancelled; SET LOCAL can be silently discarded. Measured 2026-12-04 on local PostgreSQL 16: backfill cancelled at 5.03 s without the reset, finished at 7.04 s with it.</p>
-      </li>
-      <li>
-        <p class="case-meta">Architecture Decisions · <time datetime="2026-12-02">2026-12-02</time></p>
-        <h3><a href="../../../en/blog/local-llm-cloud-fallback-timeout/">Self-hosted LLM with cloud fallback: what timeout should you set?</a></h3>
-        <p>Give the self-hosted hop its own timeout, or a hung local server means the cloud fallback never runs. Use 25 seconds when a person watches a page and 60 for background jobs, so &quot;local timeout + one cloud call&quot; fits the platform&#x27;s 150-second limit. Fall back on a local 401/403 or HTML page, but still stop on a cloud 401.</p>
       </li>
     </ul>
       </section>
