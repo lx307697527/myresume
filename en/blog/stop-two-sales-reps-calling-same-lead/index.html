@@ -267,14 +267,14 @@
         <p>Use the email domain as the company key, but give public mailboxes (Gmail, Outlook, Yahoo), throwaway domains and your own domain no key. Keep public mailboxes in a maintained list, not a heuristic. Don&#x27;t fold subdomains. A match only flags the lead for its existing owner; staff confirm attaching the contact. If one domain fits several owned companies, tell a manager.</p>
       </li>
       <li>
+        <p class="case-meta">Weekly Numbers · <time datetime="2026-12-06">2026-12-06</time></p>
+        <h3><a href="../../../en/blog/ci-red-time-week-two-ai-coding-ledger/">How Long Was CI Red? Week 2 of an AI Coding Ledger</a></h3>
+        <p>From Nov 29 to Dec 5, 2026, the AllyOS integration branch took 164 merged pull requests and 447 non-merge commits, 94% co-authored by Claude, and fix commits (111) outnumbered feature commits (90) for the first time. The number that matters most is red time: the branch sat in a failing state for 67.9 hours this week versus 4.9 hours last week. Only 5 of 7 daily releases shipped, and hotfixes stayed at 18.</p>
+      </li>
+      <li>
         <p class="case-meta">Tools &amp; Tips · <time datetime="2026-12-05">2026-12-05</time></p>
         <h3><a href="../../../en/blog/setup-python-version-file-single-source/">setup-python python-version-file: pin Python once in CI</a></h3>
         <p>Make .python-version the only place that names the version, point every setup-python step at it with python-version-file, and fail any changed workflow that hard-codes python-version. In AllyOS that turned 17 copies into 1, and the check scans 20 workflows in about 0.03 s. Watch sparse checkouts, local hooks on older interpreters, and ast feature_version missing 3.12 f-strings.</p>
-      </li>
-      <li>
-        <p class="case-meta">Data &amp; Access Control · <time datetime="2026-12-04">2026-12-04</time></p>
-        <h3><a href="../../../en/blog/postgres-migration-lock-timeout-reset/">Postgres migrations: why reset lock_timeout after SET?</a></h3>
-        <p>Use a plain SET lock_timeout before the DDL it protects and RESET lock_timeout right after; avoid SET LOCAL. Without the reset, a later backfill in the same file inherits the limit and is cancelled; SET LOCAL can be silently discarded. Measured 2026-12-04 on local PostgreSQL 16: backfill cancelled at 5.03 s without the reset, finished at 7.04 s with it.</p>
       </li>
     </ul>
       </section>
